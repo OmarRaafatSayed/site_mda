@@ -12,6 +12,12 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Downloaded WP assets and mirror HTML — not our source code
+    "public/**",
+    "mirror.mjs",
+    "mirror-en.mjs",
+    "fix-links.mjs",
+    "inspect.js",
   ]),
 ]);
 
