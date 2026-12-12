@@ -1,37 +1,153 @@
-import Link from "next/link";
+﻿const content = {
+  ar: {
+    heading1: "بانضباطك , تقدر",
+    heading2: "تغيّر اللعبة كلها.",
+    body: "انطلق في رحلة تحول شيقه من خلال عالم مدني لكرة القدم.",
+    cta: "شاهد تدريباتنا",
+  },
+  en: {
+    heading1: "With discipline, you can",
+    heading2: "transform your game and life.",
+    body: "Embark on a fascinating transformation journey through the MDA football world.",
+    cta: "Watch our training",
+  },
+} as const;
 
-export function DisciplineSection() {
+const marqueeBeigeItems = ["#ملناش آخر", "•", "#نادي كرة القدم", "•", "#مداوي"];
+const marqueeBlackItems = ["#الحرفنة", "•", "#نادي مدني لكرة القدم", "•", "#انضباط", "•", "#تحدّي"];
+
+export function DisciplineSection({ lang = "ar" }: { lang?: "ar" | "en" }) {
+  const { heading1, heading2, body, cta } = content[lang];
+  const isAr = lang === "ar";
+
+  // Duplicate items 4 times for seamless infinite loop
+  const beigeRepeated = [...Array(4)].flatMap(() => marqueeBeigeItems);
+  const blackRepeated = [...Array(4)].flatMap(() => marqueeBlackItems);
+
   return (
-    <section
-      className="relative py-24 px-6 md:px-11 overflow-hidden"
-      style={{
-        backgroundImage: `url("/wp/wp-content/uploads/2024/11/rex-football-club-playground.jpeg")`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-    >
-      <div className="absolute inset-0 bg-[#0C0C0F]/80" />
-      <div className="relative z-10 max-w-2xl">
-        <h3 className="font-[Shubbak] font-black text-3xl md:text-4xl text-white leading-tight mb-4">
-          بإنضباطك، تقدر تغير اللعبة كلها.
-        </h3>
-        <p className="font-[Shubbak] text-white/70 text-base mb-8">
-          انطلق في رحلة تحول شيقة من خلال عالم مدى لكرة القدم.
-        </p>
-        <Link
-          href="https://www.youtube.com/watch?v=Yp4k6eSGgWw&ab_channel=ADFootballTrainingVideos"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-3 text-white font-[Shubbak] font-bold text-sm hover:text-[#AFFE3D] transition-colors"
+    <>
+      {/* Video Card Section with proper background */}
+      <section className="bg-[#F7F7F7] py-20 px-6">
+        <div
+          className="relative max-w-[1400px] mx-auto rounded-3xl overflow-hidden"
+          style={{ minHeight: "620px" }}
         >
-          <span>شاهد تدريباتنا</span>
-          <span className="w-8 h-8 rounded-full border border-white/40 flex items-center justify-center hover:border-[#AFFE3D] transition-colors">
-            <svg viewBox="0 0 448 512" className="w-3 h-3 fill-current ms-0.5">
-              <path d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z" />
-            </svg>
-          </span>
-        </Link>
+          {/* Background Image */}
+          <div
+            className="absolute inset-0 w-full h-full"
+            style={{
+              backgroundImage: `url("/wp/wp-content/uploads/2024/11/rex-football-club-playground.jpeg")`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+          />
+
+          {/* Gradient Overlay (darker on the right for RTL) */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background: "linear-gradient(to left, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0.15) 100%)",
+            }}
+          />
+
+          {/* Content positioned on the RIGHT */}
+          <div
+            className="absolute top-1/2 right-16 transform -translate-y-1/2 z-10"
+            style={{
+              textAlign: "right",
+              direction: "rtl",
+              maxWidth: "600px",
+            }}
+          >
+            {/* Heading */}
+            <h2 className="font-[Shubbak] font-black text-5xl md:text-6xl text-white leading-tight mb-4">
+              {heading1}
+              <br />
+              {heading2}
+            </h2>
+
+            {/* Body Text */}
+            <p className="font-[Shubbak] text-white/90 text-base leading-relaxed mb-8">
+              {body}
+            </p>
+
+            {/* Play Button */}
+            <a
+              href="https://www.youtube.com/watch?v=Yp4k6eSGgWw&ab_channel=ADFootballTrainingVideos"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-4 text-white font-[Shubbak] font-bold text-base hover:text-[#AFFE3D] transition-colors"
+            >
+              <span>{cta}</span>
+              <span
+                className="w-14 h-14 rounded-full border-2 border-white flex items-center justify-center hover:border-[#AFFE3D] transition-colors shrink-0"
+              >
+                <svg viewBox="0 0 448 512" className="w-4 h-4 fill-current ml-1">
+                  <path d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z" />
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* X-shaped Crossed Marquee Bands - FIXED INTERSECTION */}
+      <div
+        className="relative w-full overflow-hidden flex items-center justify-center"
+        style={{ height: "260px" }}
+      >
+        {/* Band 1: Beige (rotated upward to the right) */}
+        <div
+          className="absolute overflow-hidden whitespace-nowrap"
+          style={{
+            top: "50%",
+            left: "-8%",
+            width: "116%",
+            padding: "1.25rem 0",
+            backgroundColor: "#c9c5b2",
+            transform: "translateY(-50%) rotate(-4deg) translateY(-25px)",
+            zIndex: 2,
+          }}
+        >
+          <div className="flex gap-10 animate-marquee-rtl-seamless items-center">
+            {beigeRepeated.map((item, i) => (
+              <span
+                key={i}
+                className="font-[Shubbak] font-black text-2xl md:text-3xl flex-shrink-0"
+                style={{ color: item === "•" ? "#7A6E5A" : "#0a0a0a" }}
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Band 2: Black (rotated downward to the right) */}
+        <div
+          className="absolute overflow-hidden whitespace-nowrap"
+          style={{
+            top: "50%",
+            left: "-8%",
+            width: "116%",
+            padding: "1.25rem 0",
+            backgroundColor: "#0a0a0a",
+            transform: "translateY(-50%) rotate(4deg) translateY(25px)",
+            zIndex: 1,
+          }}
+        >
+          <div className="flex gap-10 animate-marquee-rtl-seamless items-center">
+            {blackRepeated.map((item, i) => (
+              <span
+                key={i}
+                className="font-[Shubbak] font-black text-2xl md:text-3xl flex-shrink-0"
+                style={{ color: item === "•" ? "#3A3A3A" : "#ffffff" }}
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
-    </section>
+    </>
   );
 }

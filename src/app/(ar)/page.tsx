@@ -1,29 +1,29 @@
-import { Navbar }           from "@/components/sites/mda/Navbar";
+import { Navbar }          from "@/components/sites/mda/Navbar";
 import { Hero }             from "@/components/sites/mda/Hero";
 import { AboutSection }     from "@/components/sites/mda/AboutSection";
 import { ProgramsSection }  from "@/components/sites/mda/ProgramsSection";
 import { MarqueeBanner }    from "@/components/sites/mda/MarqueeBanner";
 import { DisciplineSection } from "@/components/sites/mda/DisciplineSection";
 import { NewsSection }      from "@/components/sites/mda/NewsSection";
+import { BlackHashtagSection } from "@/components/sites/mda/BlackHashtagSection";
 import { AiSection }        from "@/components/sites/mda/AiSection";
-import { PartnersSection }  from "@/components/sites/mda/PartnersSection";
 import { Footer }           from "@/components/sites/mda/Footer";
 
-export default function Home() {
+export default function ArabicHomePage() {
   return (
     <>
-      <Navbar />
+      <Navbar lang="ar" />
       <main>
-        <Hero />
-        <AboutSection />
-        <ProgramsSection />
-        <MarqueeBanner />
-        <DisciplineSection />
-        <NewsSection />
-        <AiSection />
-        <PartnersSection />
+        <Hero lang="ar" />
+        <AboutSection lang="ar" />
+        <ProgramsSection lang="ar" />
+        <MarqueeBanner lang="ar" />
+        <DisciplineSection lang="ar" />
+        <NewsSection lang="ar" />
+        <BlackHashtagSection />
+        <AiSection lang="ar" />
       </main>
-      <Footer />
+      <Footer lang="ar" />
     </>
   );
 }

@@ -1,128 +1,164 @@
 import Image from "next/image";
 import Link from "next/link";
 
+// Simple Icons — all share viewBox="0 0 24 24", filled, same visual weight
 const socialLinks = [
   {
-    label: "Facebook",
-    href: "#",
-    icon: (
-      <svg viewBox="0 0 512 512" className="w-4 h-4 fill-current" xmlns="http://www.w3.org/2000/svg">
-        <path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z" />
-      </svg>
-    ),
-  },
-  {
-    label: "TikTok",
-    href: "#",
-    icon: (
-      <svg viewBox="0 0 448 512" className="w-4 h-4 fill-current" xmlns="http://www.w3.org/2000/svg">
-        <path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z" />
-      </svg>
-    ),
-  },
-  {
-    label: "YouTube",
-    href: "https://www.youtube.com/watch?v=Yp4k6eSGgWw&ab_channel=ADFootballTrainingVideos",
-    icon: (
-      <svg viewBox="0 0 576 512" className="w-4 h-4 fill-current" xmlns="http://www.w3.org/2000/svg">
-        <path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z" />
-      </svg>
-    ),
+    label: "Instagram",
+    href: "https://www.instagram.com/mdafootballclub/",
+    viewBox: "0 0 24 24",
+    path: "M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12c0 3.259.012 3.668.072 4.948.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24c3.259 0 3.668-.012 4.948-.072 1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.689.072-4.948 0-3.259-.012-3.667-.072-4.947-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06zm0 3.678a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z",
   },
   {
     label: "WhatsApp",
     href: "#",
-    icon: (
-      <svg viewBox="0 0 448 512" className="w-4 h-4 fill-current" xmlns="http://www.w3.org/2000/svg">
-        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6z" />
-      </svg>
-    ),
+    viewBox: "0 0 24 24",
+    path: "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z",
   },
   {
-    label: "Instagram",
+    label: "YouTube",
+    href: "https://www.youtube.com/watch?v=Yp4k6eSGgWw&ab_channel=ADFootballTrainingVideos",
+    viewBox: "0 0 24 24",
+    path: "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z",
+  },
+  {
+    label: "TikTok",
     href: "#",
-    icon: (
-      <svg viewBox="0 0 448 512" className="w-4 h-4 fill-current" xmlns="http://www.w3.org/2000/svg">
-        <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8z" />
-      </svg>
-    ),
+    viewBox: "0 0 24 24",
+    path: "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z",
+  },
+  {
+    label: "Facebook",
+    href: "#",
+    viewBox: "0 0 24 24",
+    path: "M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z",
   },
 ];
 
-export function Hero() {
+const content = {
+  ar: {
+    clubTag:   "[ نادي مدى ]",
+    headline1: "وقوتك",
+    headline2: "بمعاير ملهاش آخر",
+    tagline:   "⚽ نبني شخصية قوية بجد قد الجد.",
+    scrollCta: "اكتشف مدني!",
+    socialPosition: "bottom",
+  },
+  en: {
+    clubTag:   "[ Mda CLUB ]",
+    headline1: "Endless possibilities",
+    headline2: "Boundless standards",
+    highlight: "Unstoppable professionalism",
+    tagline:   "For every MDAwy, a journey of sports like no other.",
+    scrollCta: "Explore Mda!",
+    socialPosition: "side",
+  },
+} as const;
+
+export function Hero({ lang = "ar" }: { lang?: "ar" | "en" }) {
+  const c = content[lang];
+
   return (
     <section
-      className="relative min-h-screen flex flex-col justify-end overflow-hidden"
+      className="relative h-screen flex items-center justify-center overflow-hidden"
       style={{
         backgroundImage: `url("/wp/wp-content/uploads/2024/11/rex-football-club-team.jpeg")`,
         backgroundSize: "cover",
-        backgroundPosition: "center",
+        backgroundPosition: "center top",
       }}
     >
       {/* Dark overlay */}
-      <div className="absolute inset-0 bg-[#0E0E29]/70" />
+      <div className="absolute inset-0 bg-black/20" />
 
-      {/* Content */}
-      <div className="relative z-10 flex flex-col md:flex-row items-end justify-between gap-10 px-11 pb-20 pt-40">
-        {/* Left — headline */}
-        <div className="flex flex-col gap-4 max-w-xl">
-          <span className="text-white/60 font-[Shubbak] text-sm tracking-widest">
-            [ نادي مدى ]
-          </span>
-          <h1 className="text-white font-[Shubbak] font-black text-5xl md:text-7xl leading-tight">
-            احترافيتنا
-            <br />
-            وقوتك
+      {/* Main content - centered */}
+      <div className="relative z-10 flex flex-col items-center text-center px-6">
+        <span className="text-[#AFFE3D] font-[Shubbak] text-sm tracking-widest mb-4">
+          {c.clubTag}
+        </span>
+
+        {lang === "ar" ? (
+          <h1 className="font-[Shubbak] font-black leading-tight">
+            <span className="block text-[#AFFE3D] text-6xl md:text-8xl">{c.headline1}</span>
+            <span className="block text-white text-5xl md:text-7xl mt-2">{c.headline2}</span>
           </h1>
-          <h2 className="text-white font-[Shubbak] font-black text-4xl md:text-6xl leading-tight">
-            بمعايير ملهاش آخر
-          </h2>
-          <p className="flex items-center gap-3 text-white/80 font-[Shubbak] text-base mt-2">
-            <Image
-              src="/wp/wp-content/uploads/2024/10/football-shoot-icon-white-SL.svg"
-              alt=""
-              width={30}
-              height={30}
-            />
-            بنبني شخصية قوية بجد قد الجد.
-          </p>
-        </div>
+        ) : (
+          <>
+            <h1 className="text-white font-[Shubbak] font-black text-6xl md:text-8xl leading-tight">
+              {c.headline1}
+            </h1>
+            <h2 className="text-white font-[Shubbak] font-black text-5xl md:text-7xl leading-tight mt-2">
+              {c.headline2}
+              <br />
+              {"highlight" in c && (
+                <span className="text-[#AFFE3D]">{c.highlight}</span>
+              )}
+            </h2>
+          </>
+        )}
 
-        {/* Right — social + scroll cue */}
-        <div className="flex flex-col items-center gap-6">
-          {/* Social icons */}
-          <div className="flex flex-col gap-4">
-            {socialLinks.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={s.label}
-                className="text-white hover:text-[#AFFE3D] transition-colors"
-              >
-                {s.icon}
-              </a>
-            ))}
-          </div>
-
-          {/* Scroll cue */}
-          <div className="flex flex-col items-center gap-2 mt-4">
-            <Image
-              src="/wp/wp-content/uploads/2024/04/icon-10.svg"
-              alt=""
-              width={25}
-              height={42}
-            />
-            <Link
-              href="#explore"
-              className="text-white font-[Shubbak] text-sm hover:text-[#AFFE3D] transition-colors"
-            >
-              اكتشف مدى!
-            </Link>
-          </div>
-        </div>
+        <p className="flex items-center gap-3 text-white font-[Shubbak] text-base mt-6">
+          <Image
+            src="/wp/wp-content/uploads/2024/10/football-shoot-icon-white-SL.svg"
+            alt=""
+            width={30}
+            height={30}
+          />
+          {c.tagline}
+        </p>
       </div>
+
+      {/* Scroll indicator - bottom center */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2">
+        <Image
+          src="/wp/wp-content/uploads/2024/04/icon-10.svg"
+          alt=""
+          width={25}
+          height={42}
+        />
+        <Link
+          href="#explore"
+          className="text-white font-[Shubbak] text-sm hover:text-[#AFFE3D] transition-colors"
+        >
+          {c.scrollCta}
+        </Link>
+      </div>
+
+      {/* Social icons - bottom right for AR, side for EN */}
+      {lang === "ar" ? (
+        <div className="absolute bottom-8 right-11 z-10 flex flex-row items-center gap-5">
+          {socialLinks.map((s) => (
+            <a
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={s.label}
+              className="text-white hover:text-[#AFFE3D] transition-colors"
+            >
+              <svg viewBox={s.viewBox} className="w-5 h-5 fill-current">
+                <path d={s.path} />
+              </svg>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div className="absolute right-11 top-1/2 -translate-y-1/2 z-10 flex flex-col items-center gap-5">
+          {socialLinks.map((s) => (
+            <a
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={s.label}
+              className="text-white hover:text-[#AFFE3D] transition-colors"
+            >
+              <svg viewBox={s.viewBox} className="w-5 h-5 fill-current">
+                <path d={s.path} />
+              </svg>
+            </a>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

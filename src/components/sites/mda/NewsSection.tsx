@@ -1,81 +1,88 @@
-import Image from "next/image";
-import Link from "next/link";
+﻿import Image from "next/image";
 
-const articles = [
-  {
-    href: "/post-academy-3",
-    title: "كل ما تحتاج معرفته عن أكاديمية كرة القدم",
-    img: "/wp/wp-content/uploads/2021/06/blog02-720x400.jpg",
+const content = {
+  ar: {
+    tag: "[ المجلة ]",
+    titleBeige: "مدى",
+    titleBlack: "مجلة",
+    body: "خليك على اطلاع بآخر أخبار المداويا اكتشف خطط التدريب واحصل على نصائح قيمة من أفضل المدربين.",
+    articles: [
+      { href: "/post-academy-1", title: "كل ما تحتاج معرفته عن أكاديمية كرة القدم", img: "/wp/wp-content/uploads/2021/06/blog02-720x400.jpg" },
+      { href: "/post-academy-2", title: "كل ما تحتاج معرفته عن أكاديمية كرة القدم", img: "/wp/wp-content/uploads/2021/06/blog02-720x400.jpg" },
+      { href: "/post-academy-3", title: "كل ما تحتاج معرفته عن أكاديمية كرة القدم", img: "/wp/wp-content/uploads/2021/06/blog02-720x400.jpg" },
+    ],
   },
-  {
-    href: "/post-academy-4",
-    title: "كل ما تحتاج معرفته عن أكاديمية كرة القدم",
-    img: "/wp/wp-content/uploads/2021/06/blog02-720x400.jpg",
+  en: {
+    tag: "[ Magazine ]",
+    titleBeige: "Mda",
+    titleBlack: "Magazine",
+    body: "Stay up to date with the latest Mdawya news, discover training plans, and get valuable tips from the best coaches.",
+    articles: [
+      { href: "/en/post-1", title: "Everything You Need to Know About Football Academy", img: "/wp/wp-content/uploads/2021/06/blog02-720x400.jpg" },
+      { href: "/en/post-2", title: "Everything You Need to Know About Football Academy", img: "/wp/wp-content/uploads/2021/06/blog02-720x400.jpg" },
+      { href: "/en/post-3", title: "Everything You Need to Know About Football Academy", img: "/wp/wp-content/uploads/2021/06/blog02-720x400.jpg" },
+    ],
   },
-  {
-    href: "/post-academy-5",
-    title: "كل ما تحتاج معرفته عن أكاديمية كرة القدم",
-    img: "/wp/wp-content/uploads/2021/06/blog02-720x400.jpg",
-  },
-];
+} as const;
 
-export function NewsSection() {
+export function NewsSection({ lang = "ar" }: { lang?: "ar" | "en" }) {
+  const { tag, titleBeige, titleBlack, body, articles } = content[lang];
+  const isAr = lang === "ar";
+
   return (
-    <section className="bg-[#F5F5F5] py-24 px-6 md:px-11">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <span className="text-[#0C0C0F]/40 font-[Shubbak] text-sm tracking-widest">
-              [ news and updates ]
+    <section className="bg-[#f5f5f5] py-24 px-6">
+      <div className="max-w-[1200px] mx-auto">
+        {/* Header with 2-column grid layout */}
+        <div className="grid md:grid-cols-2 gap-8 items-end mb-12">
+          {/* RIGHT: Title (always first in RTL) */}
+          <div className="text-right">
+            <span 
+              className="font-[Shubbak] text-sm font-semibold tracking-wider"
+              style={{ color: "#2d8a4e" }}
+            >
+              {tag}
             </span>
-            <h2 className="mt-2 font-[Shubbak] font-black text-3xl md:text-4xl text-[#0C0C0F]">
-              <span>See what&apos;s </span>
-              <span className="text-[#2A8754]">Happening</span>
+            <h2 className="font-[Shubbak] font-black text-5xl md:text-6xl leading-none mt-2">
+              <span style={{ color: "#c9c5b2" }}>{titleBeige}</span>{" "}
+              <span style={{ color: "#0a0a0a" }}>{titleBlack}</span>
             </h2>
-            <p className="mt-3 font-[Shubbak] text-sm text-[#0C0C0F]/60 max-w-sm">
-              Welcome to MDA News! Discover our latest updates, insights, and project highlights.
+          </div>
+
+          {/* LEFT: Description */}
+          <div className="text-right">
+            <p 
+              className="font-[Shubbak] text-base leading-relaxed"
+              style={{ color: "#666" }}
+            >
+              {body}
             </p>
           </div>
-          <Link
-            href="/news"
-            className="inline-flex items-center gap-2 bg-[#0C0C0F] text-white font-[Shubbak] font-bold text-sm px-6 py-3 rounded-full hover:bg-[#2A8754] transition-colors self-start md:self-auto"
-          >
-            more news
-            <svg viewBox="0 0 24 24" className="w-4 h-4 fill-none stroke-current" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </Link>
         </div>
 
-        {/* Articles grid */}
+        {/* 3 Cards */}
         <div className="grid md:grid-cols-3 gap-6">
-          {articles.map((a) => (
-            <Link
-              key={a.href}
-              href={a.href}
-              className="group flex flex-col gap-4"
+          {articles.map((article) => (
+            <a
+              key={article.href}
+              href={article.href}
+              className="group flex flex-col"
             >
-              <div className="overflow-hidden rounded-xl aspect-[1.8/1]">
+              <div className="overflow-hidden rounded-xl mb-4">
                 <Image
-                  src={a.img}
-                  alt={a.title}
+                  src={article.img}
+                  alt={article.title}
                   width={720}
                   height={400}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-[280px] object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <h4 className="font-[Shubbak] font-bold text-base text-[#0C0C0F] group-hover:text-[#2A8754] transition-colors">
-                {a.title}
-              </h4>
-              <span className="inline-flex items-center gap-1 text-[#0C0C0F] font-bold text-xs uppercase tracking-wider hover:text-[#2A8754] transition-colors">
-                <span className="w-6 h-px bg-current inline-block" />
-                اقرأ المزيد
-                <svg viewBox="0 0 12 32" className="h-4 fill-current">
-                  <path d="M8.375 16L.437 8.062C-.125 7.5-.125 6.5.438 5.938s1.563-.563 2.126 0l9 9c.562.562.624 1.5.062 2.062l-9.063 9.063c-.312.312-.687.437-1.062.437s-.75-.125-1.063-.438c-.562-.562-.562-1.562 0-2.125z" />
-                </svg>
-              </span>
-            </Link>
+              <h3 
+                className="font-[Shubbak] font-bold text-lg leading-snug text-right"
+                style={{ color: "#0a0a0a" }}
+              >
+                {article.title}
+              </h3>
+            </a>
           ))}
         </div>
       </div>

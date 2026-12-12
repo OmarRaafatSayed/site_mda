@@ -3,7 +3,6 @@ import { Navbar }     from "@/components/sites/mda/Navbar";
 import { Footer }     from "@/components/sites/mda/Footer";
 import { FaqHero }    from "@/components/sites/mda/faq/FaqHero";
 import { FaqAccordion } from "@/components/sites/mda/faq/FaqAccordion";
-import { AiSection }  from "@/components/sites/mda/AiSection";
 
 export const metadata: Metadata = {
   title: "الأسئلة الشائعة — MDA Football Club",
@@ -85,7 +84,6 @@ export default function FaqPage() {
         {faqGroups.map((g, i) => (
           <FaqAccordion key={g.title} title={g.title} items={g.items} dark={i % 2 === 1} />
         ))}
-        <AiSection />
       </main>
       <Footer />
     </>

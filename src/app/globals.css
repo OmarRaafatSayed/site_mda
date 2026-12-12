@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
@@ -120,9 +120,24 @@
   }
   html {
     @apply font-sans antialiased;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
   }
   body {
     @apply bg-background text-foreground min-h-full flex flex-col;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+  }
+  main {
+    max-width: 100%;
+    margin: 0 auto;
+    overflow-x: hidden;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
@@ -135,6 +150,14 @@
   .bg-hero      { background-color: #0E0E29; }
   .bg-dark-card { background-color: #0C0C0F; }
   .text-muted-ar { color: rgba(12,12,15,0.6); }
+}
+
+/* ── Why MDA Card Hover ──────────────────────────────────── */
+.why-card:hover h4 {
+  color: #000 !important;
+}
+.why-card:hover img.card-icon {
+  filter: brightness(0) !important;
 }
 
 /* ── Marquee animation ───────────────────────────────────── */
@@ -151,4 +174,14 @@
 }
 .animate-marquee-ltr {
   animation: marquee-ltr 20s linear infinite;
+}
+/* ── Seamless Marquee animation ──────────────────────────── */
+@keyframes marquee-rtl-seamless {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-25%); }
+}
+.animate-marquee-rtl-seamless {
+  animation: marquee-rtl-seamless 30s linear infinite;
+  display: inline-flex;
+  width: max-content;
 }
