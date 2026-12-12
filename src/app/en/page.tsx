@@ -5,7 +5,6 @@ import { AboutSection }    from "@/components/sites/mda/AboutSection";
 import { ProgramsSection } from "@/components/sites/mda/ProgramsSection";
 import { DisciplineSection } from "@/components/sites/mda/DisciplineSection";
 import { NewsSection }     from "@/components/sites/mda/NewsSection";
-import { AiSection }       from "@/components/sites/mda/AiSection";
 
 import { Footer }          from "@/components/sites/mda/Footer";
 
@@ -24,7 +23,6 @@ export default function EnglishHomePage() {
         <ProgramsSection lang="en" />
         <DisciplineSection lang="en" />
         <NewsSection lang="en" />
-        <AiSection lang="en" />
       </main>
       <Footer lang="en" />
     </>

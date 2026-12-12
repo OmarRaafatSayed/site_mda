@@ -4,7 +4,6 @@ import { AboutSection }     from "@/components/sites/mda/AboutSection";
 import { ProgramsSection }  from "@/components/sites/mda/ProgramsSection";
 import { DisciplineSection } from "@/components/sites/mda/DisciplineSection";
 import { NewsSection }      from "@/components/sites/mda/NewsSection";
-import { AiSection }        from "@/components/sites/mda/AiSection";
 import { Footer }           from "@/components/sites/mda/Footer";
 
 export default function ArabicHomePage() {
@@ -17,7 +16,6 @@ export default function ArabicHomePage() {
         <ProgramsSection lang="ar" />
         <DisciplineSection lang="ar" />
         <NewsSection lang="ar" />
-        <AiSection lang="ar" />
       </main>
       <Footer lang="ar" />
     </>
