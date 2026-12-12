@@ -3,7 +3,6 @@ import { Navbar }      from "@/components/sites/mda/Navbar";
 import { Footer }      from "@/components/sites/mda/Footer";
 import { ContactHero }  from "@/components/sites/mda/contact/ContactHero";
 import { ContactForm }  from "@/components/sites/mda/contact/ContactForm";
-import { ContactInfo }  from "@/components/sites/mda/contact/ContactInfo";
 
 export const metadata: Metadata = {
   title: "تواصل معنا — MDA Football Club",
@@ -17,7 +16,6 @@ export default function ContactPage() {
       <main>
         <ContactHero />
         <ContactForm />
-        <ContactInfo />
       </main>
       <Footer />
     </>

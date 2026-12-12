@@ -33,75 +33,94 @@ const socials = [
 
 export function ContactInfo() {
   return (
-    <section className="bg-[#0C0C0F] py-20 px-6 md:px-11">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-12">
-
-        {/* Address */}
-        <div className="flex flex-col gap-4">
-          <span className="font-[Shubbak] font-bold text-white/40 text-xs uppercase tracking-widest">
-            العنوان
-          </span>
-          <p className="font-[Shubbak] text-white/80 text-sm leading-loose">
-            مبنى 12، المنطقة الرابعة، شارع 15
-            <br />
-            مدينة الشيخ زايد،
-            <br />
-            محافظة الجيزة، القاهرة، مصر.
-          </p>
+    <>
+      {/* Map */}
+      <section className="bg-[#F5F5F5] py-0">
+        <div className="w-full h-[500px]">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3453.123!2d31.012!3d30.021!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzDCsDAxJzE1LjYiTiAzMcKwMDAnNDMuMiJF!5e0!3m2!1sen!2seg!4v1234567890"
+            width="100%"
+            height="100%"
+            style={{ border: 0 }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            title="MDA Football Club Location"
+          />
         </div>
+      </section>
 
-        {/* Phone & Email */}
-        <div className="flex flex-col gap-4">
-          <span className="font-[Shubbak] font-bold text-white/40 text-xs uppercase tracking-widest">
-            الهاتف والبريد
-          </span>
-          <a
-            href="tel:+2012135941"
-            dir="ltr"
-            className="font-[Shubbak] text-white/80 text-sm hover:text-[#AFFE3D] transition-colors w-fit"
-          >
-            +2012135941
-          </a>
-          <a
-            href="mailto:academy@rex.eg"
-            dir="ltr"
-            className="font-[Shubbak] text-white/80 text-sm hover:text-[#AFFE3D] transition-colors w-fit"
-          >
-            academy@rex.eg
-          </a>
-          <a
-            href="mailto:info@mdafc.com"
-            dir="ltr"
-            className="font-[Shubbak] text-white/80 text-sm hover:text-[#AFFE3D] transition-colors w-fit"
-          >
-            info@mdafc.com
-          </a>
-        </div>
+      {/* Contact Info */}
+      <section className="bg-[#0C0C0F] py-20 px-6 md:px-11">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-12">
 
-        {/* Social */}
-        <div className="flex flex-col gap-4">
-          <span className="font-[Shubbak] font-bold text-white/40 text-xs uppercase tracking-widest">
-            تابعنا
-          </span>
-          <div className="flex items-center gap-5">
-            {socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={s.label}
-                className="text-white/70 hover:text-[#AFFE3D] hover:scale-110 transition-all"
-              >
-                <svg viewBox={s.viewBox} className="w-5 h-5 fill-current">
-                  <path d={s.path} />
-                </svg>
-              </a>
-            ))}
+          {/* Address */}
+          <div className="flex flex-col gap-4">
+            <span className="font-[Shubbak] font-bold text-white/40 text-xs uppercase tracking-widest">
+              العنوان
+            </span>
+            <p className="font-[Shubbak] text-white/80 text-sm leading-loose">
+              مبنى 12، المنطقة الرابعة، شارع 15
+              <br />
+              مدينة الشيخ زايد،
+              <br />
+              محافظة الجيزة، القاهرة، مصر.
+            </p>
           </div>
-        </div>
 
-      </div>
-    </section>
+          {/* Phone & Email */}
+          <div className="flex flex-col gap-4">
+            <span className="font-[Shubbak] font-bold text-white/40 text-xs uppercase tracking-widest">
+              الهاتف والبريد
+            </span>
+            <a
+              href="tel:+2012135941"
+              dir="ltr"
+              className="font-[Shubbak] text-white/80 text-sm hover:text-[#AFFE3D] transition-colors w-fit"
+            >
+              +2012135941
+            </a>
+            <a
+              href="mailto:academy@rex.eg"
+              dir="ltr"
+              className="font-[Shubbak] text-white/80 text-sm hover:text-[#AFFE3D] transition-colors w-fit"
+            >
+              academy@rex.eg
+            </a>
+            <a
+              href="mailto:info@mdafc.com"
+              dir="ltr"
+              className="font-[Shubbak] text-white/80 text-sm hover:text-[#AFFE3D] transition-colors w-fit"
+            >
+              info@mdafc.com
+            </a>
+          </div>
+
+          {/* Social */}
+          <div className="flex flex-col gap-4">
+            <span className="font-[Shubbak] font-bold text-white/40 text-xs uppercase tracking-widest">
+              تابعنا
+            </span>
+            <div className="flex items-center gap-5">
+              {socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  className="text-white/70 hover:text-[#AFFE3D] hover:scale-110 transition-all"
+                >
+                  <svg viewBox={s.viewBox} className="w-5 h-5 fill-current">
+                    <path d={s.path} />
+                  </svg>
+                </a>
+              ))}
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </>
   );
 }
