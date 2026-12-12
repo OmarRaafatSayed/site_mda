@@ -47,6 +47,10 @@ next-env.d.ts
 
 # Local temp files
 temp/
+*.js
+!next.config.js
+*.png
+!public/**/*.png
 
 # Mirror HTML files — raw source data, not project code
 public/mirror/
