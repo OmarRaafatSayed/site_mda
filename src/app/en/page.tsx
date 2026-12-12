@@ -23,8 +23,8 @@ export default function EnglishHomePage() {
         <Hero lang="en" />
         <AboutSection lang="en" />
         <ProgramsSection lang="en" />
-        <DisciplineSection lang="en" />
         <MarqueeBanner lang="en" />
+        <DisciplineSection lang="en" />
         <NewsSection lang="en" />
         <AiSection lang="en" />
       </main>
