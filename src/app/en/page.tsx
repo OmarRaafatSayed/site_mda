@@ -3,7 +3,6 @@ import { Navbar }          from "@/components/sites/mda/Navbar";
 import { Hero }            from "@/components/sites/mda/Hero";
 import { AboutSection }    from "@/components/sites/mda/AboutSection";
 import { ProgramsSection } from "@/components/sites/mda/ProgramsSection";
-import { MarqueeBanner }   from "@/components/sites/mda/MarqueeBanner";
 import { DisciplineSection } from "@/components/sites/mda/DisciplineSection";
 import { NewsSection }     from "@/components/sites/mda/NewsSection";
 import { AiSection }       from "@/components/sites/mda/AiSection";
@@ -23,7 +22,6 @@ export default function EnglishHomePage() {
         <Hero lang="en" />
         <AboutSection lang="en" />
         <ProgramsSection lang="en" />
-        <MarqueeBanner lang="en" />
         <DisciplineSection lang="en" />
         <NewsSection lang="en" />
         <AiSection lang="en" />

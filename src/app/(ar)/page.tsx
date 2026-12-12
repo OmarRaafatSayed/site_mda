@@ -2,7 +2,6 @@ import { Navbar }          from "@/components/sites/mda/Navbar";
 import { Hero }             from "@/components/sites/mda/Hero";
 import { AboutSection }     from "@/components/sites/mda/AboutSection";
 import { ProgramsSection }  from "@/components/sites/mda/ProgramsSection";
-import { MarqueeBanner }    from "@/components/sites/mda/MarqueeBanner";
 import { DisciplineSection } from "@/components/sites/mda/DisciplineSection";
 import { NewsSection }      from "@/components/sites/mda/NewsSection";
 import { AiSection }        from "@/components/sites/mda/AiSection";
@@ -16,7 +15,6 @@ export default function ArabicHomePage() {
         <Hero lang="ar" />
         <AboutSection lang="ar" />
         <ProgramsSection lang="ar" />
-        <MarqueeBanner lang="ar" />
         <DisciplineSection lang="ar" />
         <NewsSection lang="ar" />
         <AiSection lang="ar" />
