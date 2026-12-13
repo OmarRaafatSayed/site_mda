@@ -1,8 +1,7 @@
 import { auth } from "@/lib/auth"
 import { redirect } from "next/navigation"
-import { Navbar } from "@/components/sites/mda/Navbar"
-import { Footer } from "@/components/sites/mda/Footer"
-import { DashboardSidebar } from "@/components/dashboard/DashboardSidebar"
+import { MobileBottomNav } from "@/components/dashboard/MobileBottomNav"
+import { DesktopNav } from "@/components/dashboard/DesktopNav"
 
 export default async function ParentDashboardLayout({
   children,
@@ -20,18 +19,14 @@ export default async function ParentDashboardLayout({
   }
 
   return (
-    <div className="min-h-screen bg-[#f7f7f7] flex flex-col" dir="rtl">
-      <Navbar lang="ar" variant="dashboard" user={session.user} />
+    <div className="min-h-screen bg-[#f7f7f7]" dir="rtl">
+      <DesktopNav user={session.user} />
       
-      <div className="flex-1 flex flex-col lg:flex-row pt-[72px]">
-        <DashboardSidebar user={session.user} />
-        
-        <main className="flex-1 min-w-0 w-full">
-          {children}
-        </main>
-      </div>
-      
-      <Footer lang="ar" />
+      <main className="w-full pb-24 lg:pb-0">
+        {children}
+      </main>
+
+      <MobileBottomNav accountType="PARENT" />
     </div>
   )
 }

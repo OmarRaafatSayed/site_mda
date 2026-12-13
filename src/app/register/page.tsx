@@ -5,6 +5,21 @@ import { useRouter } from "next/navigation"
 import { signIn } from "next-auth/react"
 import Link from "next/link"
 import { registerUser } from "./actions"
+import {
+  PlayerIcon,
+  ParentIcon,
+  UserIcon,
+  MailIcon,
+  LockIcon,
+  PhoneIcon,
+  EyeIcon,
+  EyeOffIcon,
+  CheckCircleIcon,
+  AlertCircleIcon,
+  LoaderIcon,
+  ArrowLeftIcon,
+  FootballIcon,
+} from "@/components/ui/icons"
 
 type AccountType = "PLAYER" | "PARENT"
 
@@ -14,6 +29,8 @@ export default function RegisterPage() {
   const [accountType, setAccountType] = useState<AccountType | null>(null)
   const [loading, setLoading] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [showPassword, setShowPassword] = useState(false)
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -158,50 +175,122 @@ export default function RegisterPage() {
   // Step 1: Account Type Selection
   if (step === 1) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8" dir="rtl">
-        <div className="max-w-4xl w-full space-y-8">
+      <div className="min-h-screen flex items-center justify-center bg-[#F5F5F5] py-8 md:py-12 px-4" dir="rtl">
+        <div className="max-w-5xl w-full space-y-6 md:space-y-8">
+          {/* Header */}
           <div className="text-center">
-            <h2 className="text-3xl font-bold text-gray-900">إنشاء حساب جديد</h2>
-            <p className="mt-2 text-sm text-gray-600">اختر نوع الحساب المناسب لك</p>
+            <div className="flex justify-center mb-4">
+              <div className="w-16 h-16 bg-gradient-to-br from-[#2d8a4e] to-[#246d3d] rounded-2xl flex items-center justify-center shadow-lg">
+                <FootballIcon className="w-8 h-8 text-white" strokeWidth={2.5} />
+              </div>
+            </div>
+            <h1 className="text-3xl md:text-4xl font-black text-[#0c0c0f] font-[Shubbak] mb-2">
+              إنشاء حساب جديد
+            </h1>
+            <p className="text-[#6b7280] font-[Shubbak] text-sm md:text-base">
+              اختر نوع الحساب المناسب لك للبدء في رحلتك مع نادي مدى
+            </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6 mt-8">
+          {/* Account Type Cards */}
+          <div className="grid md:grid-cols-2 gap-4 md:gap-6">
             {/* Player Card */}
             <button
               onClick={() => handleAccountTypeSelect("PLAYER")}
-              className="relative bg-white p-8 rounded-xl shadow-sm border-2 border-gray-200 hover:border-[#2d8a4e] hover:shadow-md transition-all duration-200 text-right group"
+              className="group relative bg-white p-6 md:p-8 rounded-2xl border-2 border-[#e5e7eb] hover:border-[#2d8a4e] hover:shadow-lg transition-all duration-300 text-right overflow-hidden"
             >
-              <div className="absolute top-4 left-4 text-5xl">🎮</div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">لاعب</h3>
-              <p className="text-gray-600 mb-4">
-                سجّل كلاعب للوصول إلى برنامجك التدريبي ومتابعة اشتراكك
-              </p>
-              <div className="text-[#2d8a4e] font-medium group-hover:underline">
-                اختيار ←
+              {/* Background Pattern */}
+              <div className="absolute inset-0 bg-gradient-to-br from-[#2d8a4e]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              
+              <div className="relative z-10">
+                {/* Icon */}
+                <div className="flex justify-between items-start mb-4">
+                  <div className="w-14 h-14 bg-[#2d8a4e]/10 rounded-xl flex items-center justify-center group-hover:bg-[#2d8a4e] transition-colors duration-300">
+                    <PlayerIcon className="w-7 h-7 text-[#2d8a4e] group-hover:text-white transition-colors duration-300" strokeWidth={2} />
+                  </div>
+                  <ArrowLeftIcon className="w-5 h-5 text-[#2d8a4e] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rotate-180" />
+                </div>
+
+                {/* Content */}
+                <h3 className="text-xl md:text-2xl font-bold text-[#0c0c0f] mb-2 font-[Shubbak]">
+                  حساب لاعب
+                </h3>
+                <p className="text-[#6b7280] font-[Shubbak] text-sm md:text-base leading-relaxed mb-4">
+                  سجّل كلاعب للوصول إلى برنامجك التدريبي ومتابعة اشتراكك وتطورك الرياضي
+                </p>
+
+                {/* Features */}
+                <div className="space-y-2 text-sm text-[#6b7280] font-[Shubbak]">
+                  <div className="flex items-center gap-2">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#2d8a4e]" />
+                    <span>الوصول للبرنامج التدريبي الخاص</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#2d8a4e]" />
+                    <span>متابعة الاشتراكات والحصص</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#2d8a4e]" />
+                    <span>تتبع التقدم والإنجازات</span>
+                  </div>
+                </div>
               </div>
             </button>
 
             {/* Parent Card */}
             <button
               onClick={() => handleAccountTypeSelect("PARENT")}
-              className="relative bg-white p-8 rounded-xl shadow-sm border-2 border-gray-200 hover:border-[#2d8a4e] hover:shadow-md transition-all duration-200 text-right group"
+              className="group relative bg-white p-6 md:p-8 rounded-2xl border-2 border-[#e5e7eb] hover:border-[#2d8a4e] hover:shadow-lg transition-all duration-300 text-right overflow-hidden"
             >
-              <div className="absolute top-4 left-4 text-5xl">👨‍👦</div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">ولي أمر</h3>
-              <p className="text-gray-600 mb-4">
-                سجّل كولي أمر لمتابعة تقدم أبنائك اللاعبين واشتراكاتهم
-              </p>
-              <div className="text-[#2d8a4e] font-medium group-hover:underline">
-                اختيار ←
+              {/* Background Pattern */}
+              <div className="absolute inset-0 bg-gradient-to-br from-[#2d8a4e]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              
+              <div className="relative z-10">
+                {/* Icon */}
+                <div className="flex justify-between items-start mb-4">
+                  <div className="w-14 h-14 bg-[#2d8a4e]/10 rounded-xl flex items-center justify-center group-hover:bg-[#2d8a4e] transition-colors duration-300">
+                    <ParentIcon className="w-7 h-7 text-[#2d8a4e] group-hover:text-white transition-colors duration-300" strokeWidth={2} />
+                  </div>
+                  <ArrowLeftIcon className="w-5 h-5 text-[#2d8a4e] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rotate-180" />
+                </div>
+
+                {/* Content */}
+                <h3 className="text-xl md:text-2xl font-bold text-[#0c0c0f] mb-2 font-[Shubbak]">
+                  حساب ولي أمر
+                </h3>
+                <p className="text-[#6b7280] font-[Shubbak] text-sm md:text-base leading-relaxed mb-4">
+                  سجّل كولي أمر لمتابعة تقدم أبنائك اللاعبين واشتراكاتهم ونشاطاتهم
+                </p>
+
+                {/* Features */}
+                <div className="space-y-2 text-sm text-[#6b7280] font-[Shubbak]">
+                  <div className="flex items-center gap-2">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#2d8a4e]" />
+                    <span>متابعة جميع أبنائك اللاعبين</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#2d8a4e]" />
+                    <span>إدارة الاشتراكات والمدفوعات</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#2d8a4e]" />
+                    <span>تلقي التقارير والإشعارات</span>
+                  </div>
+                </div>
               </div>
             </button>
           </div>
 
+          {/* Footer */}
           <div className="text-center pt-4">
-            <p className="text-sm text-gray-600">
+            <p className="text-[#6b7280] font-[Shubbak] text-sm">
               لديك حساب بالفعل؟{" "}
-              <Link href="/login" className="font-medium text-[#2d8a4e] hover:underline">
+              <Link
+                href="/login"
+                className="font-medium text-[#2d8a4e] hover:text-[#246d3d] transition-colors inline-flex items-center gap-1"
+              >
                 سجّل الدخول
+                <ArrowLeftIcon className="w-3.5 h-3.5 rotate-180" />
               </Link>
             </p>
           </div>
@@ -212,32 +301,54 @@ export default function RegisterPage() {
 
   // Step 2: Registration Form
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8" dir="rtl">
-      <div className="max-w-md w-full space-y-8">
-        <div>
-          <button
-            onClick={() => setStep(1)}
-            className="text-sm text-gray-600 hover:text-gray-900 mb-4 flex items-center gap-2"
-          >
-            → العودة لاختيار نوع الحساب
-          </button>
-          <h2 className="text-3xl font-bold text-gray-900">
-            {accountType === "PLAYER" ? "تسجيل لاعب" : "تسجيل ولي أمر"}
-          </h2>
-          <p className="mt-2 text-sm text-gray-600">املأ البيانات التالية لإنشاء حسابك</p>
-        </div>
+    <div className="min-h-screen flex items-center justify-center bg-[#F5F5F5] py-8 md:py-12 px-4" dir="rtl">
+      <div className="max-w-2xl w-full space-y-6">
+        {/* Back Button */}
+        <button
+          onClick={() => setStep(1)}
+          className="flex items-center gap-2 text-[#6b7280] hover:text-[#2d8a4e] transition-colors font-[Shubbak] text-sm"
+        >
+          <ArrowLeftIcon className="w-4 h-4" />
+          العودة لاختيار نوع الحساب
+        </button>
 
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
+        {/* Card */}
+        <div className="bg-white rounded-2xl border border-[#e5e7eb] shadow-sm p-6 md:p-8">
+          {/* Header */}
+          <div className="mb-6 md:mb-8">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-12 h-12 bg-[#2d8a4e]/10 rounded-xl flex items-center justify-center">
+                {accountType === "PLAYER" ? (
+                  <PlayerIcon className="w-6 h-6 text-[#2d8a4e]" strokeWidth={2} />
+                ) : (
+                  <ParentIcon className="w-6 h-6 text-[#2d8a4e]" strokeWidth={2} />
+                )}
+              </div>
+              <div>
+                <h2 className="text-2xl md:text-3xl font-bold text-[#0c0c0f] font-[Shubbak]">
+                  {accountType === "PLAYER" ? "تسجيل لاعب" : "تسجيل ولي أمر"}
+                </h2>
+                <p className="text-[#6b7280] font-[Shubbak] text-sm">
+                  املأ البيانات التالية لإنشاء حسابك
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Error Alert */}
           {errors.general && (
-            <div className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-lg text-sm">
-              {errors.general}
+            <div className="bg-red-50 border border-red-200 rounded-xl p-4 flex items-start gap-3 mb-6">
+              <AlertCircleIcon className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" strokeWidth={2} />
+              <span className="text-red-700 font-[Shubbak] text-sm">{errors.general}</span>
             </div>
           )}
 
-          <div className="space-y-4">
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="space-y-5">
             {/* Full Name */}
             <div>
-              <label htmlFor="fullName" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="fullName" className="flex items-center gap-2 text-sm font-medium text-[#6b7280] mb-2 font-[Shubbak]">
+                <UserIcon className="w-4 h-4" strokeWidth={2} />
                 الاسم الكامل *
               </label>
               <input
@@ -247,17 +358,21 @@ export default function RegisterPage() {
                 required
                 value={formData.fullName}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2d8a4e] focus:border-transparent"
+                className="w-full px-4 py-3 border border-[#e5e7eb] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2d8a4e] focus:border-transparent transition-all font-[Shubbak] text-[#0c0c0f]"
                 placeholder="أدخل اسمك الكامل"
               />
               {errors.fullName && (
-                <p className="mt-1 text-sm text-red-600">{errors.fullName}</p>
+                <p className="mt-1.5 text-sm text-red-600 font-[Shubbak] flex items-center gap-1">
+                  <AlertCircleIcon className="w-3.5 h-3.5" strokeWidth={2} />
+                  {errors.fullName}
+                </p>
               )}
             </div>
 
             {/* Email */}
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="email" className="flex items-center gap-2 text-sm font-medium text-[#6b7280] mb-2 font-[Shubbak]">
+                <MailIcon className="w-4 h-4" strokeWidth={2} />
                 البريد الإلكتروني *
               </label>
               <input
@@ -267,17 +382,22 @@ export default function RegisterPage() {
                 required
                 value={formData.email}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2d8a4e] focus:border-transparent"
+                className="w-full px-4 py-3 border border-[#e5e7eb] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2d8a4e] focus:border-transparent transition-all font-[Shubbak] text-[#0c0c0f]"
                 placeholder="example@email.com"
+                dir="ltr"
               />
               {errors.email && (
-                <p className="mt-1 text-sm text-red-600">{errors.email}</p>
+                <p className="mt-1.5 text-sm text-red-600 font-[Shubbak] flex items-center gap-1">
+                  <AlertCircleIcon className="w-3.5 h-3.5" strokeWidth={2} />
+                  {errors.email}
+                </p>
               )}
             </div>
 
             {/* Phone */}
             <div>
-              <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="phone" className="flex items-center gap-2 text-sm font-medium text-[#6b7280] mb-2 font-[Shubbak]">
+                <PhoneIcon className="w-4 h-4" strokeWidth={2} />
                 رقم الهاتف
               </label>
               <input
@@ -286,16 +406,18 @@ export default function RegisterPage() {
                 type="tel"
                 value={formData.phone}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2d8a4e] focus:border-transparent"
+                className="w-full px-4 py-3 border border-[#e5e7eb] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2d8a4e] focus:border-transparent transition-all font-[Shubbak] text-[#0c0c0f]"
                 placeholder="05xxxxxxxx"
+                dir="ltr"
               />
             </div>
 
             {/* Player-specific fields */}
             {accountType === "PLAYER" && (
-              <>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
-                  <label htmlFor="position" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label htmlFor="position" className="flex items-center gap-2 text-sm font-medium text-[#6b7280] mb-2 font-[Shubbak]">
+                    <FootballIcon className="w-4 h-4" strokeWidth={2} />
                     مركز اللعب
                   </label>
                   <select
@@ -303,7 +425,7 @@ export default function RegisterPage() {
                     name="position"
                     value={formData.position}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2d8a4e] focus:border-transparent"
+                    className="w-full px-4 py-3 border border-[#e5e7eb] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2d8a4e] focus:border-transparent transition-all font-[Shubbak] text-[#0c0c0f]"
                   >
                     <option value="">اختر المركز</option>
                     <option value="حارس مرمى">حارس مرمى</option>
@@ -314,7 +436,8 @@ export default function RegisterPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="age" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label htmlFor="age" className="flex items-center gap-2 text-sm font-medium text-[#6b7280] mb-2 font-[Shubbak]">
+                    <UserIcon className="w-4 h-4" strokeWidth={2} />
                     السن
                   </label>
                   <input
@@ -325,97 +448,152 @@ export default function RegisterPage() {
                     max="100"
                     value={formData.age}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2d8a4e] focus:border-transparent"
+                    className="w-full px-4 py-3 border border-[#e5e7eb] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2d8a4e] focus:border-transparent transition-all font-[Shubbak] text-[#0c0c0f]"
                     placeholder="أدخل سنك"
                   />
                   {errors.age && (
-                    <p className="mt-1 text-sm text-red-600">{errors.age}</p>
+                    <p className="mt-1.5 text-sm text-red-600 font-[Shubbak] flex items-center gap-1">
+                      <AlertCircleIcon className="w-3.5 h-3.5" strokeWidth={2} />
+                      {errors.age}
+                    </p>
                   )}
                 </div>
-              </>
+              </div>
             )}
 
             {/* Password */}
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="password" className="flex items-center gap-2 text-sm font-medium text-[#6b7280] mb-2 font-[Shubbak]">
+                <LockIcon className="w-4 h-4" strokeWidth={2} />
                 كلمة المرور *
               </label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                required
-                value={formData.password}
-                onChange={handleInputChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2d8a4e] focus:border-transparent"
-                placeholder="8 أحرف على الأقل، حرف كبير ورقم"
-              />
+              <div className="relative">
+                <input
+                  id="password"
+                  name="password"
+                  type={showPassword ? "text" : "password"}
+                  required
+                  value={formData.password}
+                  onChange={handleInputChange}
+                  className="w-full px-4 py-3 border border-[#e5e7eb] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2d8a4e] focus:border-transparent transition-all font-[Shubbak] text-[#0c0c0f] pr-11"
+                  placeholder="8 أحرف على الأقل، حرف كبير ورقم"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6b7280] hover:text-[#2d8a4e] transition-colors"
+                >
+                  {showPassword ? (
+                    <EyeOffIcon className="w-5 h-5" strokeWidth={2} />
+                  ) : (
+                    <EyeIcon className="w-5 h-5" strokeWidth={2} />
+                  )}
+                </button>
+              </div>
               {errors.password && (
-                <p className="mt-1 text-sm text-red-600">{errors.password}</p>
+                <p className="mt-1.5 text-sm text-red-600 font-[Shubbak] flex items-center gap-1">
+                  <AlertCircleIcon className="w-3.5 h-3.5" strokeWidth={2} />
+                  {errors.password}
+                </p>
               )}
             </div>
 
             {/* Confirm Password */}
             <div>
-              <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="confirmPassword" className="flex items-center gap-2 text-sm font-medium text-[#6b7280] mb-2 font-[Shubbak]">
+                <LockIcon className="w-4 h-4" strokeWidth={2} />
                 تأكيد كلمة المرور *
               </label>
-              <input
-                id="confirmPassword"
-                name="confirmPassword"
-                type="password"
-                required
-                value={formData.confirmPassword}
-                onChange={handleInputChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2d8a4e] focus:border-transparent"
-                placeholder="أعد إدخال كلمة المرور"
-              />
+              <div className="relative">
+                <input
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  type={showConfirmPassword ? "text" : "password"}
+                  required
+                  value={formData.confirmPassword}
+                  onChange={handleInputChange}
+                  className="w-full px-4 py-3 border border-[#e5e7eb] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2d8a4e] focus:border-transparent transition-all font-[Shubbak] text-[#0c0c0f] pr-11"
+                  placeholder="أعد إدخال كلمة المرور"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6b7280] hover:text-[#2d8a4e] transition-colors"
+                >
+                  {showConfirmPassword ? (
+                    <EyeOffIcon className="w-5 h-5" strokeWidth={2} />
+                  ) : (
+                    <EyeIcon className="w-5 h-5" strokeWidth={2} />
+                  )}
+                </button>
+              </div>
               {errors.confirmPassword && (
-                <p className="mt-1 text-sm text-red-600">{errors.confirmPassword}</p>
+                <p className="mt-1.5 text-sm text-red-600 font-[Shubbak] flex items-center gap-1">
+                  <AlertCircleIcon className="w-3.5 h-3.5" strokeWidth={2} />
+                  {errors.confirmPassword}
+                </p>
               )}
             </div>
 
             {/* Terms & Conditions */}
-            <div className="flex items-start">
+            <div className="flex items-start gap-3 p-4 bg-[#F5F5F5] rounded-xl">
               <input
                 id="acceptTerms"
                 name="acceptTerms"
                 type="checkbox"
                 checked={formData.acceptTerms}
                 onChange={handleInputChange}
-                className="h-4 w-4 text-[#2d8a4e] focus:ring-[#2d8a4e] border-gray-300 rounded mt-1"
+                className="w-5 h-5 text-[#2d8a4e] focus:ring-[#2d8a4e] border-[#e5e7eb] rounded mt-0.5 cursor-pointer"
               />
-              <label htmlFor="acceptTerms" className="mr-3 text-sm text-gray-700">
+              <label htmlFor="acceptTerms" className="text-sm text-[#6b7280] font-[Shubbak] cursor-pointer">
                 أوافق على{" "}
-                <Link href="/terms" className="text-[#2d8a4e] hover:underline">
+                <Link href="/terms" className="text-[#2d8a4e] hover:text-[#246d3d] font-medium transition-colors">
                   الشروط والأحكام
                 </Link>
+                {" "}وسياسة الخصوصية الخاصة بنادي مدى لكرة القدم
               </label>
             </div>
             {errors.acceptTerms && (
-              <p className="text-sm text-red-600">{errors.acceptTerms}</p>
+              <p className="text-sm text-red-600 font-[Shubbak] flex items-center gap-1">
+                <AlertCircleIcon className="w-3.5 h-3.5" strokeWidth={2} />
+                {errors.acceptTerms}
+              </p>
             )}
-          </div>
 
-          <div>
+            {/* Submit Button */}
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-[#2d8a4e] hover:bg-[#246d3d] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#2d8a4e] disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full flex items-center justify-center gap-2 py-3.5 px-6 bg-[#2d8a4e] text-white rounded-full hover:bg-[#246d3d] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#2d8a4e] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 font-[Shubbak] font-medium shadow-sm"
             >
-              {loading ? "جاري التسجيل..." : "إنشاء الحساب"}
+              {loading ? (
+                <>
+                  <LoaderIcon className="w-5 h-5" strokeWidth={2} />
+                  جاري التسجيل...
+                </>
+              ) : (
+                <>
+                  <CheckCircleIcon className="w-5 h-5" strokeWidth={2} />
+                  إنشاء الحساب
+                </>
+              )}
             </button>
-          </div>
+          </form>
+        </div>
 
-          <div className="text-center">
-            <p className="text-sm text-gray-600">
-              لديك حساب بالفعل؟{" "}
-              <Link href="/login" className="font-medium text-[#2d8a4e] hover:underline">
-                سجّل الدخول
-              </Link>
-            </p>
-          </div>
-        </form>
+        {/* Footer */}
+        <div className="text-center">
+          <p className="text-[#6b7280] font-[Shubbak] text-sm">
+            لديك حساب بالفعل؟{" "}
+            <Link
+              href="/login"
+              className="font-medium text-[#2d8a4e] hover:text-[#246d3d] transition-colors inline-flex items-center gap-1"
+            >
+              سجّل الدخول
+              <ArrowLeftIcon className="w-3.5 h-3.5 rotate-180" />
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   )

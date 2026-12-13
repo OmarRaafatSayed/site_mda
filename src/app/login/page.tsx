@@ -4,6 +4,16 @@ import { useState } from "react"
 import { signIn } from "next-auth/react"
 import { useRouter, useSearchParams } from "next/navigation"
 import Link from "next/link"
+import {
+  MailIcon,
+  LockIcon,
+  EyeIcon,
+  EyeOffIcon,
+  LoaderIcon,
+  ArrowLeftIcon,
+  AlertCircleIcon,
+  FootballIcon,
+} from "@/components/ui/icons"
 
 export default function LoginPage() {
   const router = useRouter()
@@ -14,6 +24,7 @@ export default function LoginPage() {
     email: "",
     password: "",
   })
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(false)
 
@@ -75,31 +86,39 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8" dir="rtl">
-      <div className="max-w-md w-full space-y-8">
-        <div>
-          <div className="flex justify-center">
-            <div className="text-5xl">⚽</div>
+    <div className="min-h-screen flex items-center justify-center bg-[#F5F5F5] py-8 md:py-12 px-4" dir="rtl">
+      <div className="max-w-md w-full space-y-6">
+        {/* Card */}
+        <div className="bg-white rounded-2xl border border-[#e5e7eb] shadow-sm p-6 md:p-8">
+          {/* Header */}
+          <div className="text-center mb-6 md:mb-8">
+            <div className="flex justify-center mb-4">
+              <div className="w-16 h-16 bg-gradient-to-br from-[#2d8a4e] to-[#246d3d] rounded-2xl flex items-center justify-center shadow-lg">
+                <FootballIcon className="w-8 h-8 text-white" strokeWidth={2.5} />
+              </div>
+            </div>
+            <h1 className="text-2xl md:text-3xl font-black text-[#0c0c0f] font-[Shubbak] mb-2">
+              تسجيل الدخول
+            </h1>
+            <p className="text-[#6b7280] font-[Shubbak] text-sm">
+              مرحباً بك في نادي مدى لكرة القدم
+            </p>
           </div>
-          <h2 className="mt-6 text-center text-3xl font-bold text-gray-900">
-            تسجيل الدخول
-          </h2>
-          <p className="mt-2 text-center text-sm text-gray-600">
-            مرحباً بك في نادي MDA لكرة القدم
-          </p>
-        </div>
 
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
+          {/* Error Alert */}
           {error && (
-            <div className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-lg text-sm text-center">
-              {error}
+            <div className="bg-red-50 border border-red-200 rounded-xl p-4 flex items-start gap-3 mb-6">
+              <AlertCircleIcon className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" strokeWidth={2} />
+              <span className="text-red-700 font-[Shubbak] text-sm">{error}</span>
             </div>
           )}
 
-          <div className="space-y-4">
+          {/* Form */}
+          <form className="space-y-5" onSubmit={handleSubmit}>
             {/* Email */}
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="email" className="flex items-center gap-2 text-sm font-medium text-[#6b7280] mb-2 font-[Shubbak]">
+                <MailIcon className="w-4 h-4" strokeWidth={2} />
                 البريد الإلكتروني
               </label>
               <input
@@ -110,100 +129,103 @@ export default function LoginPage() {
                 required
                 value={formData.email}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2d8a4e] focus:border-transparent"
+                className="w-full px-4 py-3 border border-[#e5e7eb] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2d8a4e] focus:border-transparent transition-all font-[Shubbak] text-[#0c0c0f]"
                 placeholder="example@email.com"
+                dir="ltr"
               />
             </div>
 
             {/* Password */}
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="password" className="flex items-center gap-2 text-sm font-medium text-[#6b7280] mb-2 font-[Shubbak]">
+                <LockIcon className="w-4 h-4" strokeWidth={2} />
                 كلمة المرور
               </label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                required
-                value={formData.password}
-                onChange={handleInputChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2d8a4e] focus:border-transparent"
-                placeholder="أدخل كلمة المرور"
-              />
+              <div className="relative">
+                <input
+                  id="password"
+                  name="password"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete="current-password"
+                  required
+                  value={formData.password}
+                  onChange={handleInputChange}
+                  className="w-full px-4 py-3 border border-[#e5e7eb] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2d8a4e] focus:border-transparent transition-all font-[Shubbak] text-[#0c0c0f] pr-11"
+                  placeholder="أدخل كلمة المرور"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6b7280] hover:text-[#2d8a4e] transition-colors"
+                >
+                  {showPassword ? (
+                    <EyeOffIcon className="w-5 h-5" strokeWidth={2} />
+                  ) : (
+                    <EyeIcon className="w-5 h-5" strokeWidth={2} />
+                  )}
+                </button>
+              </div>
             </div>
-          </div>
 
-          <div className="flex items-center justify-between text-sm">
-            <Link
-              href="/forgot-password"
-              className="font-medium text-[#2d8a4e] hover:underline"
-            >
-              نسيت كلمة المرور؟
-            </Link>
-          </div>
+            {/* Forgot Password */}
+            <div className="flex justify-end">
+              <Link
+                href="/forgot-password"
+                className="text-sm font-medium text-[#2d8a4e] hover:text-[#246d3d] transition-colors font-[Shubbak]"
+              >
+                نسيت كلمة المرور؟
+              </Link>
+            </div>
 
-          <div>
+            {/* Submit Button */}
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-[#2d8a4e] hover:bg-[#246d3d] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#2d8a4e] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="w-full flex items-center justify-center gap-2 py-3.5 px-6 bg-[#2d8a4e] text-white rounded-full hover:bg-[#246d3d] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#2d8a4e] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 font-[Shubbak] font-medium shadow-sm"
             >
               {loading ? (
-                <div className="flex items-center gap-2">
-                  <svg
-                    className="animate-spin h-5 w-5 text-white"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                  >
-                    <circle
-                      className="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                    ></circle>
-                    <path
-                      className="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                    ></path>
-                  </svg>
-                  <span>جاري تسجيل الدخول...</span>
-                </div>
+                <>
+                  <LoaderIcon className="w-5 h-5" strokeWidth={2} />
+                  جاري تسجيل الدخول...
+                </>
               ) : (
-                "تسجيل الدخول"
+                <>
+                  <ArrowLeftIcon className="w-5 h-5 rotate-180" strokeWidth={2} />
+                  تسجيل الدخول
+                </>
               )}
             </button>
-          </div>
+          </form>
+        </div>
 
-          <div className="text-center">
-            <p className="text-sm text-gray-600">
-              ليس لديك حساب؟{" "}
-              <Link href="/register" className="font-medium text-[#2d8a4e] hover:underline">
-                سجّل الآن
-              </Link>
-            </p>
-          </div>
-        </form>
-
-        <div className="mt-6">
+        {/* Footer Links */}
+        <div className="space-y-4">
           <div className="relative">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-300"></div>
+              <div className="w-full border-t border-[#e5e7eb]"></div>
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="px-2 bg-gray-50 text-gray-500">أو</span>
+              <span className="px-4 bg-[#F5F5F5] text-[#6b7280] font-[Shubbak]">أو</span>
             </div>
           </div>
 
-          <div className="mt-6 text-center">
+          <div className="text-center space-y-3">
+            <p className="text-[#6b7280] font-[Shubbak] text-sm">
+              ليس لديك حساب؟{" "}
+              <Link
+                href="/register"
+                className="font-medium text-[#2d8a4e] hover:text-[#246d3d] transition-colors inline-flex items-center gap-1"
+              >
+                سجّل الآن
+                <ArrowLeftIcon className="w-3.5 h-3.5 rotate-180" />
+              </Link>
+            </p>
+
             <Link
               href="/"
-              className="text-sm text-gray-600 hover:text-gray-900 hover:underline"
+              className="inline-flex items-center gap-1 text-sm text-[#6b7280] hover:text-[#2d8a4e] transition-colors font-[Shubbak]"
             >
+              <ArrowLeftIcon className="w-4 h-4" />
               العودة إلى الصفحة الرئيسية
             </Link>
           </div>
