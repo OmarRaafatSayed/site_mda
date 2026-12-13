@@ -2,8 +2,8 @@
 
 export function ContactForm() {
   return (
-    <section className="bg-[#F5F5F5] py-24 px-6 md:px-11">
-      <div className="max-w-5xl mx-auto grid md:grid-cols-5 gap-12 items-center">
+    <section className="bg-[#F5F5F5] py-16 md:py-24 px-6 md:px-10 lg:px-16">
+      <div className="max-w-5xl mx-auto grid md:grid-cols-5 gap-8 md:gap-12 items-center">
 
         {/* Player decoration */}
         <div

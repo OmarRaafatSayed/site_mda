@@ -13,7 +13,7 @@ export function FaqHero() {
         <h1 className="font-[Shubbak] font-black text-4xl md:text-6xl text-white leading-tight max-w-3xl">
           الأسئلة الشائعة
           <br />
-          <span className="text-[#AFFE3D]">حول ريكس</span>
+          <span className="text-[#AFFE3D]">حول مدى</span>
         </h1>
       </div>
     </section>

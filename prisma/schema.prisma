@@ -1,0 +1,71 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AccountType {
+  PLAYER
+  PARENT
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  passwordHash  String
+  accountType   AccountType
+  fullName      String
+  phone         String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  
+  playerProfile PlayerProfile?
+  parentProfile ParentProfile?
+
+  @@map("users")
+}
+
+model PlayerProfile {
+  id              String           @id @default(cuid())
+  userId          String           @unique
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  position        String?
+  age             Int?
+  physicalLevel   String?
+  subscriptionEnd DateTime?
+  parentId        String?
+  parent          ParentProfile?   @relation(fields: [parentId], references: [id])
+  trainingProgram TrainingProgram?
+
+  @@index([parentId])
+  @@map("player_profiles")
+}
+
+model ParentProfile {
+  id       String          @id @default(cuid())
+  userId   String          @unique
+  user     User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  children PlayerProfile[]
+
+  @@map("parent_profiles")
+}
+
+model TrainingProgram {
+  id          String        @id @default(cuid())
+  playerId    String        @unique
+  player      PlayerProfile @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  fileUrl     String?
+  videoUrl    String?
+  uploadedAt  DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@map("training_programs")
+}

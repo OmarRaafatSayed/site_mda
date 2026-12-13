@@ -14,20 +14,20 @@ const faqGroups = [
     title: "سياسة الإرجاع",
     items: [
       {
-        q: "What payment methods can I use?",
-        a: "Hub offers a range of skincare products that are feminine, delicate and long-lasting with vitamins and nutritions to improve your skin condition.",
+        q: "ما هي سياسة الإرجاع والاستبدال؟",
+        a: "يمكنك إرجاع أو استبدال المنتجات خلال 14 يوماً من تاريخ الاستلام، شريطة أن تكون المنتجات في حالتها الأصلية مع جميع الملصقات والعلامات الأصلية.",
       },
       {
-        q: "What should I do if the payment is not accepted?",
-        a: "Hub offers a range of skincare products that are feminine, delicate and long-lasting with vitamins and nutritions to improve your skin condition.",
+        q: "كيف يمكنني إرجاع منتج؟",
+        a: "للإرجاع، يرجى التواصل مع خدمة العملاء عبر البريد الإلكتروني أو الهاتف. سيتم تزويدك بتعليمات الإرجاع وعنوان الشحن المناسب.",
       },
       {
-        q: "Can I purchase from outside the US or Canada?",
-        a: "Hub offers a range of skincare products that are feminine, delicate and long-lasting with vitamins and nutritions to improve your skin condition.",
+        q: "متى سأستلم استرداد المبلغ؟",
+        a: "بمجرد استلام المنتج المرتجع وفحصه، سيتم معالجة الاسترداد خلال 5-7 أيام عمل إلى طريقة الدفع الأصلية.",
       },
       {
-        q: "Can I change the shipping address?",
-        a: "Hub offers a range of skincare products that are feminine, delicate and long-lasting with vitamins and nutritions to improve your skin condition.",
+        q: "هل يمكنني استبدال منتج بدلاً من الإرجاع؟",
+        a: "نعم، يمكنك طلب استبدال المنتج بمقاس أو لون آخر إذا كان متوفراً. تواصل مع خدمة العملاء لترتيب ذلك.",
       },
     ],
   },
@@ -35,20 +35,20 @@ const faqGroups = [
     title: "تسليم المنتج",
     items: [
       {
-        q: "What payment methods can I use?",
-        a: "Hub offers a range of skincare products that are feminine, delicate and long-lasting with vitamins and nutritions to improve your skin condition.",
+        q: "ما هي مدة التوصيل؟",
+        a: "عادة ما يستغرق التوصيل من 3 إلى 7 أيام عمل داخل الولايات المتحدة وكندا، و10-14 يوماً للطلبات الدولية.",
       },
       {
-        q: "What should I do if the payment is not accepted?",
-        a: "Hub offers a range of skincare products that are feminine, delicate and long-lasting with vitamins and nutritions to improve your skin condition.",
+        q: "هل يمكنني تتبع طلبي؟",
+        a: "نعم، بمجرد شحن طلبك، ستتلقى رسالة بريد إلكتروني تحتوي على رقم التتبع وتعليمات حول كيفية تتبع الشحنة.",
       },
       {
-        q: "Can I purchase from outside the US or Canada?",
-        a: "Hub offers a range of skincare products that are feminine, delicate and long-lasting with vitamins and nutritions to improve your skin condition.",
+        q: "ما هي تكلفة الشحن؟",
+        a: "الشحن مجاني للطلبات التي تزيد قيمتها عن 100 دولار. للطلبات الأقل، تبلغ تكلفة الشحن القياسي 7.99 دولار والشحن السريع 15.99 دولار.",
       },
       {
-        q: "Can I change the shipping address?",
-        a: "Hub offers a range of skincare products that are feminine, delicate and long-lasting with vitamins and nutritions to improve your skin condition.",
+        q: "هل تشحنون إلى عنواني؟",
+        a: "نقوم بالشحن إلى معظم الدول حول العالم. يرجى التحقق من توفر الشحن لبلدك عند إدخال عنوان التوصيل أثناء الدفع.",
       },
     ],
   },
@@ -56,20 +56,20 @@ const faqGroups = [
     title: "طرق الدفع",
     items: [
       {
-        q: "What payment methods can I use?",
-        a: "Hub offers a range of skincare products that are feminine, delicate and long-lasting with vitamins and nutritions to improve your skin condition.",
+        q: "ما هي طرق الدفع المتاحة؟",
+        a: "نقبل بطاقات الائتمان والخصم الرئيسية (Visa، Mastercard، American Express)، بالإضافة إلى PayPal وApple Pay وGoogle Pay.",
       },
       {
-        q: "What should I do if the payment is not accepted?",
-        a: "Hub offers a range of skincare products that are feminine, delicate and long-lasting with vitamins and nutritions to improve your skin condition.",
+        q: "ماذا أفعل إذا لم يتم قبول الدفع؟",
+        a: "تأكد من صحة معلومات بطاقتك والرصيد المتاح. إذا استمرت المشكلة، تواصل مع البنك الخاص بك أو جرب طريقة دفع أخرى.",
       },
       {
-        q: "Can I purchase from outside the US or Canada?",
-        a: "Hub offers a range of skincare products that are feminine, delicate and long-lasting with vitamins and nutritions to improve your skin condition.",
+        q: "هل الدفع آمن على موقعكم؟",
+        a: "نعم، نستخدم تشفير SSL من الدرجة المصرفية لحماية جميع معاملاتك المالية. جميع معلومات الدفع الخاصة بك محمية بالكامل.",
       },
       {
-        q: "Can I change the shipping address?",
-        a: "Hub offers a range of skincare products that are feminine, delicate and long-lasting with vitamins and nutritions to improve your skin condition.",
+        q: "هل يمكنني الدفع بالتقسيط؟",
+        a: "نعم، نقدم خيارات الدفع بالتقسيط من خلال شركائنا مثل Afterpay وKlarna للطلبات المؤهلة. ستظهر هذه الخيارات عند الدفع.",
       },
     ],
   },

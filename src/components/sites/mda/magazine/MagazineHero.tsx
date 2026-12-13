@@ -21,7 +21,7 @@ export function MagazineHero() {
           <h1 className="mt-4 font-[Shubbak] font-black text-5xl md:text-7xl text-white leading-tight">
             مجلة
             <br />
-            <span className="text-[#AFFE3D]">ريكس</span>
+            <span className="text-[#AFFE3D]">مدى</span>
           </h1>
         </div>
 

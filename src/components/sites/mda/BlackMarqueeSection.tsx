@@ -4,28 +4,31 @@
 } as const;
 
 export function BlackMarqueeSection({ lang = "ar" }: { lang?: "ar" | "en" }) {
-  // Duplicate items 4 times for seamless infinite loop
   const items = hashtags[lang];
-  const repeatedItems = [...Array(4)].flatMap(() => items);
 
   return (
     <section 
-      className="overflow-hidden"
+      className="marquee-viewport"
       style={{ 
         backgroundColor: "#0a0a0a",
         padding: "5rem 0"
       }}
     >
-      <div className="flex gap-8 animate-marquee-rtl-seamless items-center">
-        {repeatedItems.map((item, i) => (
+      <div className="marquee-track">
+        {/* COPY A */}
+        {items.map((item, i) => (
           <span
-            key={i}
-            className="font-[Shubbak] font-black flex-shrink-0"
-            style={{
-              color: item === "•" ? "#ffffff" : "#c8ff00",
-              fontSize: item === "•" ? "2rem" : "3.5rem",
-              padding: item === "•" ? "0 1.5rem" : "0 2rem",
-            }}
+            key={`a-${i}`}
+            className={item === "•" ? "marquee-dot" : "marquee-item"}
+          >
+            {item}
+          </span>
+        ))}
+        {/* COPY B */}
+        {items.map((item, i) => (
+          <span
+            key={`b-${i}`}
+            className={item === "•" ? "marquee-dot" : "marquee-item"}
           >
             {item}
           </span>

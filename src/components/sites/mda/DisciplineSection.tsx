@@ -18,19 +18,14 @@ const marqueeBlackItems = ["#الحرفنة", "•", "#نادي مدني لكر�
 
 export function DisciplineSection({ lang = "ar" }: { lang?: "ar" | "en" }) {
   const { heading1, heading2, body, cta } = content[lang];
-  const isAr = lang === "ar";
-
-  // Duplicate items 4 times for seamless infinite loop
-  const beigeRepeated = [...Array(4)].flatMap(() => marqueeBeigeItems);
-  const blackRepeated = [...Array(4)].flatMap(() => marqueeBlackItems);
 
   return (
     <>
-      {/* Video Card Section with proper background */}
-      <section className="bg-[#F7F7F7] py-20 px-6">
+      {/* Video Card Section */}
+      <section className="bg-[#F7F7F7] py-16 md:py-20 px-6 md:px-10 lg:px-16">
         <div
-          className="relative max-w-[1400px] mx-auto rounded-3xl overflow-hidden"
-          style={{ minHeight: "620px" }}
+          className="relative max-w-5xl lg:max-w-6xl mx-auto rounded-3xl overflow-hidden"
+          style={{ minHeight: "520px", maxHeight: "620px" }}
         >
           {/* Background Image */}
           <div
@@ -42,7 +37,7 @@ export function DisciplineSection({ lang = "ar" }: { lang?: "ar" | "en" }) {
             }}
           />
 
-          {/* Gradient Overlay (darker on the right for RTL) */}
+          {/* Gradient Overlay */}
           <div
             className="absolute inset-0"
             style={{
@@ -50,23 +45,20 @@ export function DisciplineSection({ lang = "ar" }: { lang?: "ar" | "en" }) {
             }}
           />
 
-          {/* Content positioned on the RIGHT */}
+          {/* Content */}
           <div
-            className="absolute top-1/2 right-16 transform -translate-y-1/2 z-10"
+            className="absolute top-1/2 right-6 md:right-10 lg:right-16 transform -translate-y-1/2 z-10 max-w-sm md:max-w-md lg:max-w-2xl"
             style={{
               textAlign: "right",
               direction: "rtl",
-              maxWidth: "600px",
             }}
           >
-            {/* Heading */}
             <h2 className="font-[Shubbak] font-black text-5xl md:text-6xl text-white leading-tight mb-4">
               {heading1}
               <br />
               {heading2}
             </h2>
 
-            {/* Body Text */}
             <p className="font-[Shubbak] text-white/90 text-base leading-relaxed mb-8">
               {body}
             </p>
@@ -79,10 +71,8 @@ export function DisciplineSection({ lang = "ar" }: { lang?: "ar" | "en" }) {
               className="inline-flex items-center gap-4 text-white font-[Shubbak] font-bold text-base hover:text-[#AFFE3D] transition-colors"
             >
               <span>{cta}</span>
-              <span
-                className="w-14 h-14 rounded-full border-2 border-white flex items-center justify-center hover:border-[#AFFE3D] transition-colors shrink-0"
-              >
-                <svg viewBox="0 0 448 512" className="w-4 h-4 fill-current ml-1">
+              <span className="w-14 h-14 rounded-full border-2 border-white flex items-center justify-center hover:border-[#AFFE3D] transition-colors shrink-0">
+                <svg viewBox="0 0 448 512" className="w-4 h-4 fill-current">
                   <path d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z" />
                 </svg>
               </span>
@@ -91,30 +81,38 @@ export function DisciplineSection({ lang = "ar" }: { lang?: "ar" | "en" }) {
         </div>
       </section>
 
-      {/* X-shaped Crossed Marquee Bands - FIXED INTERSECTION */}
+      {/* X-shaped Marquee Bands */}
       <div
         className="relative w-full overflow-hidden flex items-center justify-center"
         style={{ height: "260px" }}
       >
-        {/* Band 1: Beige (rotated upward to the right) */}
+        {/* Band 1: Beige */}
         <div
-          className="absolute overflow-hidden whitespace-nowrap"
+          className="absolute marquee-viewport"
           style={{
             top: "50%",
             left: "-8%",
             width: "116%",
             padding: "1.25rem 0",
             backgroundColor: "#c9c5b2",
-            transform: "translateY(-50%) rotate(-4deg) translateY(-25px)",
+            transform: "translateY(-50%) translateY(-25px) rotate(-4deg)",
+            transformOrigin: "center center",
             zIndex: 2,
           }}
         >
-          <div className="flex gap-10 animate-marquee-rtl-seamless items-center">
-            {beigeRepeated.map((item, i) => (
+          <div className="marquee-track-discipline">
+            {marqueeBeigeItems.map((item, i) => (
               <span
-                key={i}
-                className="font-[Shubbak] font-black text-2xl md:text-3xl flex-shrink-0"
-                style={{ color: item === "•" ? "#7A6E5A" : "#0a0a0a" }}
+                key={`copyA-${i}`}
+                className={item === "•" ? "marquee-discipline-dot" : "marquee-discipline-item"}
+              >
+                {item}
+              </span>
+            ))}
+            {marqueeBeigeItems.map((item, i) => (
+              <span
+                key={`copyB-${i}`}
+                className={item === "•" ? "marquee-discipline-dot" : "marquee-discipline-item"}
               >
                 {item}
               </span>
@@ -122,25 +120,33 @@ export function DisciplineSection({ lang = "ar" }: { lang?: "ar" | "en" }) {
           </div>
         </div>
 
-        {/* Band 2: Black (rotated downward to the right) */}
+        {/* Band 2: Black */}
         <div
-          className="absolute overflow-hidden whitespace-nowrap"
+          className="absolute marquee-viewport"
           style={{
             top: "50%",
             left: "-8%",
             width: "116%",
             padding: "1.25rem 0",
             backgroundColor: "#0a0a0a",
-            transform: "translateY(-50%) rotate(4deg) translateY(25px)",
+            transform: "translateY(-50%) translateY(25px) rotate(4deg)",
+            transformOrigin: "center center",
             zIndex: 1,
           }}
         >
-          <div className="flex gap-10 animate-marquee-rtl-seamless items-center">
-            {blackRepeated.map((item, i) => (
+          <div className="marquee-track-discipline">
+            {marqueeBlackItems.map((item, i) => (
               <span
-                key={i}
-                className="font-[Shubbak] font-black text-2xl md:text-3xl flex-shrink-0"
-                style={{ color: item === "•" ? "#3A3A3A" : "#ffffff" }}
+                key={`copyA-${i}`}
+                className={item === "•" ? "marquee-discipline-dot-white" : "marquee-discipline-item-white"}
+              >
+                {item}
+              </span>
+            ))}
+            {marqueeBlackItems.map((item, i) => (
+              <span
+                key={`copyB-${i}`}
+                className={item === "•" ? "marquee-discipline-dot-white" : "marquee-discipline-item-white"}
               >
                 {item}
               </span>

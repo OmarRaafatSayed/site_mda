@@ -70,8 +70,8 @@ export default function MagazinePage() {
       <Navbar />
       <main>
         <MagazineHero />
-        <MagazineGrid title="أخبار ريكس"    posts={news}     />
-        <MagazineGrid title="مقالات ريكس"   posts={articles} dark />
+        <MagazineGrid title="أخبار مدى"    posts={news}     />
+        <MagazineGrid title="مقالات مدى"   posts={articles} dark />
         <MagazineNewsletter />
       </main>
       <Footer />

@@ -1,21 +1,24 @@
 ﻿import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // i18n configuration for Arabic (default) and English
-  async redirects() {
-    return [
-      // Redirect old mirror routes to their Next.js equivalents
-      {
-        source: '/news',
-        destination: '/magazine',
-        permanent: true,
-      },
-      {
-        source: '/en/programs-football-training',
-        destination: '/en/football-training',
-        permanent: true,
-      },
-    ];
+  /* config options here */
+  reactStrictMode: true,
+  
+  // Image optimization
+  images: {
+    formats: ['image/webp', 'image/avif'],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+  },
+
+  // Performance optimizations
+  compiler: {
+    removeConsole: process.env.NODE_ENV === 'production',
+  },
+
+  // Experimental features for better performance
+  experimental: {
+    optimizePackageImports: ['@prisma/client', 'next-auth'],
   },
 };
 

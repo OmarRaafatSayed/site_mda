@@ -54,14 +54,15 @@ export function Footer({ lang = "ar" }: { lang?: "ar" | "en" }) {
 
   return (
     <footer 
-      className="border-t px-6 md:px-16 py-12"
+      className="w-full border-t py-12"
       style={{ 
         backgroundColor: "#0a0a0a",
         borderTopColor: "#1a1a1a"
       }}
     >
-      <div className="max-w-7xl mx-auto">
-        {/* Contact Info Grid */}
+      <div className="w-full px-6 sm:px-10 md:px-16 lg:px-24">
+        <div className="max-w-7xl mx-auto">
+          {/* Contact Info Grid */}
         <div className="grid md:grid-cols-3 gap-12 mb-12">
           {/* Address */}
           <div className="flex flex-col gap-4">
@@ -100,13 +101,6 @@ export function Footer({ lang = "ar" }: { lang?: "ar" | "en" }) {
               className="font-[Shubbak] text-white/80 text-sm hover:text-[#a5fe3d] transition-colors w-fit"
             >
               +2012135941
-            </a>
-            <a
-              href="mailto:academy@rex.eg"
-              dir="ltr"
-              className="font-[Shubbak] text-white/80 text-sm hover:text-[#a5fe3d] transition-colors w-fit"
-            >
-              academy@rex.eg
             </a>
             <a
               href="mailto:info@mdafc.com"
@@ -166,6 +160,7 @@ export function Footer({ lang = "ar" }: { lang?: "ar" | "en" }) {
           >
             MDA FOOTBALL ACADEMY
           </p>
+        </div>
         </div>
       </div>
     </footer>

@@ -4,23 +4,23 @@ import { useState } from "react";
 
 const content = {
   ar: {
-    line1:       "مساعد ريكس",
+    line1:       "مساعد مدى",
     line2:       "العبقري",
     line3:       "بالذكاء الاصطناعي",
-    subtitle:    "ليك في الكورة أو ملكش اسأل العبقري ريكس!",
+    subtitle:    "ليك في الكورة أو ملكش اسأل العبقري مدى!",
     placeholder: "اسألني!",
     submit:      "شوط",
-    sent:        "على فكرة! ريكس بيفكر...",
+    sent:        "على فكرة! مدى بيفكر...",
     inputSide:   "right",
   },
   en: {
-    line1:       "Rex",
+    line1:       "MDA",
     line2:       "The Genius",
     line3:       "AI Assistant",
-    subtitle:    "Know your football or not — ask Rex the Genius!",
+    subtitle:    "Know your football or not — ask MDA the Genius!",
     placeholder: "Ask me!",
     submit:      "Shoot",
-    sent:        "Great question! Rex is thinking...",
+    sent:        "Great question! MDA is thinking...",
     inputSide:   "left",
   },
 } as const;

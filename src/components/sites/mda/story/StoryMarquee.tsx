@@ -1,15 +1,24 @@
-const row1 = ["#الانضباط", ".", "#اللياقة الأخلاقية", ".", "#تحدي", ".", "#الانضباط", ".", "#اللياقة الأخلاقية", ".", "#تحدي", "."];
-const row2 = ["#اكاديمية ريكس لكرة القدم", ".", "#لا تتوقف", ".", "#الانضباط", ".", "#الدعم", ".", "#الاحترافية", ".", "#اكاديمية ريكس لكرة القدم", "."];
+const row1 = ["#الانضباط", ".", "#اللياقة الأخلاقية", ".", "#تحدي", "."];
+const row2 = ["#اكاديمية ريكس لكرة القدم", ".", "#لا تتوقف", ".", "#الانضباط", ".", "#الدعم", ".", "#الاحترافية", "."];
 
 function Row({ tags, reverse = false, rotate = 0 }: { tags: string[]; reverse?: boolean; rotate?: number }) {
-  const doubled = [...tags, ...tags];
   return (
-    <div className="overflow-hidden py-3" style={{ transform: `rotate(${rotate}deg)` }}>
-      <div className={`flex gap-6 whitespace-nowrap w-max ${reverse ? "animate-marquee-ltr" : "animate-marquee-rtl"}`}>
-        {doubled.map((tag, i) => (
+    <div className="marquee-viewport py-3" style={{ transform: `rotate(${rotate}deg)` }}>
+      <div className={reverse ? "marquee-track-story-ltr" : "marquee-track-story"}>
+        {/* COPY A */}
+        {tags.map((tag, i) => (
           <span
-            key={i}
-            className={`font-[Shubbak] font-black text-sm ${tag === "." ? "text-[#2A8754]" : "text-white"}`}
+            key={`a-${i}`}
+            className={tag === "." ? "marquee-story-dot" : "marquee-story-item"}
+          >
+            {tag}
+          </span>
+        ))}
+        {/* COPY B */}
+        {tags.map((tag, i) => (
+          <span
+            key={`b-${i}`}
+            className={tag === "." ? "marquee-story-dot" : "marquee-story-item"}
           >
             {tag}
           </span>

@@ -59,15 +59,14 @@ export function ProgramsSection({ lang = "ar" }: { lang?: "ar" | "en" }) {
   const row0 = list.filter((c) => c.row === 0);
   const row1 = list.filter((c) => c.row === 1);
 
-  // Duplicate marquee items 4 times for seamless infinite loop
-  const marqueeRepeated = [...Array(4)].flatMap(() => marqueeItems[lang]);
+  const items = marqueeItems[lang];
 
   return (
     <>
       {/* ── Main section ──────────────────────────────────────────────── */}
       <section
         id="programs"
-        className="bg-[#F7F7F7] py-24 px-6 md:px-14 relative overflow-hidden"
+        className="bg-[#F7F7F7] py-16 md:py-20 lg:py-24 px-6 md:px-10 lg:px-16 relative overflow-hidden"
       >
         {/* Subtle large grid background */}
         <div
@@ -79,7 +78,7 @@ export function ProgramsSection({ lang = "ar" }: { lang?: "ar" | "en" }) {
           }}
         />
 
-        <div className="relative max-w-7xl mx-auto grid md:grid-cols-[1.2fr_1fr] gap-16 items-center">
+        <div className="relative max-w-7xl mx-auto grid md:grid-cols-[1.2fr_1fr] gap-10 md:gap-12 lg:gap-16 items-center">
 
           {/* ── RIGHT: Text (first in DOM for RTL) ── */}
           <div className={`flex flex-col gap-6 ${isAr ? "text-right" : "text-left"}`}>
@@ -128,17 +127,26 @@ export function ProgramsSection({ lang = "ar" }: { lang?: "ar" | "en" }) {
         </div>
       </section>
 
-      {/* ── Beige marquee bar (INFINITE LOOP) ─────────────────────────── */}
+      {/* ── Beige marquee bar (SEAMLESS INFINITE LOOP) ───────────────── */}
       <div
-        className="overflow-hidden py-6"
-        style={{ backgroundColor: "#C2B9A1" }}
+        className="marquee-viewport"
+        style={{ backgroundColor: "#C2B9A1", padding: "1.5rem 0" }}
       >
-        <div className="flex gap-10 whitespace-nowrap animate-marquee-rtl-seamless items-center">
-          {marqueeRepeated.map((item, i) => (
+        <div className="marquee-track-programs">
+          {/* COPY A */}
+          {items.map((item, i) => (
             <span
-              key={i}
-              className="font-[Shubbak] font-black text-2xl md:text-3xl flex-shrink-0"
-              style={{ color: item === "•" ? "#7A6E5A" : "#1A1A1A" }}
+              key={`a-${i}`}
+              className={item === "•" ? "marquee-programs-dot" : "marquee-programs-item"}
+            >
+              {item}
+            </span>
+          ))}
+          {/* COPY B */}
+          {items.map((item, i) => (
+            <span
+              key={`b-${i}`}
+              className={item === "•" ? "marquee-programs-dot" : "marquee-programs-item"}
             >
               {item}
             </span>

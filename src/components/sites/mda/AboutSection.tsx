@@ -37,8 +37,8 @@ export function AboutSection({ lang = "ar" }: { lang?: "ar" | "en" }) {
   const isAr = lang === "ar";
 
   return (
-    <section id="explore" className="bg-[#F5F5F5] py-20 px-6 md:px-11">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-start">
+    <section id="explore" className="bg-[#F5F5F5] py-16 md:py-20 px-6 md:px-10 lg:px-16">
+      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 md:gap-10 lg:gap-12 items-start">
 
         {/* ── LEFT column: white join-form card ── */}
         <div className="bg-white rounded-3xl p-8 md:p-10 shadow-sm flex flex-col gap-6 order-2 md:order-1">

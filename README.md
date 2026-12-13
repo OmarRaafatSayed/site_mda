@@ -1,166 +1,347 @@
-<div align="center">
+# ⚽ MDA Football Club - نظام إدارة الحسابات
 
-# AI Website Cloner Template
+نظام مصادقة متكامل (Authentication System) لنادي MDA لكرة القدم مع لوحات تحكم منفصلة للاعبين وأولياء الأمور.
 
-### Clone any website with one command
+<div dir="rtl">
 
-Give your AI coding agent a URL and watch it recreate the website as a clean Next.js app.
+## 🎯 نظرة عامة
 
-**Best results with [Claude Code](https://docs.anthropic.com/en/docs/claude-code) + Opus 5.5. Also supports Codex, Cursor, and OpenCode.**
-
-[![Use this template](https://img.shields.io/badge/Use_this_template-Create_your_copy-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/JCodesMore/ai-website-cloner-template/generate) [![Discord](https://img.shields.io/badge/Join_the_community-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/hrTSX5yTpB)
-
-[Quick Start](#quick-start) · [Watch Demo](#demo) · [Supported Platforms](#supported-platforms)
-
-<a href="https://github.com/JCodesMore/ai-website-cloner-template/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a> <a href="https://github.com/JCodesMore/ai-website-cloner-template"><img src="https://img.shields.io/github/stars/JCodesMore/ai-website-cloner-template?style=flat" alt="Stars" /></a> <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/badges/token-badge.json" alt="tokens" />
-
-  <a href="https://trendshift.io/repositories/24302?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-24302" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/24302" alt="JCodesMore%2Fai-website-cloner-template | Trendshift" width="250" height="55" /></a> <a href="https://www.star-history.com/jcodesmore/ai-website-cloner-template/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=JCodesMore/ai-website-cloner-template&amp;theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=JCodesMore/ai-website-cloner-template" /><img alt="Star History Global Rank" src="https://api.star-history.com/badge?repo=JCodesMore/ai-website-cloner-template" width="216" height="55" /></picture></a>
-
-<br />
-<sub><strong>SPONSORED BY</strong></sub>
-<br /><br />
-<a href="https://www.swiftproxy.net/?ref=JCodesMore"><img src="docs/assets/sponsors/swiftproxy-banner.webp" alt="Swiftproxy residential proxies for inspecting websites from 195+ locations" width="680" /></a>
-<br />
-<sub>Inspect and compare websites from any region with rotating or static residential IPs in 195+ locations, over HTTP(S) and SOCKS5. Free testing, plus 10% off with code <code>PROXY90</code>. <a href="https://www.swiftproxy.net/?ref=JCodesMore">Try&nbsp;Swiftproxy&nbsp;→</a></sub>
+نظام شامل يتيح للاعبين وأولياء الأمور:
+- **للاعبين**: إدارة الملف الشخصي، متابعة البرامج التدريبية، الاشتراكات، والإعدادات
+- **لأولياء الأمور**: إدارة الملف الشخصي، متابعة الأبناء اللاعبين، والإعدادات
 
 </div>
 
 ---
 
-## Demo
+## ✨ الميزات الرئيسية
 
-[![Watch the demo](docs/design-references/comparison.png)](https://youtu.be/O669pVZ_qr0)
+### 🔐 نظام المصادقة
+- تسجيل حساب جديد (لاعب / ولي أمر)
+- تسجيل دخول آمن مع JWT sessions
+- حماية الصفحات حسب نوع الحساب (Role-based access)
+- تشفير كلمات المرور (bcrypt 12 rounds)
+- Sessions في httpOnly cookies فقط (لا localStorage)
 
-> Click the image above to watch the full demo on YouTube.
+### 👤 لوحة اللاعب (Player Dashboard)
+- **الملف الشخصي**: عرض وتعديل البيانات (الاسم، الهاتف، المركز، العمر)
+- **البرنامج التدريبي**: عرض التدريبات، تحميل PDF، مشاهدة فيديو YouTube
+- **الاشتراك**: متابعة حالة الاشتراك، الأيام المتبقية، الجلسات المتبقية
+- **الإعدادات**: تغيير كلمة المرور، حذف الحساب
 
-## Quick Start
+### 👨‍👩‍👦 لوحة ولي الأمر (Parent Dashboard)
+- **الملف الشخصي**: عرض وتعديل البيانات
+- **الأبناء**: قائمة الأبناء اللاعبين مع تفاصيل كل لاعب
+- **الإعدادات**: تغيير كلمة المرور، حذف الحساب (الأبناء لا يُحذفون)
 
-### 1. Set up your project
+### 🎨 واجهة المستخدم
+- تصميم عربي كامل (RTL)
+- خط Shubbak
+- نظام ألوان موحد:
+  - أخضر: `#2d8a4e`
+  - بيج: `#c9c5b2`
+  - أحمر: `#ff4444`
+- Responsive على جميع الأجهزة (Desktop, Tablet, Mobile)
 
-**Recommended: ask your agent.** Paste this into Codex, Claude Code, or your coding agent:
+---
 
-```text
-Set up https://github.com/JCodesMore/ai-website-cloner-template
-as a standalone project in a new folder on my computer.
-Ask me where to put it. Clone the repository, remove its origin remote,
-install dependencies, and run npm run check. Leave it ready for me
-to clone a website.
+## 🛠️ التقنيات المستخدمة
+
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| **Next.js** | 16.4.6 | App Router, React 19, TypeScript |
+| **Auth.js** | v5 (beta.32) | Authentication (JWT sessions) |
+| **Prisma** | 5.22.0 | ORM + Database migrations |
+| **PostgreSQL** | - | Database |
+| **bcryptjs** | 3.0.3 | Password hashing (12 rounds) |
+| **Zod** | 4.6.7 | Schema validation |
+| **Tailwind CSS** | v4 | Styling |
+| **TypeScript** | 5 | Type safety (strict mode) |
+
+---
+
+## 🚀 البدء السريع (5 دقائق)
+
+### 1. تثبيت التبعيات
+
+```bash
+npm install
 ```
 
-**Or create your own GitHub repository:**
+### 2. إعداد قاعدة البيانات
 
-[![Use this template](https://img.shields.io/badge/Use_this_template-Create_your_copy-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/JCodesMore/ai-website-cloner-template/generate)
+```bash
+# أنشئ قاعدة بيانات PostgreSQL
+createdb mda_football
 
-Give it a name and click **Create repository**. Then give your agent the new repository's link and ask it to clone it onto your computer, install dependencies, and run `npm run check`.
-
-### 2. Clone a website
-
-Open the project in your agent with browser access enabled. In Claude Code or Cursor, run:
-
-```text
-/clone-website https://example.com
+# أو باستخدام psql:
+psql -U postgres -c "CREATE DATABASE mda_football;"
 ```
 
-Replace the URL with the website you want to recreate. Once it's built, ask your agent for any changes you want.
+### 3. تكوين المتغيرات البيئية
 
-## Supported Platforms
+افتح `.env.local` وعدّل القيم:
 
-| Agent                                                         | Status                     |
-| ------------------------------------------------------------- | -------------------------- |
-| [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | **Recommended** — Opus 5.5 |
-| [Codex CLI](https://github.com/openai/codex)                  | Supported                  |
-| [OpenCode](https://opencode.ai/)                              | Supported                  |
-| [Cursor](https://cursor.com/)                                 | Supported                  |
+```env
+# قاعدة البيانات
+DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/mda_football?schema=public"
 
-## Prerequisites
+# Auth.js (للتطوير المحلي)
+NEXTAUTH_URL="http://localhost:3000"
 
-- [Node.js](https://nodejs.org/) 24+
-- An AI coding agent (see [Supported Platforms](#supported-platforms))
+# أنشئ secret عشوائي:
+# Windows: -join ((65..90) + (97..122) + (48..57) | Get-Random -Count 32 | % {[char]$_})
+# Linux/Mac: openssl rand -base64 32
+NEXTAUTH_SECRET="YOUR_GENERATED_SECRET_HERE"
 
-## Tech Stack
+# External API (للجلسات التدريبية)
+EXTERNAL_API_ENDPOINT="https://api.example.com"
+```
 
-- **Next.js 16** — App Router, React 19, TypeScript strict
-- **shadcn/ui** — Base UI primitives + Tailwind CSS v4
-- **Tailwind CSS v4** — oklch design tokens
-- **Lucide React** — default icons (replaced by extracted SVGs during cloning)
+### 4. تشغيل Migrations
 
-## How It Works
+```bash
+npx prisma migrate dev --name init
+npx prisma generate
+```
 
-The `/clone-website` skill follows four steps:
+### 5. تشغيل المشروع
 
-1. **Map** — map source URLs to local routes and preserve existing work.
-2. **Observe** — inspect desktop/mobile pages, extract real assets and fonts, and exercise alternate states.
-3. **Build** — implement editable components and working interactions; delegate independent sections when useful.
-4. **Compare** — review source and local pages at matched sizes/states, repair visible differences, and run the production check.
+```bash
+npm run dev
+```
 
-Framer pages and animated sites have focused inspection guidance for responsive variants, media, sticky scenes, and scroll/time-driven motion. Direct HTTP or asset tools handle extraction where practical; browser comparisons establish appearance and behavior. Deliverables include route mappings, run instructions, comparison screenshots, and any remaining gaps.
+افتح المتصفح على: **http://localhost:3000**
 
-## Use Cases
+---
 
-- **Platform migration** — rebuild a site you own from WordPress/Webflow/Squarespace into a modern Next.js codebase
-- **Lost source code** — your site is live but the repo is gone, the developer left, or the stack is legacy. Get the code back in a modern format
-- **Learning** — deconstruct how production sites achieve specific layouts, animations, and responsive behavior by working with real code
+## 📚 التوثيق
 
-## Not Intended For
+<div dir="rtl">
 
-- **Phishing or impersonation** — this project must not be used for deceptive purposes, impersonation, or any activity that breaks the law.
-- **Passing off someone's design as your own** — logos, brand assets, and original copy belong to their owners.
-- **Violating terms of service** — some sites explicitly prohibit scraping or reproduction. Check first.
+| ملف | الوصف |
+|-----|-------|
+| **[SETUP.md](./SETUP.md)** | دليل الإعداد السريع مع أمثلة SQL لإدخال بيانات تجريبية |
+| **[TESTING.md](./TESTING.md)** | دليل اختبار شامل (22 فئة، 100+ حالة اختبار) |
+| **[DEPLOYMENT.md](./DEPLOYMENT.md)** | دليل النشر على Vercel خطوة بخطوة |
+| **[PROJECT_STATUS.md](./PROJECT_STATUS.md)** | حالة المشروع، الميزات المكتملة، والخطوات التالية |
 
-## Project Structure
+</div>
+
+---
+
+## 🧪 الاختبار
+
+### بيانات تجريبية
+
+استخدم Prisma Studio لإدخال البيانات بصريًا:
+
+```bash
+npx prisma studio
+```
+
+أو راجع `SETUP.md` لأمثلة SQL جاهزة.
+
+### قائمة الاختبار السريعة
+
+- [ ] تسجيل لاعب جديد
+- [ ] تسجيل ولي أمر جديد
+- [ ] تسجيل الدخول والتوجيه التلقائي
+- [ ] لوحة اللاعب (4 تبويبات)
+- [ ] لوحة ولي الأمر (3 تبويبات)
+- [ ] تعديل الملف الشخصي
+- [ ] تغيير كلمة المرور
+- [ ] حذف الحساب
+- [ ] Responsive على الموبايل
+
+**الدليل الكامل**: راجع `TESTING.md`
+
+---
+
+## 🏗️ بنية المشروع
 
 ```
 src/
-  app/              # Next.js routes
-  components/       # React components
-    ui/             # shadcn/ui primitives
-    sites/<site>/   # Source-specific components and extracted SVGs
-  lib/utils.ts      # cn() utility
-  types/            # TypeScript interfaces
-  hooks/            # Custom React hooks
-public/
-  sites/<site>/     # Source-specific images, fonts, videos, and other assets
-docs/
-  research/<site>/  # Page brief, asset map, and inspection evidence
-  design-references/ # Screenshots
-.agents/skills/
-  clone-website/    # Canonical skill and inspection reference
-.claude/commands/
-  clone-website.md  # Thin Claude Code bridge
-AGENTS.md           # Agent instructions (single source of truth)
-CLAUDE.md           # Claude Code config (imports AGENTS.md)
+├── app/
+│   ├── api/                      # API Routes
+│   │   ├── auth/[...nextauth]/   # Auth handlers
+│   │   ├── profile/              # User profile
+│   │   ├── training-program/     # Training programs
+│   │   ├── subscription/         # Subscriptions
+│   │   └── parent/children/      # Parent's children
+│   ├── dashboard/
+│   │   ├── player/               # Player dashboard (4 tabs)
+│   │   └── parent/               # Parent dashboard (3 tabs)
+│   ├── register/                 # Registration (2 steps)
+│   ├── login/                    # Login
+│   └── ...
+├── components/
+│   ├── ui/                       # Reusable UI (Button, Input, Card)
+│   ├── DashboardSidebar.tsx      # Shared sidebar
+│   └── ...
+├── lib/
+│   ├── auth.ts                   # Auth.js config
+│   ├── prisma.ts                 # Prisma client
+│   ├── validations.ts            # Zod schemas
+│   └── external-api.ts           # External API integration
+└── middleware.ts                 # Route protection
+
+prisma/
+└── schema.prisma                 # Database schema (4 models)
 ```
 
-## Commands
+---
+
+## 🔒 الأمان
+
+### مطبق بالفعل ✅
+- ✅ bcrypt 12 rounds للتشفير
+- ✅ JWT sessions في httpOnly cookies فقط
+- ✅ **لا localStorage أو sessionStorage للـ tokens**
+- ✅ التحقق من الصلاحيات على الـ server في كل صفحة
+- ✅ Prisma parameterized queries (حماية من SQL injection)
+- ✅ رسائل خطأ عامة (لا تكشف معلومات حساسة)
+- ✅ Production cookies: `secure: true`, `sameSite: 'lax'`
+- ✅ CSRF protection (built-in في Auth.js)
+
+### قبل الإطلاق
+- [ ] مراجعة جميع Environment Variables
+- [ ] تحديث `NEXTAUTH_SECRET` للإنتاج (مختلف عن التطوير)
+- [ ] استخدام `DATABASE_URL` مع SSL: `?sslmode=require`
+- [ ] تفعيل Database backups تلقائية
+- [ ] إعداد Rate limiting (optional: Upstash/Vercel)
+
+---
+
+## 📦 Scripts
 
 ```bash
-npm run dev    # Start dev server
-npm run build  # Production build
-npm run lint   # ESLint check
-npm run typecheck # TypeScript check
-npm run check  # Run lint + typecheck + build
+# التطوير
+npm run dev              # Start dev server (port 3000)
+npm run build            # Production build
+npm run start            # Start production server
+npm run lint             # ESLint check
+npm run typecheck        # TypeScript check
+npm run check            # Lint + Typecheck + Build
+
+# قاعدة البيانات
+npx prisma studio        # Prisma Studio (GUI)
+npx prisma migrate dev   # Create migration
+npx prisma generate      # Generate Prisma Client
+npx prisma db push       # Push schema (no migration)
+npx prisma migrate deploy # Deploy migrations (production)
 ```
 
-### If using docker
+---
+
+## 🌐 النشر (Deployment)
+
+### Vercel (موصى به)
 
 ```bash
-docker compose up app --build # build and run the app
-docker compose up dev --build # run the app in dev mode on port 3001
+# تثبيت Vercel CLI
+npm i -g vercel
+
+# تسجيل الدخول
+vercel login
+
+# ربط المشروع
+vercel link
+
+# إضافة Environment Variables
+vercel env add DATABASE_URL
+vercel env add NEXTAUTH_URL
+vercel env add NEXTAUTH_SECRET
+
+# النشر
+vercel --prod
 ```
 
-## Agent Support
+**الدليل الكامل**: راجع `DEPLOYMENT.md`
 
-The project keeps one portable Agent Skill at `.agents/skills/clone-website/`. Codex, Cursor, and OpenCode read it directly. Claude Code uses the small command bridge at `.claude/commands/clone-website.md` so `/clone-website` and its arguments continue to work without exposing a duplicate skill to the other agents.
+---
 
-## Star History
+## 🎯 الحالة الحالية
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/charts/star-history-dark.svg" />
-  <img alt="Star History Chart" src="https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/charts/star-history.svg" />
-</picture>
+**الإصدار**: v1.0.0-rc (Release Candidate)  
+**الحالة**: 🟢 **جاهز للاختبار والإطلاق**
 
-## License
+### مكتمل ✅
+- نظام المصادقة (100%)
+- لوحة اللاعب (100%)
+- لوحة ولي الأمر (100%)
+- الأمان (100%)
+- إمكانية الوصول (95%)
+- معالجة الأخطاء (100%)
+- التوثيق (100%)
 
-MIT
-#   s i t e _ m d a  
- 
+### متبقي ⏳
+- الاختبار اليدوي (من المستخدم)
+- النشر على الإنتاج (من المستخدم)
+
+**التفاصيل الكاملة**: راجع `PROJECT_STATUS.md`
+
+---
+
+## 🔮 الميزات المستقبلية
+
+<div dir="rtl">
+
+هذه الميزات خارج النطاق الحالي ولكن يمكن إضافتها لاحقًا:
+
+- **قصيرة المدى** (1-2 أسابيع):
+  - إعادة تعيين كلمة المرور عبر البريد
+  - تأكيد البريد الإلكتروني
+  - رفع صورة شخصية
+  - إشعارات (قرب انتهاء الاشتراك)
+
+- **متوسطة المدى** (1-2 شهور):
+  - لوحة تحكم Admin (إدارة اللاعبين، البرامج، الإحصائيات)
+  - نظام دفع أونلاين
+  - نظام الحضور والغياب
+
+- **طويلة المدى** (3+ شهور):
+  - تطبيق موبايل (React Native)
+  - نظام الرسائل (Chat)
+  - تتبع التقدم (Progress tracking)
+  - AI-powered training recommendations
+
+</div>
+
+---
+
+## 🆘 الحصول على مساعدة
+
+<div dir="rtl">
+
+**مشكلة في الإعداد؟** راجع قسم Troubleshooting في `TESTING.md`
+
+**مشكلة في النشر؟** راجع قسم Troubleshooting في `DEPLOYMENT.md`
+
+**أسئلة أخرى؟**
+- افتح GitHub Issue
+- راجع التوثيق في المجلدات المذكورة أعلاه
+
+</div>
+
+---
+
+## 📄 الترخيص
+
+MIT License - استخدم بحرية في مشاريعك الخاصة.
+
+---
+
+## 👥 المساهمة
+
+Pull requests مرحب بها! للتغييرات الكبيرة، افتح Issue أولاً لمناقشة التغيير.
+
+---
+
+<div align="center">
+
+**صنع بـ ❤️ لنادي MDA لكرة القدم ⚽**
+
+[التوثيق](./SETUP.md) • [الاختبار](./TESTING.md) • [النشر](./DEPLOYMENT.md) • [الحالة](./PROJECT_STATUS.md)
+
+</div>

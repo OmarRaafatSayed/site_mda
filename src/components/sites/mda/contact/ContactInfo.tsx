@@ -81,13 +81,6 @@ export function ContactInfo() {
               +2012135941
             </a>
             <a
-              href="mailto:academy@rex.eg"
-              dir="ltr"
-              className="font-[Shubbak] text-white/80 text-sm hover:text-[#AFFE3D] transition-colors w-fit"
-            >
-              academy@rex.eg
-            </a>
-            <a
               href="mailto:info@mdafc.com"
               dir="ltr"
               className="font-[Shubbak] text-white/80 text-sm hover:text-[#AFFE3D] transition-colors w-fit"
