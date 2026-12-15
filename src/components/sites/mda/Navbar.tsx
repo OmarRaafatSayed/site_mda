@@ -23,6 +23,8 @@ const content = {
     links: [
       { href: "/",           label: "الرئيسية" },
       { href: "/story",      label: "قصتنا" },
+      { href: "/programs",   label: "البرامج" },
+      { href: "/team",       label: "الفريق" },
       { href: "/magazine",   label: "المجلة" },
       { href: "/faq",        label: "الأسئلة الشائعة" },
       { href: "/contact-us", label: "تواصل معنا" },
@@ -42,6 +44,8 @@ const content = {
     links: [
       { href: "/en",             label: "Home" },
       { href: "/en/story",       label: "Story" },
+      { href: "/en/programs",    label: "Programs" },
+      { href: "/en/team",        label: "Team" },
       { href: "/en/magazine",    label: "Magazine" },
       { href: "/en/faq",         label: "FAQ" },
       { href: "/en/contact-us",  label: "Contact Us" },
