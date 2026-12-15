@@ -1,4 +1,6 @@
-"use client"
+﻿"use client"
+
+import { Suspense } from "react"
 
 import { useState } from "react"
 import { signIn } from "next-auth/react"
@@ -15,7 +17,7 @@ import {
   FootballIcon,
 } from "@/components/ui/icons"
 
-export default function LoginPage() {
+function LoginPageContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const callbackUrl = searchParams.get("callbackUrl") || "/"
@@ -43,7 +45,7 @@ export default function LoginPage() {
     
     // Basic validation
     if (!formData.email || !formData.password) {
-      setError("يرجى إدخال البريد الإلكتروني وكلمة المرور")
+      setError("ÙŠØ±Ø¬Ù‰ Ø¥Ø¯Ø®Ø§Ù„ Ø§Ù„Ø¨Ø±ÙŠØ¯ Ø§Ù„Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠ ÙˆÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±")
       return
     }
 
@@ -58,7 +60,7 @@ export default function LoginPage() {
       })
 
       if (result?.error) {
-        setError("البريد الإلكتروني أو كلمة المرور غير صحيحة")
+        setError("Ø§Ù„Ø¨Ø±ÙŠØ¯ Ø§Ù„Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠ Ø£Ùˆ ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ± ØºÙŠØ± ØµØ­ÙŠØ­Ø©")
       } else if (result?.ok) {
         // Fetch session to get account type
         const response = await fetch("/api/auth/session")
@@ -79,7 +81,7 @@ export default function LoginPage() {
         }
       }
     } catch (error) {
-      setError("حدث خطأ، يرجى المحاولة لاحقاً")
+      setError("Ø­Ø¯Ø« Ø®Ø·Ø£ØŒ ÙŠØ±Ø¬Ù‰ Ø§Ù„Ù…Ø­Ø§ÙˆÙ„Ø© Ù„Ø§Ø­Ù‚Ø§Ù‹")
     } finally {
       setLoading(false)
     }
@@ -98,10 +100,10 @@ export default function LoginPage() {
               </div>
             </div>
             <h1 className="text-2xl md:text-3xl font-black text-[#0c0c0f] font-[Shubbak] mb-2">
-              تسجيل الدخول
+              ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„
             </h1>
             <p className="text-[#6b7280] font-[Shubbak] text-sm">
-              مرحباً بك في نادي مدى لكرة القدم
+              Ù…Ø±Ø­Ø¨Ø§Ù‹ Ø¨Ùƒ ÙÙŠ Ù†Ø§Ø¯ÙŠ Ù…Ø¯Ù‰ Ù„ÙƒØ±Ø© Ø§Ù„Ù‚Ø¯Ù…
             </p>
           </div>
 
@@ -119,7 +121,7 @@ export default function LoginPage() {
             <div>
               <label htmlFor="email" className="flex items-center gap-2 text-sm font-medium text-[#6b7280] mb-2 font-[Shubbak]">
                 <MailIcon className="w-4 h-4" strokeWidth={2} />
-                البريد الإلكتروني
+                Ø§Ù„Ø¨Ø±ÙŠØ¯ Ø§Ù„Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠ
               </label>
               <input
                 id="email"
@@ -139,7 +141,7 @@ export default function LoginPage() {
             <div>
               <label htmlFor="password" className="flex items-center gap-2 text-sm font-medium text-[#6b7280] mb-2 font-[Shubbak]">
                 <LockIcon className="w-4 h-4" strokeWidth={2} />
-                كلمة المرور
+                ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±
               </label>
               <div className="relative">
                 <input
@@ -151,7 +153,7 @@ export default function LoginPage() {
                   value={formData.password}
                   onChange={handleInputChange}
                   className="w-full px-4 py-3 border border-[#e5e7eb] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2d8a4e] focus:border-transparent transition-all font-[Shubbak] text-[#0c0c0f] pr-11"
-                  placeholder="أدخل كلمة المرور"
+                  placeholder="Ø£Ø¯Ø®Ù„ ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±"
                 />
                 <button
                   type="button"
@@ -173,7 +175,7 @@ export default function LoginPage() {
                 href="/forgot-password"
                 className="text-sm font-medium text-[#2d8a4e] hover:text-[#246d3d] transition-colors font-[Shubbak]"
               >
-                نسيت كلمة المرور؟
+                Ù†Ø³ÙŠØª ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±ØŸ
               </Link>
             </div>
 
@@ -186,12 +188,12 @@ export default function LoginPage() {
               {loading ? (
                 <>
                   <LoaderIcon className="w-5 h-5" strokeWidth={2} />
-                  جاري تسجيل الدخول...
+                  Ø¬Ø§Ø±ÙŠ ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„...
                 </>
               ) : (
                 <>
                   <ArrowLeftIcon className="w-5 h-5 rotate-180" strokeWidth={2} />
-                  تسجيل الدخول
+                  ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„
                 </>
               )}
             </button>
@@ -205,18 +207,18 @@ export default function LoginPage() {
               <div className="w-full border-t border-[#e5e7eb]"></div>
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="px-4 bg-[#F5F5F5] text-[#6b7280] font-[Shubbak]">أو</span>
+              <span className="px-4 bg-[#F5F5F5] text-[#6b7280] font-[Shubbak]">Ø£Ùˆ</span>
             </div>
           </div>
 
           <div className="text-center space-y-3">
             <p className="text-[#6b7280] font-[Shubbak] text-sm">
-              ليس لديك حساب؟{" "}
+              Ù„ÙŠØ³ Ù„Ø¯ÙŠÙƒ Ø­Ø³Ø§Ø¨ØŸ{" "}
               <Link
                 href="/register"
                 className="font-medium text-[#2d8a4e] hover:text-[#246d3d] transition-colors inline-flex items-center gap-1"
               >
-                سجّل الآن
+                Ø³Ø¬Ù‘Ù„ Ø§Ù„Ø¢Ù†
                 <ArrowLeftIcon className="w-3.5 h-3.5 rotate-180" />
               </Link>
             </p>
@@ -226,11 +228,24 @@ export default function LoginPage() {
               className="inline-flex items-center gap-1 text-sm text-[#6b7280] hover:text-[#2d8a4e] transition-colors font-[Shubbak]"
             >
               <ArrowLeftIcon className="w-4 h-4" />
-              العودة إلى الصفحة الرئيسية
+              Ø§Ù„Ø¹ÙˆØ¯Ø© Ø¥Ù„Ù‰ Ø§Ù„ØµÙØ­Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©
             </Link>
           </div>
         </div>
       </div>
     </div>
+  )
+}
+
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#0C0C0F] via-[#1a1a2e] to-[#0C0C0F]">
+        <div className="text-center text-white">جاري التحميل...</div>
+      </div>
+    }>
+      <LoginPageContent />
+    </Suspense>
   )
 }
