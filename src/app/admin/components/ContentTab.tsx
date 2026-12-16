@@ -79,7 +79,10 @@ export function ContentTab() {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <h2 className="text-2xl font-bold text-[#0C0C0F]">إدارة المحتوى</h2>
-        <button className="bg-[#2d8a4e] text-white px-6 py-3 rounded-lg font-bold hover:bg-[#246d3d] transition-colors flex items-center gap-2">
+        <button
+          onClick={() => alert("قريباً - إضافة قسم جديد")}
+          className="bg-[#2d8a4e] text-white px-6 py-3 rounded-lg font-bold hover:bg-[#246d3d] transition-colors flex items-center gap-2"
+        >
           <Plus className="w-5 h-5" />
           إضافة قسم جديد
         </button>
