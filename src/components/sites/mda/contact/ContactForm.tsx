@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { MapPin, Phone, Mail } from "lucide-react";

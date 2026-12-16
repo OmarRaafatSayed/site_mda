@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { Navbar } from "@/components/sites/mda/Navbar";
 import { Footer } from "@/components/sites/mda/Footer";
 import { ContactHeroEn } from "@/components/sites/mda/contact/ContactHeroEn";

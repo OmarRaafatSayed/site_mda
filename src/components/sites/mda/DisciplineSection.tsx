@@ -1,4 +1,4 @@
-﻿const content = {
+const content = {
   ar: {
     heading1: "بانضباطك , تقدر",
     heading2: "تغيّر اللعبة كلها.",

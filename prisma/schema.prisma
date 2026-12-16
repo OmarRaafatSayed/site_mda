@@ -13,6 +13,7 @@ datasource db {
 enum AccountType {
   PLAYER
   PARENT
+  ADMIN
 }
 
 model User {
@@ -27,8 +28,18 @@ model User {
   
   playerProfile PlayerProfile?
   parentProfile ParentProfile?
+  adminProfile  AdminProfile?
 
   @@map("users")
+}
+
+model AdminProfile {
+  id       String   @id @default(cuid())
+  userId   String   @unique
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role     String   @default("admin")
+
+  @@map("admin_profiles")
 }
 
 model PlayerProfile {
@@ -68,4 +79,111 @@ model TrainingProgram {
   updatedAt   DateTime      @updatedAt
 
   @@map("training_programs")
+}
+
+model Section {
+  id          String    @id @default(cuid())
+  page        String    // e.g., "home", "programs", "about"
+  sectionKey  String    // e.g., "hero", "about", "programs"
+  title       String?
+  content     String?   @db.Text
+  imageUrl    String?
+  videoUrl    String?
+  link        String?
+  order       Int       @default(0)
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([page, sectionKey])
+  @@map("sections")
+}
+
+model SiteSettings {
+  id          String   @id @default(cuid())
+  key         String   @unique // e.g., "site_title", "primary_color", "font_family"
+  value       String   @db.Text
+  category    String   // e.g., "general", "colors", "typography", "apis"
+  label       String   // Human-readable label
+  description String?
+  updatedAt   DateTime @updatedAt
+
+  @@map("site_settings")
+}
+
+model NewsArticle {
+  id          String   @id @default(cuid())
+  titleAr     String
+  titleEn     String?
+  contentAr   String   @db.Text
+  contentEn   String?  @db.Text
+  imageUrl    String?
+  category    String   @default("news") // "news" or "magazine"
+  publishedAt DateTime @default(now())
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("news_articles")
+}
+
+model TeamMember {
+  id          String   @id @default(cuid())
+  nameAr      String
+  nameEn      String?
+  titleAr     String
+  titleEn     String?
+  bio         String?  @db.Text
+  imageUrl    String?
+  order       Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("team_members")
+}
+
+model Program {
+  id          String   @id @default(cuid())
+  slug        String   @unique // e.g., "football-training", "recovery"
+  titleAr     String
+  titleEn     String?
+  descAr      String   @db.Text
+  descEn      String?  @db.Text
+  price       Float?
+  imageUrl    String?
+  features    String?  @db.Text // JSON array
+  isActive    Boolean  @default(true)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("programs")
+}
+
+model PaymentGateway {
+  id          String   @id @default(cuid())
+  name        String   // e.g., "Stripe", "PayPal", "Paymob"
+  apiKey      String?
+  secretKey   String?
+  webhookUrl  String?
+  isActive    Boolean  @default(false)
+  config      String?  @db.Text // JSON for additional configs
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("payment_gateways")
+}
+
+model MediaAsset {
+  id          String   @id @default(cuid())
+  fileName    String
+  fileUrl     String
+  fileType    String   // e.g., "image", "video", "document"
+  fileSize    Int?
+  altText     String?
+  category    String?  // e.g., "hero", "news", "team"
+  uploadedAt  DateTime @default(now())
+
+  @@map("media_assets")
 }

@@ -155,7 +155,7 @@ export default function RegisterPage() {
 
         if (signInResult?.ok) {
           // Redirect based on account type
-          const redirectUrl = accountType === "PLAYER" ? "/dashboard/player" : "/dashboard/parent"
+          const redirectUrl = accountType === "PLAYER" ? "/profile/player" : "/profile/parent"
           router.push(redirectUrl)
         } else {
           router.push("/login")
@@ -199,11 +199,9 @@ export default function RegisterPage() {
               onClick={() => handleAccountTypeSelect("PLAYER")}
               className="group relative bg-white p-6 md:p-8 rounded-2xl border-2 border-[#e5e7eb] hover:border-[#2d8a4e] hover:shadow-lg transition-all duration-300 text-right overflow-hidden"
             >
-              {/* Background Pattern */}
               <div className="absolute inset-0 bg-gradient-to-br from-[#2d8a4e]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               
               <div className="relative z-10">
-                {/* Icon */}
                 <div className="flex justify-between items-start mb-4">
                   <div className="w-14 h-14 bg-[#2d8a4e]/10 rounded-xl flex items-center justify-center group-hover:bg-[#2d8a4e] transition-colors duration-300">
                     <PlayerIcon className="w-7 h-7 text-[#2d8a4e] group-hover:text-white transition-colors duration-300" strokeWidth={2} />
@@ -211,7 +209,6 @@ export default function RegisterPage() {
                   <ArrowLeftIcon className="w-5 h-5 text-[#2d8a4e] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rotate-180" />
                 </div>
 
-                {/* Content */}
                 <h3 className="text-xl md:text-2xl font-bold text-[#0c0c0f] mb-2 font-[Shubbak]">
                   حساب لاعب
                 </h3>
@@ -219,7 +216,6 @@ export default function RegisterPage() {
                   سجّل كلاعب للوصول إلى برنامجك التدريبي ومتابعة اشتراكك وتطورك الرياضي
                 </p>
 
-                {/* Features */}
                 <div className="space-y-2 text-sm text-[#6b7280] font-[Shubbak]">
                   <div className="flex items-center gap-2">
                     <div className="w-1.5 h-1.5 rounded-full bg-[#2d8a4e]" />
@@ -242,11 +238,9 @@ export default function RegisterPage() {
               onClick={() => handleAccountTypeSelect("PARENT")}
               className="group relative bg-white p-6 md:p-8 rounded-2xl border-2 border-[#e5e7eb] hover:border-[#2d8a4e] hover:shadow-lg transition-all duration-300 text-right overflow-hidden"
             >
-              {/* Background Pattern */}
               <div className="absolute inset-0 bg-gradient-to-br from-[#2d8a4e]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               
               <div className="relative z-10">
-                {/* Icon */}
                 <div className="flex justify-between items-start mb-4">
                   <div className="w-14 h-14 bg-[#2d8a4e]/10 rounded-xl flex items-center justify-center group-hover:bg-[#2d8a4e] transition-colors duration-300">
                     <ParentIcon className="w-7 h-7 text-[#2d8a4e] group-hover:text-white transition-colors duration-300" strokeWidth={2} />
@@ -254,7 +248,6 @@ export default function RegisterPage() {
                   <ArrowLeftIcon className="w-5 h-5 text-[#2d8a4e] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rotate-180" />
                 </div>
 
-                {/* Content */}
                 <h3 className="text-xl md:text-2xl font-bold text-[#0c0c0f] mb-2 font-[Shubbak]">
                   حساب ولي أمر
                 </h3>
@@ -262,7 +255,6 @@ export default function RegisterPage() {
                   سجّل كولي أمر لمتابعة تقدم أبنائك اللاعبين واشتراكاتهم ونشاطاتهم
                 </p>
 
-                {/* Features */}
                 <div className="space-y-2 text-sm text-[#6b7280] font-[Shubbak]">
                   <div className="flex items-center gap-2">
                     <div className="w-1.5 h-1.5 rounded-full bg-[#2d8a4e]" />

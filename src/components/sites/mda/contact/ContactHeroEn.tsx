@@ -1,4 +1,4 @@
-﻿export function ContactHeroEn() {
+export function ContactHeroEn() {
   return (
     <section
       className="relative min-h-[50vh] flex items-end overflow-hidden"

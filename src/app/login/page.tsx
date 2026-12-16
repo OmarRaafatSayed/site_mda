@@ -1,7 +1,6 @@
-﻿"use client"
+"use client"
 
 import { Suspense } from "react"
-
 import { useState } from "react"
 import { signIn } from "next-auth/react"
 import { useRouter, useSearchParams } from "next/navigation"
@@ -34,7 +33,6 @@ function LoginPageContent() {
     const { name, value } = e.target
     setFormData((prev) => ({ ...prev, [name]: value }))
     
-    // Clear error when user types
     if (error) {
       setError("")
     }
@@ -43,9 +41,8 @@ function LoginPageContent() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     
-    // Basic validation
     if (!formData.email || !formData.password) {
-      setError("ÙŠØ±Ø¬Ù‰ Ø¥Ø¯Ø®Ø§Ù„ Ø§Ù„Ø¨Ø±ÙŠØ¯ Ø§Ù„Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠ ÙˆÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±")
+      setError("يرجى إدخال البريد الإلكتروني وكلمة المرور")
       return
     }
 
@@ -60,20 +57,19 @@ function LoginPageContent() {
       })
 
       if (result?.error) {
-        setError("Ø§Ù„Ø¨Ø±ÙŠØ¯ Ø§Ù„Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠ Ø£Ùˆ ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ± ØºÙŠØ± ØµØ­ÙŠØ­Ø©")
+        setError("البريد الإلكتروني أو كلمة المرور غير صحيحة")
       } else if (result?.ok) {
-        // Fetch session to get account type
         const response = await fetch("/api/auth/session")
         const session = await response.json()
 
         if (session?.user?.accountType) {
-          // Redirect based on account type
-          const redirectUrl =
-            session.user.accountType === "PLAYER"
-              ? "/dashboard/player"
-              : "/dashboard/parent"
-          
-          router.push(redirectUrl)
+          if (session.user.accountType === "ADMIN") {
+            router.push("/admin")
+          } else if (session.user.accountType === "PLAYER") {
+            router.push("/profile/player")
+          } else {
+            router.push("/profile/parent")
+          }
           router.refresh()
         } else {
           router.push(callbackUrl)
@@ -81,7 +77,7 @@ function LoginPageContent() {
         }
       }
     } catch (error) {
-      setError("Ø­Ø¯Ø« Ø®Ø·Ø£ØŒ ÙŠØ±Ø¬Ù‰ Ø§Ù„Ù…Ø­Ø§ÙˆÙ„Ø© Ù„Ø§Ø­Ù‚Ø§Ù‹")
+      setError("حدث خطأ، يرجى المحاولة لاحقاً")
     } finally {
       setLoading(false)
     }
@@ -90,9 +86,7 @@ function LoginPageContent() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#F5F5F5] py-8 md:py-12 px-4" dir="rtl">
       <div className="max-w-md w-full space-y-6">
-        {/* Card */}
         <div className="bg-white rounded-2xl border border-[#e5e7eb] shadow-sm p-6 md:p-8">
-          {/* Header */}
           <div className="text-center mb-6 md:mb-8">
             <div className="flex justify-center mb-4">
               <div className="w-16 h-16 bg-gradient-to-br from-[#2d8a4e] to-[#246d3d] rounded-2xl flex items-center justify-center shadow-lg">
@@ -100,14 +94,13 @@ function LoginPageContent() {
               </div>
             </div>
             <h1 className="text-2xl md:text-3xl font-black text-[#0c0c0f] font-[Shubbak] mb-2">
-              ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„
+              تسجيل الدخول
             </h1>
             <p className="text-[#6b7280] font-[Shubbak] text-sm">
-              Ù…Ø±Ø­Ø¨Ø§Ù‹ Ø¨Ùƒ ÙÙŠ Ù†Ø§Ø¯ÙŠ Ù…Ø¯Ù‰ Ù„ÙƒØ±Ø© Ø§Ù„Ù‚Ø¯Ù…
+              مرحباً بك في أكاديمية مهاب الدسوقي
             </p>
           </div>
 
-          {/* Error Alert */}
           {error && (
             <div className="bg-red-50 border border-red-200 rounded-xl p-4 flex items-start gap-3 mb-6">
               <AlertCircleIcon className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" strokeWidth={2} />
@@ -115,13 +108,11 @@ function LoginPageContent() {
             </div>
           )}
 
-          {/* Form */}
           <form className="space-y-5" onSubmit={handleSubmit}>
-            {/* Email */}
             <div>
               <label htmlFor="email" className="flex items-center gap-2 text-sm font-medium text-[#6b7280] mb-2 font-[Shubbak]">
                 <MailIcon className="w-4 h-4" strokeWidth={2} />
-                Ø§Ù„Ø¨Ø±ÙŠØ¯ Ø§Ù„Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠ
+                البريد الإلكتروني
               </label>
               <input
                 id="email"
@@ -137,11 +128,10 @@ function LoginPageContent() {
               />
             </div>
 
-            {/* Password */}
             <div>
               <label htmlFor="password" className="flex items-center gap-2 text-sm font-medium text-[#6b7280] mb-2 font-[Shubbak]">
                 <LockIcon className="w-4 h-4" strokeWidth={2} />
-                ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±
+                كلمة المرور
               </label>
               <div className="relative">
                 <input
@@ -153,7 +143,7 @@ function LoginPageContent() {
                   value={formData.password}
                   onChange={handleInputChange}
                   className="w-full px-4 py-3 border border-[#e5e7eb] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2d8a4e] focus:border-transparent transition-all font-[Shubbak] text-[#0c0c0f] pr-11"
-                  placeholder="Ø£Ø¯Ø®Ù„ ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±"
+                  placeholder="أدخل كلمة المرور"
                 />
                 <button
                   type="button"
@@ -169,17 +159,15 @@ function LoginPageContent() {
               </div>
             </div>
 
-            {/* Forgot Password */}
             <div className="flex justify-end">
               <Link
                 href="/forgot-password"
                 className="text-sm font-medium text-[#2d8a4e] hover:text-[#246d3d] transition-colors font-[Shubbak]"
               >
-                Ù†Ø³ÙŠØª ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±ØŸ
+                نسيت كلمة المرور؟
               </Link>
             </div>
 
-            {/* Submit Button */}
             <button
               type="submit"
               disabled={loading}
@@ -188,37 +176,36 @@ function LoginPageContent() {
               {loading ? (
                 <>
                   <LoaderIcon className="w-5 h-5" strokeWidth={2} />
-                  Ø¬Ø§Ø±ÙŠ ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„...
+                  جاري تسجيل الدخول...
                 </>
               ) : (
                 <>
                   <ArrowLeftIcon className="w-5 h-5 rotate-180" strokeWidth={2} />
-                  ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„
+                  تسجيل الدخول
                 </>
               )}
             </button>
           </form>
         </div>
 
-        {/* Footer Links */}
         <div className="space-y-4">
           <div className="relative">
             <div className="absolute inset-0 flex items-center">
               <div className="w-full border-t border-[#e5e7eb]"></div>
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="px-4 bg-[#F5F5F5] text-[#6b7280] font-[Shubbak]">Ø£Ùˆ</span>
+              <span className="px-4 bg-[#F5F5F5] text-[#6b7280] font-[Shubbak]">أو</span>
             </div>
           </div>
 
           <div className="text-center space-y-3">
             <p className="text-[#6b7280] font-[Shubbak] text-sm">
-              Ù„ÙŠØ³ Ù„Ø¯ÙŠÙƒ Ø­Ø³Ø§Ø¨ØŸ{" "}
+              ليس لديك حساب؟{" "}
               <Link
                 href="/register"
                 className="font-medium text-[#2d8a4e] hover:text-[#246d3d] transition-colors inline-flex items-center gap-1"
               >
-                Ø³Ø¬Ù‘Ù„ Ø§Ù„Ø¢Ù†
+                سجّل الآن
                 <ArrowLeftIcon className="w-3.5 h-3.5 rotate-180" />
               </Link>
             </p>
@@ -228,7 +215,7 @@ function LoginPageContent() {
               className="inline-flex items-center gap-1 text-sm text-[#6b7280] hover:text-[#2d8a4e] transition-colors font-[Shubbak]"
             >
               <ArrowLeftIcon className="w-4 h-4" />
-              Ø§Ù„Ø¹ÙˆØ¯Ø© Ø¥Ù„Ù‰ Ø§Ù„ØµÙØ­Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©
+              العودة إلى الصفحة الرئيسية
             </Link>
           </div>
         </div>
@@ -237,12 +224,11 @@ function LoginPageContent() {
   )
 }
 
-
 export default function LoginPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#0C0C0F] via-[#1a1a2e] to-[#0C0C0F]">
-        <div className="text-center text-white">جاري التحميل...</div>
+      <div className="min-h-screen flex items-center justify-center bg-[#F5F5F5]">
+        <div className="text-center text-[#0c0c0f] font-[Shubbak]">جاري التحميل...</div>
       </div>
     }>
       <LoginPageContent />

@@ -1,4 +1,4 @@
-﻿const hashtags = {
+const hashtags = {
   ar: ["#تدريب كرة القدم", "•", "#التحليك الاستشفائي", "•", "#العلاج الطبيعي"],
   en: ["#FOOTBALL TRAINING", "•", "#RECOVERY ANALYSIS", "•", "#PHYSICAL THERAPY"],
 } as const;

@@ -1,0 +1,76 @@
+"use client"
+
+import { useState, useEffect } from "react"
+import { ChevronLeft } from "lucide-react"
+import ProfileTab from "./components/ProfileTab"
+import ChildrenTab from "./components/ChildrenTab"
+import SettingsTab from "./components/SettingsTab"
+
+type TabType = "profile" | "children" | "settings"
+
+export default function ParentProfilePage() {
+  const [activeTab, setActiveTab] = useState<TabType>("profile")
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.slice(1) as TabType;
+      if (hash && ["profile", "children", "settings"].includes(hash)) {
+        setActiveTab(hash);
+      }
+    };
+    
+    handleHashChange();
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
+  const getTabTitle = () => {
+    switch (activeTab) {
+      case "profile": return "الملف الشخصي"
+      case "children": return "أبنائي"
+      case "settings": return "الإعدادات"
+    }
+  }
+
+  const getTabDescription = () => {
+    switch (activeTab) {
+      case "profile": return "عرض وتحديث بياناتك الشخصية"
+      case "children": return "متابعة أبنائك اللاعبين واشتراكاتهم"
+      case "settings": return "إعدادات الحساب والأمان"
+    }
+  }
+
+  return (
+    <div className="p-4 md:p-6 lg:p-8 w-full max-w-7xl mx-auto">
+      {/* Breadcrumb - Desktop only */}
+      <nav className="hidden lg:flex items-center gap-2 text-sm mb-4 md:mb-6 font-[Shubbak] flex-wrap" aria-label="التنقل">
+        <a href="/" className="text-[#6b7280] hover:text-[#2d8a4e] transition-colors">
+          الرئيسية
+        </a>
+        <ChevronLeft className="w-4 h-4 text-[#6b7280] rotate-180" aria-hidden="true" />
+        <a href="/profile/parent" className="text-[#6b7280] hover:text-[#2d8a4e] transition-colors">
+          حسابي
+        </a>
+        <ChevronLeft className="w-4 h-4 text-[#6b7280] rotate-180" aria-hidden="true" />
+        <span className="text-[#0c0c0f] font-medium">{getTabTitle()}</span>
+      </nav>
+
+      {/* Page Header */}
+      <div className="mb-6 md:mb-8">
+        <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-[#0c0c0f] mb-2 font-[Shubbak]">
+          {getTabTitle()}
+        </h1>
+        <p className="text-[#6b7280] font-[Shubbak] text-sm md:text-base">
+          {getTabDescription()}
+        </p>
+      </div>
+
+      {/* Tab Content */}
+      <div className="w-full">
+        {activeTab === "profile" && <ProfileTab />}
+        {activeTab === "children" && <ChildrenTab />}
+        {activeTab === "settings" && <SettingsTab />}
+      </div>
+    </div>
+  )
+}

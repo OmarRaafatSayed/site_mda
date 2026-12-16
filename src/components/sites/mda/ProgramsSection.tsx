@@ -1,4 +1,4 @@
-﻿import Link from "next/image";
+import Link from "next/image";
 
 // ── Cards data with CORRECT order (RIGHT to LEFT in RTL) ──────────────────
 const cards = {

@@ -6,9 +6,10 @@ export default auth((req) => {
   const session = req.auth
 
   // Protected routes
-  const isPlayerDashboard = pathname.startsWith('/dashboard/player')
-  const isParentDashboard = pathname.startsWith('/dashboard/parent')
-  const isProtected = isPlayerDashboard || isParentDashboard || pathname.startsWith('/profile')
+  const isPlayerProfile = pathname.startsWith('/profile/player')
+  const isParentProfile = pathname.startsWith('/profile/parent')
+  const isAdminDashboard = pathname.startsWith('/admin')
+  const isProtected = isPlayerProfile || isParentProfile || isAdminDashboard
 
   // Redirect to login if not authenticated
   if (isProtected && !session) {
@@ -19,14 +20,22 @@ export default auth((req) => {
 
   // Role-based access control
   if (session) {
-    // PLAYER trying to access parent dashboard
-    if (isParentDashboard && session.user.accountType !== 'PARENT') {
-      return NextResponse.redirect(new URL('/dashboard/player', req.url))
+    // Only ADMIN can access admin dashboard
+    if (isAdminDashboard && session.user.accountType !== 'ADMIN') {
+      if (session.user.accountType === 'PLAYER') {
+        return NextResponse.redirect(new URL('/profile/player', req.url))
+      }
+      return NextResponse.redirect(new URL('/profile/parent', req.url))
     }
 
-    // PARENT trying to access player dashboard
-    if (isPlayerDashboard && session.user.accountType !== 'PLAYER') {
-      return NextResponse.redirect(new URL('/dashboard/parent', req.url))
+    // PLAYER trying to access parent profile
+    if (isParentProfile && session.user.accountType !== 'PARENT') {
+      return NextResponse.redirect(new URL('/profile/player', req.url))
+    }
+
+    // PARENT trying to access player profile
+    if (isPlayerProfile && session.user.accountType !== 'PLAYER') {
+      return NextResponse.redirect(new URL('/profile/parent', req.url))
     }
   }
 
@@ -35,8 +44,8 @@ export default auth((req) => {
 
 export const config = {
   matcher: [
-    '/dashboard/:path*',
     '/profile/:path*',
+    '/admin/:path*',
     // Exclude static files and API routes
     '/((?!api|_next/static|_next/image|favicon.ico).*)',
   ],
