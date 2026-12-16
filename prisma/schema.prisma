@@ -1,6 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -10,180 +7,157 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model admin_profiles {
+  id     String @id
+  userId String @unique
+  role   String @default("admin")
+  users  users  @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model media_assets {
+  id         String   @id
+  fileName   String
+  fileUrl    String
+  fileType   String
+  fileSize   Int?
+  altText    String?
+  category   String?
+  uploadedAt DateTime @default(now())
+}
+
+model news_articles {
+  id          String   @id
+  titleAr     String
+  titleEn     String?
+  contentAr   String
+  contentEn   String?
+  imageUrl    String?
+  publishedAt DateTime @default(now())
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime
+  category    String   @default("news")
+}
+
+model parent_profiles {
+  id              String            @id
+  userId          String            @unique
+  users           users             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  player_profiles player_profiles[]
+}
+
+model payment_gateways {
+  id         String   @id
+  name       String
+  apiKey     String?
+  secretKey  String?
+  webhookUrl String?
+  isActive   Boolean  @default(false)
+  config     String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime
+}
+
+model player_profiles {
+  id                String             @id
+  userId            String             @unique
+  position          String?
+  age               Int?
+  physicalLevel     String?
+  subscriptionEnd   DateTime?
+  parentId          String?
+  parent_profiles   parent_profiles?   @relation(fields: [parentId], references: [id])
+  users             users              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  training_programs training_programs?
+
+  @@index([parentId])
+}
+
+model programs {
+  id        String   @id
+  slug      String   @unique
+  titleAr   String
+  titleEn   String?
+  descAr    String
+  descEn    String?
+  price     Float?
+  imageUrl  String?
+  features  String?
+  isActive  Boolean  @default(true)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime
+}
+
+model sections {
+  id         String   @id
+  page       String
+  sectionKey String
+  title      String?
+  content    String?
+  imageUrl   String?
+  videoUrl   String?
+  link       String?
+  order      Int      @default(0)
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime
+
+  @@unique([page, sectionKey])
+}
+
+model site_settings {
+  id          String   @id
+  key         String   @unique
+  value       String
+  category    String
+  label       String
+  description String?
+  updatedAt   DateTime
+}
+
+model team_members {
+  id        String   @id
+  nameAr    String
+  nameEn    String?
+  titleAr   String
+  titleEn   String?
+  bio       String?
+  imageUrl  String?
+  order     Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime
+}
+
+model training_programs {
+  id              String          @id
+  playerId        String          @unique
+  title           String
+  description     String?
+  fileUrl         String?
+  videoUrl        String?
+  uploadedAt      DateTime        @default(now())
+  updatedAt       DateTime
+  player_profiles player_profiles @relation(fields: [playerId], references: [id], onDelete: Cascade)
+}
+
+model users {
+  id              String           @id
+  email           String           @unique
+  passwordHash    String
+  accountType     AccountType
+  fullName        String
+  phone           String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime
+  admin_profiles  admin_profiles?
+  parent_profiles parent_profiles?
+  player_profiles player_profiles?
+}
+
 enum AccountType {
   PLAYER
   PARENT
   ADMIN
-}
-
-model User {
-  id            String         @id @default(cuid())
-  email         String         @unique
-  passwordHash  String
-  accountType   AccountType
-  fullName      String
-  phone         String?
-  createdAt     DateTime       @default(now())
-  updatedAt     DateTime       @updatedAt
-  
-  playerProfile PlayerProfile?
-  parentProfile ParentProfile?
-  adminProfile  AdminProfile?
-
-  @@map("users")
-}
-
-model AdminProfile {
-  id       String   @id @default(cuid())
-  userId   String   @unique
-  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  role     String   @default("admin")
-
-  @@map("admin_profiles")
-}
-
-model PlayerProfile {
-  id              String           @id @default(cuid())
-  userId          String           @unique
-  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
-  position        String?
-  age             Int?
-  physicalLevel   String?
-  subscriptionEnd DateTime?
-  parentId        String?
-  parent          ParentProfile?   @relation(fields: [parentId], references: [id])
-  trainingProgram TrainingProgram?
-
-  @@index([parentId])
-  @@map("player_profiles")
-}
-
-model ParentProfile {
-  id       String          @id @default(cuid())
-  userId   String          @unique
-  user     User            @relation(fields: [userId], references: [id], onDelete: Cascade)
-  children PlayerProfile[]
-
-  @@map("parent_profiles")
-}
-
-model TrainingProgram {
-  id          String        @id @default(cuid())
-  playerId    String        @unique
-  player      PlayerProfile @relation(fields: [playerId], references: [id], onDelete: Cascade)
-  title       String
-  description String?
-  fileUrl     String?
-  videoUrl    String?
-  uploadedAt  DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
-
-  @@map("training_programs")
-}
-
-model Section {
-  id          String    @id @default(cuid())
-  page        String    // e.g., "home", "programs", "about"
-  sectionKey  String    // e.g., "hero", "about", "programs"
-  title       String?
-  content     String?   @db.Text
-  imageUrl    String?
-  videoUrl    String?
-  link        String?
-  order       Int       @default(0)
-  isActive    Boolean   @default(true)
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-
-  @@unique([page, sectionKey])
-  @@map("sections")
-}
-
-model SiteSettings {
-  id          String   @id @default(cuid())
-  key         String   @unique // e.g., "site_title", "primary_color", "font_family"
-  value       String   @db.Text
-  category    String   // e.g., "general", "colors", "typography", "apis"
-  label       String   // Human-readable label
-  description String?
-  updatedAt   DateTime @updatedAt
-
-  @@map("site_settings")
-}
-
-model NewsArticle {
-  id          String   @id @default(cuid())
-  titleAr     String
-  titleEn     String?
-  contentAr   String   @db.Text
-  contentEn   String?  @db.Text
-  imageUrl    String?
-  category    String   @default("news") // "news" or "magazine"
-  publishedAt DateTime @default(now())
-  isActive    Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  @@map("news_articles")
-}
-
-model TeamMember {
-  id          String   @id @default(cuid())
-  nameAr      String
-  nameEn      String?
-  titleAr     String
-  titleEn     String?
-  bio         String?  @db.Text
-  imageUrl    String?
-  order       Int      @default(0)
-  isActive    Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  @@map("team_members")
-}
-
-model Program {
-  id          String   @id @default(cuid())
-  slug        String   @unique // e.g., "football-training", "recovery"
-  titleAr     String
-  titleEn     String?
-  descAr      String   @db.Text
-  descEn      String?  @db.Text
-  price       Float?
-  imageUrl    String?
-  features    String?  @db.Text // JSON array
-  isActive    Boolean  @default(true)
-  order       Int      @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  @@map("programs")
-}
-
-model PaymentGateway {
-  id          String   @id @default(cuid())
-  name        String   // e.g., "Stripe", "PayPal", "Paymob"
-  apiKey      String?
-  secretKey   String?
-  webhookUrl  String?
-  isActive    Boolean  @default(false)
-  config      String?  @db.Text // JSON for additional configs
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  @@map("payment_gateways")
-}
-
-model MediaAsset {
-  id          String   @id @default(cuid())
-  fileName    String
-  fileUrl     String
-  fileType    String   // e.g., "image", "video", "document"
-  fileSize    Int?
-  altText     String?
-  category    String?  // e.g., "hero", "news", "team"
-  uploadedAt  DateTime @default(now())
-
-  @@map("media_assets")
 }

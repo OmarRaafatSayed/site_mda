@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { LayoutDashboard, FileText, Settings, Newspaper, Users, Calendar, CreditCard, Image, Palette } from "lucide-react"
+import { LayoutDashboard, FileText, Newspaper, Users, Calendar, Settings, Palette, Image, CreditCard } from "lucide-react"
 import { OverviewTab } from "./components/OverviewTab"
 import { ContentTab } from "./components/ContentTab"
 import { DesignTab } from "./components/DesignTab"
@@ -17,73 +17,99 @@ type TabType = "overview" | "content" | "design" | "programs" | "news" | "team" 
 export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState<TabType>("overview")
 
+  const tabs = [
+    { id: "overview", label: "الرئيسية", icon: LayoutDashboard },
+    { id: "programs", label: "البرامج", icon: Calendar },
+    { id: "news", label: "الأخبار", icon: Newspaper },
+    { id: "team", label: "الفريق", icon: Users },
+    { id: "content", label: "المحتوى", icon: FileText },
+    { id: "media", label: "الوسائط", icon: Image },
+    { id: "design", label: "التصميم", icon: Palette },
+    { id: "payments", label: "المدفوعات", icon: CreditCard },
+    { id: "users", label: "المستخدمين", icon: Settings },
+  ]
+
   return (
-    <div className="p-4 md:p-10 pb-24 md:pb-10">
-      <div className="mb-6 md:mb-8">
-        <h1 className="text-3xl md:text-4xl font-bold text-[#0C0C0F] mb-2">لوحة التحكم</h1>
-        <p className="text-sm md:text-base text-[#0C0C0F]/60">إدارة شاملة لموقع أكاديمية مهاب الدسوقي</p>
+    <div className="min-h-screen bg-gradient-to-br from-[#0a0a0a] via-[#0f0f0f] to-[#1a1a1a]">
+      {/* Top Header */}
+      <div className="bg-[#0C0C0F] border-b border-[#2d8a4e]/20 px-6 py-4">
+        <div className="max-w-[1600px] mx-auto flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-black text-white">لوحة التحكم</h1>
+            <p className="text-sm text-[#c9c5b2]">أكاديمية مهاب الدسوقي</p>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="hidden md:flex items-center gap-2 bg-[#2d8a4e]/10 border border-[#2d8a4e]/30 rounded-lg px-4 py-2">
+              <div className="w-2 h-2 bg-[#a5fe3d] rounded-full animate-pulse"></div>
+              <span className="text-sm text-[#a5fe3d] font-bold">متصل</span>
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* Desktop Tabs */}
-      <div className="hidden md:flex gap-2 mb-8 overflow-x-auto">
-        {[
-          { id: "overview", label: "نظرة عامة" },
-          { id: "content", label: "المحتوى" },
-          { id: "design", label: "التصميم" },
-          { id: "programs", label: "البرامج" },
-          { id: "news", label: "الأخبار" },
-          { id: "team", label: "الفريق" },
-          { id: "payments", label: "الدفع" },
-          { id: "media", label: "الوسائط" },
-          { id: "users", label: "المستخدمين" },
-        ].map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id as TabType)}
-            className={`px-6 py-3 rounded-lg font-bold text-sm transition-all whitespace-nowrap ${
-              activeTab === tab.id
-                ? "bg-[#2d8a4e] text-white"
-                : "bg-white text-[#0C0C0F] hover:bg-[#c9c5b2]"
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
+      {/* Tabs Grid */}
+      <div className="max-w-[1600px] mx-auto px-6 py-6">
+        <div className="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-9 gap-3 mb-6">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id as TabType)}
+              className={`group relative flex flex-col items-center justify-center gap-2 p-4 rounded-xl transition-all duration-200 ${
+                activeTab === tab.id
+                  ? "bg-gradient-to-br from-[#2d8a4e] to-[#246d3d] shadow-lg shadow-[#2d8a4e]/30 scale-105"
+                  : "bg-[#1a1a1a] hover:bg-[#242424] border border-[#2d8a4e]/10"
+              }`}
+            >
+              <tab.icon 
+                className={`w-6 h-6 transition-all ${
+                  activeTab === tab.id 
+                    ? "text-white" 
+                    : "text-[#c9c5b2] group-hover:text-[#a5fe3d]"
+                }`}
+                strokeWidth={2.5}
+              />
+              <span className={`text-xs font-bold ${
+                activeTab === tab.id 
+                  ? "text-white" 
+                  : "text-[#c9c5b2] group-hover:text-white"
+              }`}>
+                {tab.label}
+              </span>
+              {activeTab === tab.id && (
+                <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-8 h-1 bg-[#a5fe3d] rounded-full"></div>
+              )}
+            </button>
+          ))}
+        </div>
+
+        {/* Content Area */}
+        <div className="bg-[#0C0C0F] rounded-2xl border border-[#2d8a4e]/20 p-6 md:p-8 shadow-2xl">
+          {activeTab === "overview" && <OverviewTab />}
+          {activeTab === "content" && <ContentTab />}
+          {activeTab === "design" && <DesignTab />}
+          {activeTab === "programs" && <ProgramsTab />}
+          {activeTab === "news" && <NewsTab />}
+          {activeTab === "team" && <TeamTab />}
+          {activeTab === "payments" && <PaymentsTab />}
+          {activeTab === "media" && <MediaTab />}
+          {activeTab === "users" && <UsersTab />}
+        </div>
       </div>
 
-      {/* Content */}
-      <div className="bg-white rounded-2xl p-4 md:p-8 shadow-sm">
-        {activeTab === "overview" && <OverviewTab />}
-        {activeTab === "content" && <ContentTab />}
-        {activeTab === "design" && <DesignTab />}
-        {activeTab === "programs" && <ProgramsTab />}
-        {activeTab === "news" && <NewsTab />}
-        {activeTab === "team" && <TeamTab />}
-        {activeTab === "payments" && <PaymentsTab />}
-        {activeTab === "media" && <MediaTab />}
-        {activeTab === "users" && <UsersTab />}
-      </div>
-
-      {/* Mobile Bottom Navigation */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-[#0C0C0F]/10 px-2 py-3 flex justify-around items-center z-50 safe-bottom">
-        {[
-          { id: "overview", icon: LayoutDashboard, label: "الرئيسية" },
-          { id: "news", icon: Newspaper, label: "الأخبار" },
-          { id: "programs", icon: Calendar, label: "البرامج" },
-          { id: "team", icon: Users, label: "الفريق" },
-          { id: "users", icon: Settings, label: "المزيد" },
-        ].map((item) => (
+      {/* Mobile Bottom Nav */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-[#0C0C0F] border-t border-[#2d8a4e]/30 px-2 py-3 flex justify-around items-center z-50">
+        {tabs.slice(0, 5).map((item) => (
           <button
             key={item.id}
             onClick={() => setActiveTab(item.id as TabType)}
             className={`flex flex-col items-center gap-1 px-3 py-2 rounded-lg transition-all ${
               activeTab === item.id
-                ? "text-[#2d8a4e] bg-[#2d8a4e]/10"
-                : "text-[#0C0C0F]/60"
+                ? "text-[#a5fe3d] bg-[#2d8a4e]/20"
+                : "text-[#c9c5b2]"
             }`}
           >
             <item.icon className="w-5 h-5" strokeWidth={2.5} />
-            <span className="text-xs font-bold">{item.label}</span>
+            <span className="text-[10px] font-bold">{item.label}</span>
           </button>
         ))}
       </nav>
