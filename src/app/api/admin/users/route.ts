@@ -1,102 +1,117 @@
-import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/lib/auth"
+﻿import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
+import { revalidatePath } from "next/cache"
 
-export async function GET(req: NextRequest) {
+import { requireAdmin } from "@/lib/auth-helpers"
+
+export async function GET(request: NextRequest) {
   try {
-    const session = await auth()
-    if (!session || session.user.accountType !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-    }
+    const { error } = await requireAdmin()
+    if (error) return error
 
-    const { searchParams } = new URL(req.url)
+    const { searchParams } = new URL(request.url)
     const accountType = searchParams.get("accountType")
+    const status = searchParams.get("status")
+
+    const where: any = {}
+    if (accountType && accountType !== "all") where.accountType = accountType
+    if (status && status !== "all") where.status = status
 
     const users = await prisma.users.findMany({
-      where: accountType ? { accountType: accountType as any } : {},
-      select: {
-        id: true,
-        email: true,
-        fullName: true,
-        phone: true,
-        accountType: true,
-        createdAt: true,
-        updatedAt: true,
+      where,
+      include: {
+        player_profiles: true,
       },
       orderBy: { createdAt: "desc" },
     })
 
     return NextResponse.json(users)
   } catch (error) {
-    console.error("Error fetching users:", error)
-    return NextResponse.json({ error: "Failed to fetch users" }, { status: 500 })
+    console.error("Failed to fetch users:", error)
+    return NextResponse.json(
+      { message: "فشل تحميل المستخدمين" },
+      { status: 500 }
+    )
   }
 }
 
-export async function PATCH(req: NextRequest) {
+export async function PATCH(request: NextRequest) {
   try {
-    const session = await auth()
-    if (!session || session.user.accountType !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-    }
+    const { error } = await requireAdmin()
+    if (error) return error
 
-    const body = await req.json()
-    const { id, ...data } = body
+    const body = await request.json()
+    const { id, status, assignedProgramId, physicalLevel, sessionsRemaining, subscriptionEnd } = body
 
     if (!id) {
-      return NextResponse.json({ error: "User ID is required" }, { status: 400 })
+      return NextResponse.json({ message: "معرف المستخدم مطلوب" }, { status: 400 })
     }
 
-    // Don't allow password updates through this route
-    delete data.passwordHash
+    // Update user status if provided
+    if (status) {
+      await prisma.users.update({
+        where: { id },
+        data: { status },
+      })
+    }
 
-    const user = await prisma.users.update({
-      where: { id },
-      data,
-      select: {
-        id: true,
-        email: true,
-        fullName: true,
-        phone: true,
-        accountType: true,
-        createdAt: true,
-        updatedAt: true,
-      },
-    })
+    // Update player profile if fields provided
+    if (assignedProgramId !== undefined || physicalLevel !== undefined || 
+        sessionsRemaining !== undefined || subscriptionEnd !== undefined) {
+      
+      const user = await prisma.users.findUnique({
+        where: { id },
+        include: { player_profiles: true },
+      })
 
-    return NextResponse.json(user)
+      if (user?.player_profiles) {
+        await prisma.player_profiles.update({
+          where: { id: user.player_profiles.id },
+          data: {
+            assignedProgramId,
+            physicalLevel,
+            sessionsRemaining,
+            subscriptionEnd,
+          },
+        })
+      }
+    }
+
+    revalidatePath("/dashboard/player")
+
+    return NextResponse.json({ message: "تم التحديث" })
   } catch (error) {
-    console.error("Error updating user:", error)
-    return NextResponse.json({ error: "Failed to update user" }, { status: 500 })
+    console.error("Failed to update user:", error)
+    return NextResponse.json(
+      { message: "فشل تحديث المستخدم" },
+      { status: 500 }
+    )
   }
 }
 
-export async function DELETE(req: NextRequest) {
+export async function DELETE(request: NextRequest) {
   try {
-    const session = await auth()
-    if (!session || session.user.accountType !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-    }
+    const { error } = await requireAdmin()
+    if (error) return error
 
-    const { searchParams } = new URL(req.url)
+    const { searchParams } = new URL(request.url)
     const id = searchParams.get("id")
 
     if (!id) {
-      return NextResponse.json({ error: "User ID is required" }, { status: 400 })
+      return NextResponse.json({ message: "معرف المستخدم مطلوب" }, { status: 400 })
     }
 
-    // Prevent admin from deleting themselves
-    if (id === session.user.id) {
-      return NextResponse.json({ error: "Cannot delete your own account" }, { status: 400 })
-    }
-
+    // Delete user (cascade will handle related records)
     await prisma.users.delete({
       where: { id },
     })
 
-    return NextResponse.json({ success: true })
+    return NextResponse.json({ message: "تم حذف المستخدم" })
   } catch (error) {
-    console.error("Error deleting user:", error)
-    return NextResponse.json({ error: "Failed to delete user" }, { status: 500 })
+    console.error("Failed to delete user:", error)
+    return NextResponse.json(
+      { message: "فشل حذف المستخدم" },
+      { status: 500 }
+    )
   }
 }

@@ -1,48 +1,51 @@
 import Link from "next/link";
 
-export function PricingSection() {
-  const pricingPlans = [
-    {
-      title: 'اشتراك شهري',
-      price: '500',
-      period: 'شهرياً',
-      features: [
-        'تدريب يومي متخصص',
-        'متابعة فردية',
-        'استخدام المرافق',
-        'تقييم شهري'
-      ],
-      highlighted: false
-    },
-    {
-      title: 'اشتراك ربع سنوي',
-      price: '1,350',
-      period: 'كل 3 أشهر',
-      features: [
-        'تدريب يومي متخصص',
-        'طقم تدريب كامل',
-        'متابعة طبية دورية',
-        'مواصلات متاحة',
-        'خصم 10%'
-      ],
-      badge: 'الأكثر طلباً',
-      highlighted: true
-    },
-    {
-      title: 'اشتراك سنوي',
-      price: '4,800',
-      period: 'سنوياً',
-      features: [
-        'جميع المزايا السابقة',
-        'طقم كامل (تدريب + مباريات)',
-        'متابعة طبية شاملة',
-        'مواصلات مضمونة',
-        'أولوية التسجيل',
-        'خصم 20%'
-      ],
-      highlighted: false
-    }
-  ];
+interface Program {
+  id: string;
+  slug: string;
+  titleAr: string;
+  titleEn: string | null;
+  descriptionAr: string;
+  descriptionEn: string | null;
+  price: number;
+  durationWeeks: number | null;
+  sessionsPerWeek: number | null;
+  totalSessions: number | null;
+  imageUrl: string | null;
+  icon: string | null;
+  category: string;
+  features: string[];
+  isActive: boolean;
+  order: number;
+}
+
+interface PricingSectionProps {
+  programs: Program[];
+}
+
+export function PricingSection({ programs }: PricingSectionProps) {
+  // Filter and sort active programs
+  const activePrograms = programs
+    .filter(p => p.isActive)
+    .sort((a, b) => a.order - b.order);
+
+  // Group programs by category
+  const categoryOrder = { core: 0, pro: 1, elite: 2 };
+  const sortedPrograms = activePrograms.sort((a, b) => {
+    const categoryDiff = (categoryOrder[a.category as keyof typeof categoryOrder] ?? 999) - 
+                        (categoryOrder[b.category as keyof typeof categoryOrder] ?? 999);
+    if (categoryDiff !== 0) return categoryDiff;
+    return a.order - b.order;
+  });
+
+  const getCategoryBadge = (category: string) => {
+    const badges: Record<string, string> = {
+      core: '',
+      pro: 'الأكثر طلباً',
+      elite: 'الأفضل قيمة'
+    };
+    return badges[category] || '';
+  };
 
   const includedFeatures = [
     {
@@ -82,49 +85,81 @@ export function PricingSection() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            {pricingPlans.map((plan, index) => (
-              <div
-                key={index}
-                className={`relative bg-white rounded-2xl p-8 flex flex-col ${
-                  plan.highlighted ? 'ring-2 ring-[#2A8754] shadow-xl' : 'shadow-sm'
-                }`}
-              >
-                {plan.badge && (
-                  <div className="absolute -top-3 right-6 bg-[#2A8754] text-white px-4 py-1 rounded-full text-xs font-[Shubbak] font-bold">
-                    {plan.badge}
-                  </div>
-                )}
-                
-                <div className="mb-6">
-                  <h3 className="font-[Shubbak] font-bold text-xl text-[#0C0C0F] mb-4">{plan.title}</h3>
-                  <div className="mb-2">
-                    <span className="font-[Shubbak] font-black text-4xl text-[#2A8754]">{plan.price}</span>
-                    <span className="font-[Shubbak] text-base text-[#0C0C0F]/60 mr-2">جنيه</span>
-                  </div>
-                  <p className="font-[Shubbak] text-sm text-[#0C0C0F]/50">{plan.period}</p>
-                </div>
-
-                <ul className="space-y-3 mb-8 flex-grow">
-                  {plan.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#2A8754] mt-2 flex-shrink-0" />
-                      <span className="font-[Shubbak] text-sm text-[#0C0C0F]/70">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <Link
-                  href="/contact-us"
-                  className={`block text-center font-[Shubbak] font-bold text-sm py-3 rounded-full transition-colors ${
-                    plan.highlighted
-                      ? 'bg-[#2A8754] text-white hover:bg-[#AFFE3D] hover:text-[#0C0C0F]'
-                      : 'bg-[#BEB9A5] text-[#0C0C0F] hover:bg-[#2A8754] hover:text-white'
-                  }`}
-                >
-                  اشترك الآن
-                </Link>
+            {sortedPrograms.length === 0 ? (
+              <div className="col-span-3 text-center py-12">
+                <p className="font-[Shubbak] text-[#0C0C0F]/60">لا توجد برامج متاحة حالياً</p>
               </div>
-            ))}
+            ) : (
+              sortedPrograms.map((program) => {
+                const badge = getCategoryBadge(program.category);
+                const highlighted = program.category === 'pro';
+                const getPeriodText = () => {
+                  if (program.durationWeeks) {
+                    if (program.durationWeeks === 1) return 'أسبوعياً';
+                    if (program.durationWeeks === 4) return 'شهرياً';
+                    if (program.durationWeeks === 12) return 'كل 3 أشهر';
+                    if (program.durationWeeks === 52) return 'سنوياً';
+                    return `${program.durationWeeks} أسبوع`;
+                  }
+                  return '';
+                };
+
+                return (
+                  <div
+                    key={program.id}
+                    className={`relative bg-white rounded-2xl p-8 flex flex-col ${
+                      highlighted ? 'ring-2 ring-[#2A8754] shadow-xl' : 'shadow-sm'
+                    }`}
+                  >
+                    {badge && (
+                      <div className="absolute -top-3 right-6 bg-[#2A8754] text-white px-4 py-1 rounded-full text-xs font-[Shubbak] font-bold">
+                        {badge}
+                      </div>
+                    )}
+                    
+                    <div className="mb-6">
+                      <h3 className="font-[Shubbak] font-bold text-xl text-[#0C0C0F] mb-4">{program.titleAr}</h3>
+                      <div className="mb-2">
+                        <span className="font-[Shubbak] font-black text-4xl text-[#2A8754]">
+                          {program.price.toLocaleString('ar-EG')}
+                        </span>
+                        <span className="font-[Shubbak] text-base text-[#0C0C0F]/60 mr-2">جنيه</span>
+                      </div>
+                      {getPeriodText() && (
+                        <p className="font-[Shubbak] text-sm text-[#0C0C0F]/50">{getPeriodText()}</p>
+                      )}
+                    </div>
+
+                    <ul className="space-y-3 mb-8 flex-grow">
+                      {program.features.length > 0 ? (
+                        program.features.map((feature, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#2A8754] mt-2 flex-shrink-0" />
+                            <span className="font-[Shubbak] text-sm text-[#0C0C0F]/70">{feature}</span>
+                          </li>
+                        ))
+                      ) : (
+                        <li className="flex items-start gap-2">
+                          <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#2A8754] mt-2 flex-shrink-0" />
+                          <span className="font-[Shubbak] text-sm text-[#0C0C0F]/70">{program.descriptionAr}</span>
+                        </li>
+                      )}
+                    </ul>
+
+                    <Link
+                      href="/contact-us"
+                      className={`block text-center font-[Shubbak] font-bold text-sm py-3 rounded-full transition-colors ${
+                        highlighted
+                          ? 'bg-[#2A8754] text-white hover:bg-[#AFFE3D] hover:text-[#0C0C0F]'
+                          : 'bg-[#BEB9A5] text-[#0C0C0F] hover:bg-[#2A8754] hover:text-white'
+                      }`}
+                    >
+                      اشترك الآن
+                    </Link>
+                  </div>
+                );
+              })
+            )}
           </div>
         </div>
       </section>

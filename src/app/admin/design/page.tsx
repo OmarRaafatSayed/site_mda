@@ -1,5 +1,5 @@
-import { DesignTab } from "../components/DesignTab";
+import { DesignTab } from "../components/DesignTab"
 
 export default function DesignPage() {
-  return <DesignTab />;
+  return <DesignTab />
 }

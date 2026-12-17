@@ -1,27 +1,44 @@
-import { redirect } from "next/navigation"
-import { auth } from "@/lib/auth"
-import { Toaster } from "sonner"
+"use client"
 
-export const metadata = {
-  title: "لوحة التحكم - MDA Academy",
-  description: "إدارة موقع أكاديمية مهاب الدسوقي",
-}
+import { useState } from "react"
+import { AdminSidebar } from "./components/AdminSidebar"
+import { AdminHeader } from "./components/AdminHeader"
+import { MobileBottomNav } from "./components/MobileBottomNav"
+import { ThemeProvider } from "./components/ThemeProvider"
+import { usePathname } from "next/navigation"
 
-export default async function AdminLayout({
+export default function AdminLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  const session = await auth()
-
-  if (!session || session.user.accountType !== "ADMIN") {
-    redirect("/login?callbackUrl=/admin")
-  }
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const pathname = usePathname()
+  
+  // Extract active tab from pathname
+  const activeTab = pathname.split("/")[2] || "overview"
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a]">
-      <Toaster position="top-center" theme="dark" richColors />
-      {children}
-    </div>
+    <ThemeProvider>
+      <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#0C0C0F] transition-colors duration-200">
+        <AdminSidebar 
+          activeTab={activeTab as any}
+          isOpen={sidebarOpen}
+          onClose={() => setSidebarOpen(false)}
+        />
+        
+        <div className="md:mr-[280px]">
+          <AdminHeader onMenuClick={() => setSidebarOpen(true)} />
+          
+          <main className="p-6">
+            <div className="bg-white dark:bg-[#1A1A1A] rounded-xl border border-[#E5E7EB] dark:border-[#2A2A2A] p-6 transition-colors duration-200">
+              {children}
+            </div>
+          </main>
+        </div>
+
+        <MobileBottomNav activeTab={activeTab as any} />
+      </div>
+    </ThemeProvider>
   )
 }

@@ -1,90 +1,112 @@
-import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/lib/auth"
+﻿import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
+import { writeFile, mkdir } from "fs/promises"
+import { join } from "path"
+import { existsSync } from "fs"
 
-export async function GET(req: NextRequest) {
+import { requireAdmin } from "@/lib/auth-helpers"
+
+export async function GET(request: NextRequest) {
   try {
-    const session = await auth()
-    if (!session || session.user.accountType !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-    }
+    const { error } = await requireAdmin()
+    if (error) return error
 
-    const { searchParams } = new URL(req.url)
-    const fileType = searchParams.get("fileType")
-    const category = searchParams.get("category")
+    const { searchParams } = new URL(request.url)
+    const folder = searchParams.get("folder")
+    const q = searchParams.get("q")
 
     const where: any = {}
-    if (fileType) where.fileType = fileType
-    if (category) where.category = category
+    if (folder) where.folder = folder
+    if (q) where.filename = { contains: q, mode: "insensitive" }
 
     const assets = await prisma.media_assets.findMany({
       where,
-      orderBy: { uploadedAt: "desc" },
+      orderBy: { createdAt: "desc" },
     })
 
     return NextResponse.json(assets)
   } catch (error) {
-    console.error("Error fetching media:", error)
-    return NextResponse.json({ error: "Failed to fetch media" }, { status: 500 })
+    console.error("Failed to fetch media:", error)
+    return NextResponse.json(
+      { message: "فشل تحميل الوسائط" },
+      { status: 500 }
+    )
   }
 }
 
-export async function POST(req: NextRequest) {
+export async function POST(request: NextRequest) {
   try {
-    const session = await auth()
-    if (!session || session.user.accountType !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+    const { error } = await requireAdmin()
+    if (error) return error
+
+    const formData = await request.formData()
+    const file = formData.get("file") as File
+    const folder = (formData.get("folder") as string) || "general"
+
+    if (!file) {
+      return NextResponse.json({ message: "لم يتم اختيار ملف" }, { status: 400 })
     }
 
-    const body = await req.json()
-    const { fileName, fileUrl, fileType, fileSize, altText, category } = body
-
-    if (!fileName || !fileUrl || !fileType) {
+    // Validate file size (10MB max)
+    if (file.size > 10 * 1024 * 1024) {
       return NextResponse.json(
-        { error: "File name, URL and type are required" },
+        { message: "حجم الملف يجب أن يكون أقل من 10MB" },
         { status: 400 }
       )
     }
 
+    // Validate file type
+    const allowedTypes = [
+      "image/jpeg",
+      "image/jpg",
+      "image/png",
+      "image/gif",
+      "image/webp",
+      "video/mp4",
+      "video/webm",
+      "application/pdf",
+    ]
+    if (!allowedTypes.includes(file.type)) {
+      return NextResponse.json(
+        { message: "نوع الملف غير مدعوم" },
+        { status: 400 }
+      )
+    }
+
+    // Generate unique filename
+    const timestamp = Date.now()
+    const originalName = file.name.replace(/[^a-zA-Z0-9.-]/g, "_")
+    const filename = `${timestamp}_${originalName}`
+
+    // Create upload directory
+    const uploadDir = join(process.cwd(), "public", "uploads", folder)
+    if (!existsSync(uploadDir)) {
+      await mkdir(uploadDir, { recursive: true })
+    }
+
+    // Save file
+    const buffer = Buffer.from(await file.arrayBuffer())
+    const filepath = join(uploadDir, filename)
+    await writeFile(filepath, buffer)
+
+    // Save to database
+    const url = `/uploads/${folder}/${filename}`
     const asset = await prisma.media_assets.create({
       data: {
-        fileName,
-        fileUrl,
-        fileType,
-        fileSize: fileSize || null,
-        altText: altText || null,
-        category: category || null,
+        filename: originalName,
+        url,
+        type: file.type,
+        size: file.size,
+        folder,
       },
     })
 
-    return NextResponse.json(asset, { status: 201 })
+    return NextResponse.json(asset)
   } catch (error) {
-    console.error("Error creating media:", error)
-    return NextResponse.json({ error: "Failed to create media" }, { status: 500 })
-  }
-}
-
-export async function DELETE(req: NextRequest) {
-  try {
-    const session = await auth()
-    if (!session || session.user.accountType !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-    }
-
-    const { searchParams } = new URL(req.url)
-    const id = searchParams.get("id")
-
-    if (!id) {
-      return NextResponse.json({ error: "Asset ID is required" }, { status: 400 })
-    }
-
-    await prisma.media_assets.delete({
-      where: { id },
-    })
-
-    return NextResponse.json({ success: true })
-  } catch (error) {
-    console.error("Error deleting media:", error)
-    return NextResponse.json({ error: "Failed to delete media" }, { status: 500 })
+    console.error("Failed to upload media:", error)
+    return NextResponse.json(
+      { message: "فشل رفع الملف" },
+      { status: 500 }
+    )
   }
 }

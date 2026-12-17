@@ -1,5 +1,5 @@
-import { OverviewTab } from "../components/OverviewTab";
+import { OverviewTab } from "../components/OverviewTab"
 
 export default function OverviewPage() {
-  return <OverviewTab />;
+  return <OverviewTab />
 }

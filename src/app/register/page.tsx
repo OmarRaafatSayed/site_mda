@@ -108,13 +108,7 @@ export default function RegisterPage() {
       newErrors.acceptTerms = "يجب الموافقة على الشروط والأحكام"
     }
 
-    // Age validation for players
-    if (accountType === "PLAYER" && formData.age) {
-      const age = parseInt(formData.age)
-      if (isNaN(age) || age < 5 || age > 100) {
-        newErrors.age = "السن يجب أن يكون بين 5 و 100"
-      }
-    }
+    // Age validation removed - only parent accounts now
 
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
@@ -140,9 +134,7 @@ export default function RegisterPage() {
         password: formData.password,
         fullName: formData.fullName,
         phone: formData.phone || undefined,
-        accountType,
-        position: accountType === "PLAYER" ? formData.position || undefined : undefined,
-        age: accountType === "PLAYER" && formData.age ? parseInt(formData.age) : undefined,
+        accountType: "PARENT",
       })
 
       if (result.success) {
@@ -154,9 +146,7 @@ export default function RegisterPage() {
         })
 
         if (signInResult?.ok) {
-          // Redirect based on account type
-          const redirectUrl = accountType === "PLAYER" ? "/profile/player" : "/profile/parent"
-          router.push(redirectUrl)
+          router.push("/profile/parent")
         } else {
           router.push("/login")
         }
@@ -188,84 +178,44 @@ export default function RegisterPage() {
               إنشاء حساب جديد
             </h1>
             <p className="text-[#6b7280] font-[Shubbak] text-sm md:text-base">
-              اختر نوع الحساب المناسب لك للبدء في رحلتك مع نادي مدى
+              سجّل الآن كولي أمر لمتابعة أبنائك في نادي مدى
             </p>
           </div>
 
-          {/* Account Type Cards */}
-          <div className="grid md:grid-cols-2 gap-4 md:gap-6">
-            {/* Player Card */}
-            <button
-              onClick={() => handleAccountTypeSelect("PLAYER")}
-              className="group relative bg-white p-6 md:p-8 rounded-2xl border-2 border-[#e5e7eb] hover:border-[#2d8a4e] hover:shadow-lg transition-all duration-300 text-right overflow-hidden"
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-[#2d8a4e]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              
-              <div className="relative z-10">
-                <div className="flex justify-between items-start mb-4">
-                  <div className="w-14 h-14 bg-[#2d8a4e]/10 rounded-xl flex items-center justify-center group-hover:bg-[#2d8a4e] transition-colors duration-300">
-                    <PlayerIcon className="w-7 h-7 text-[#2d8a4e] group-hover:text-white transition-colors duration-300" strokeWidth={2} />
-                  </div>
-                  <ArrowLeftIcon className="w-5 h-5 text-[#2d8a4e] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rotate-180" />
-                </div>
-
-                <h3 className="text-xl md:text-2xl font-bold text-[#0c0c0f] mb-2 font-[Shubbak]">
-                  حساب لاعب
-                </h3>
-                <p className="text-[#6b7280] font-[Shubbak] text-sm md:text-base leading-relaxed mb-4">
-                  سجّل كلاعب للوصول إلى برنامجك التدريبي ومتابعة اشتراكك وتطورك الرياضي
-                </p>
-
-                <div className="space-y-2 text-sm text-[#6b7280] font-[Shubbak]">
-                  <div className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#2d8a4e]" />
-                    <span>الوصول للبرنامج التدريبي الخاص</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#2d8a4e]" />
-                    <span>متابعة الاشتراكات والحصص</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#2d8a4e]" />
-                    <span>تتبع التقدم والإنجازات</span>
-                  </div>
-                </div>
-              </div>
-            </button>
-
-            {/* Parent Card */}
+          {/* Account Type Card - Parent Only */}
+          <div className="max-w-xl mx-auto">
             <button
               onClick={() => handleAccountTypeSelect("PARENT")}
-              className="group relative bg-white p-6 md:p-8 rounded-2xl border-2 border-[#e5e7eb] hover:border-[#2d8a4e] hover:shadow-lg transition-all duration-300 text-right overflow-hidden"
+              className="group relative bg-white p-8 md:p-10 rounded-2xl border-2 border-[#e5e7eb] hover:border-[#2d8a4e] hover:shadow-lg transition-all duration-300 text-right overflow-hidden w-full"
             >
               <div className="absolute inset-0 bg-gradient-to-br from-[#2d8a4e]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               
               <div className="relative z-10">
-                <div className="flex justify-between items-start mb-4">
-                  <div className="w-14 h-14 bg-[#2d8a4e]/10 rounded-xl flex items-center justify-center group-hover:bg-[#2d8a4e] transition-colors duration-300">
-                    <ParentIcon className="w-7 h-7 text-[#2d8a4e] group-hover:text-white transition-colors duration-300" strokeWidth={2} />
+                <div className="flex justify-between items-start mb-6">
+                  <div className="w-16 h-16 bg-[#2d8a4e]/10 rounded-xl flex items-center justify-center group-hover:bg-[#2d8a4e] transition-colors duration-300">
+                    <ParentIcon className="w-8 h-8 text-[#2d8a4e] group-hover:text-white transition-colors duration-300" strokeWidth={2} />
                   </div>
-                  <ArrowLeftIcon className="w-5 h-5 text-[#2d8a4e] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rotate-180" />
+                  <ArrowLeftIcon className="w-6 h-6 text-[#2d8a4e] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rotate-180" />
                 </div>
 
-                <h3 className="text-xl md:text-2xl font-bold text-[#0c0c0f] mb-2 font-[Shubbak]">
+                <h3 className="text-2xl md:text-3xl font-bold text-[#0c0c0f] mb-3 font-[Shubbak]">
                   حساب ولي أمر
                 </h3>
-                <p className="text-[#6b7280] font-[Shubbak] text-sm md:text-base leading-relaxed mb-4">
+                <p className="text-[#6b7280] font-[Shubbak] text-base md:text-lg leading-relaxed mb-6">
                   سجّل كولي أمر لمتابعة تقدم أبنائك اللاعبين واشتراكاتهم ونشاطاتهم
                 </p>
 
-                <div className="space-y-2 text-sm text-[#6b7280] font-[Shubbak]">
-                  <div className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#2d8a4e]" />
+                <div className="space-y-3 text-sm md:text-base text-[#6b7280] font-[Shubbak]">
+                  <div className="flex items-center gap-3">
+                    <div className="w-2 h-2 rounded-full bg-[#2d8a4e]" />
                     <span>متابعة جميع أبنائك اللاعبين</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#2d8a4e]" />
+                  <div className="flex items-center gap-3">
+                    <div className="w-2 h-2 rounded-full bg-[#2d8a4e]" />
                     <span>إدارة الاشتراكات والمدفوعات</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#2d8a4e]" />
+                  <div className="flex items-center gap-3">
+                    <div className="w-2 h-2 rounded-full bg-[#2d8a4e]" />
                     <span>تلقي التقارير والإشعارات</span>
                   </div>
                 </div>
@@ -318,7 +268,7 @@ export default function RegisterPage() {
               </div>
               <div>
                 <h2 className="text-2xl md:text-3xl font-bold text-[#0c0c0f] font-[Shubbak]">
-                  {accountType === "PLAYER" ? "تسجيل لاعب" : "تسجيل ولي أمر"}
+                  تسجيل ولي أمر
                 </h2>
                 <p className="text-[#6b7280] font-[Shubbak] text-sm">
                   املأ البيانات التالية لإنشاء حسابك
@@ -403,55 +353,6 @@ export default function RegisterPage() {
                 dir="ltr"
               />
             </div>
-
-            {/* Player-specific fields */}
-            {accountType === "PLAYER" && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div>
-                  <label htmlFor="position" className="flex items-center gap-2 text-sm font-medium text-[#6b7280] mb-2 font-[Shubbak]">
-                    <FootballIcon className="w-4 h-4" strokeWidth={2} />
-                    مركز اللعب
-                  </label>
-                  <select
-                    id="position"
-                    name="position"
-                    value={formData.position}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-[#e5e7eb] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2d8a4e] focus:border-transparent transition-all font-[Shubbak] text-[#0c0c0f]"
-                  >
-                    <option value="">اختر المركز</option>
-                    <option value="حارس مرمى">حارس مرمى</option>
-                    <option value="مدافع">مدافع</option>
-                    <option value="وسط">وسط</option>
-                    <option value="مهاجم">مهاجم</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label htmlFor="age" className="flex items-center gap-2 text-sm font-medium text-[#6b7280] mb-2 font-[Shubbak]">
-                    <UserIcon className="w-4 h-4" strokeWidth={2} />
-                    السن
-                  </label>
-                  <input
-                    id="age"
-                    name="age"
-                    type="number"
-                    min="5"
-                    max="100"
-                    value={formData.age}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-[#e5e7eb] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2d8a4e] focus:border-transparent transition-all font-[Shubbak] text-[#0c0c0f]"
-                    placeholder="أدخل سنك"
-                  />
-                  {errors.age && (
-                    <p className="mt-1.5 text-sm text-red-600 font-[Shubbak] flex items-center gap-1">
-                      <AlertCircleIcon className="w-3.5 h-3.5" strokeWidth={2} />
-                      {errors.age}
-                    </p>
-                  )}
-                </div>
-              </div>
-            )}
 
             {/* Password */}
             <div>

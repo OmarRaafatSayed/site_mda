@@ -15,31 +15,25 @@ model admin_profiles {
 }
 
 model media_assets {
-  id         String   @id
-  fileName   String
-  fileUrl    String
-  fileType   String
-  fileSize   Int?
-  altText    String?
-  category   String?
-  uploadedAt DateTime @default(now())
+  id         String   @id @default(cuid())
+  filename   String
+  url        String
+  type       String
+  size       Int
+  folder     String   @default("general")
+  alt        String?
+  createdAt  DateTime @default(now())
 }
 
 model news_articles {
   id             String   @id
   titleAr        String
-  titleEn        String?
   slug           String?  @unique
   excerptAr      String   @default("")
-  excerptEn      String?
   contentAr      String
-  contentEn      String?
   imageUrl       String?
   category       String   @default("news")
   tags           String[]
-  author         String   @default("فريق التحرير")
-  authorRole     String?  @default("محرر")
-  authorImage    String?
   isFeatured     Boolean  @default(false)
   isActive       Boolean  @default(true)
   publishedAt    DateTime @default(now())
@@ -50,6 +44,16 @@ model news_articles {
   updatedAt      DateTime
 }
 
+model categories {
+  id        String   @id
+  nameAr    String
+  slug      String   @unique
+  order     Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime
+}
+
 model parent_profiles {
   id              String            @id
   userId          String            @unique
@@ -58,81 +62,95 @@ model parent_profiles {
 }
 
 model payment_gateways {
-  id         String   @id
+  id         String   @id @default(cuid())
   name       String
+  label      String
+  enabled    Boolean  @default(false)
+  isTestMode Boolean  @default(true)
   apiKey     String?
   secretKey  String?
-  webhookUrl String?
-  isActive   Boolean  @default(false)
-  config     String?
+  merchantId String?
+  logoUrl    String?
   createdAt  DateTime @default(now())
-  updatedAt  DateTime
+  updatedAt  DateTime @updatedAt
 }
 
 model player_profiles {
-  id                String             @id
-  userId            String             @unique
-  position          String?
-  age               Int?
-  physicalLevel     String?
-  subscriptionEnd   DateTime?
-  parentId          String?
-  parent_profiles   parent_profiles?   @relation(fields: [parentId], references: [id])
-  users             users              @relation(fields: [userId], references: [id], onDelete: Cascade)
-  training_programs training_programs?
+  id                 String             @id
+  userId             String             @unique
+  position           String?
+  age                Int?
+  physicalLevel      String?
+  subscriptionEnd    DateTime?
+  sessionsRemaining  Int                @default(0)
+  assignedProgramId  String?
+  parentId           String?
+  parent_profiles    parent_profiles?   @relation(fields: [parentId], references: [id])
+  users              users              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  training_programs  training_programs?
+  subscriptions      subscriptions[]
 
   @@index([parentId])
 }
 
 model programs {
-  id        String   @id
-  slug      String   @unique
-  titleAr   String
-  titleEn   String?
-  descAr    String
-  descEn    String?
-  price     Float?
-  imageUrl  String?
-  features  String?
-  isActive  Boolean  @default(true)
-  order     Int      @default(0)
-  createdAt DateTime @default(now())
-  updatedAt DateTime
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  titleAr         String
+  titleEn         String?
+  descriptionAr   String
+  descriptionEn   String?
+  price           Decimal  @db.Decimal(10,2)
+  durationWeeks   Int?
+  sessionsPerWeek Int?
+  totalSessions   Int?
+  imageUrl        String?
+  icon            String?
+  category        String   @default("core")
+  features        String[]
+  isActive        Boolean  @default(true)
+  order           Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  subscriptions   subscriptions[]
 }
 
 model sections {
-  id         String   @id
+  id         String   @id @default(cuid())
   page       String
   sectionKey String
-  title      String?
-  content    String?
-  imageUrl   String?
-  videoUrl   String?
-  link       String?
+  data       Json
   order      Int      @default(0)
-  isActive   Boolean  @default(true)
+  isVisible  Boolean  @default(true)
   createdAt  DateTime @default(now())
-  updatedAt  DateTime
+  updatedAt  DateTime @updatedAt
 
   @@unique([page, sectionKey])
 }
 
 model site_settings {
-  id          String   @id
-  key         String   @unique
-  value       String
-  category    String
-  label       String
-  description String?
-  updatedAt   DateTime
+  id              String   @id @default("default")
+  primaryColor    String   @default("#2d8a4e")
+  accentColor     String   @default("#a5fe3d")
+  darkColor       String   @default("#0C0C0F")
+  lightBg         String   @default("#FAFAFA")
+  heroImage       String?
+  logoUrl         String?
+  whatsappNumber  String?
+  contactEmail    String?
+  contactPhone    String?
+  address         String?
+  socialLinks     Json?
+  showNewsletter  Boolean  @default(true)
+  showPartners    Boolean  @default(false)
+  maintenanceMode Boolean  @default(false)
+  updatedAt       DateTime @updatedAt
 }
 
 model team_members {
   id        String   @id
   nameAr    String
-  nameEn    String?
   titleAr   String
-  titleEn   String?
   bio       String?
   imageUrl  String?
   order     Int      @default(0)
@@ -160,11 +178,49 @@ model users {
   accountType     AccountType
   fullName        String
   phone           String?
+  status          String           @default("active")
+  role            String?
   createdAt       DateTime         @default(now())
   updatedAt       DateTime
   admin_profiles  admin_profiles?
   parent_profiles parent_profiles?
   player_profiles player_profiles?
+  transactions    transactions[]
+}
+
+model transactions {
+  id        String   @id @default(cuid())
+  userId    String
+  user      users    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount    Decimal  @db.Decimal(10,2)
+  currency  String   @default("EGP")
+  gateway   String
+  status    String   @default("pending")
+  reference String?
+  programId String?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model subscriptions {
+  id            String          @id @default(cuid())
+  playerId      String
+  player        player_profiles @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  programId     String
+  program       programs        @relation(fields: [programId], references: [id])
+  startDate     DateTime
+  endDate       DateTime
+  sessionsTotal Int
+  sessionsUsed  Int             @default(0)
+  status        String          @default("active")
+  createdAt     DateTime        @default(now())
+
+  @@index([playerId])
+  @@index([status])
+  @@index([endDate])
 }
 
 enum AccountType {

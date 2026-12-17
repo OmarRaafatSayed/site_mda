@@ -1,5 +1,5 @@
-import { MediaTab } from "../components/MediaTab";
+import { MediaTab } from "../components/MediaTab"
 
 export default function MediaPage() {
-  return <MediaTab />;
+  return <MediaTab />
 }

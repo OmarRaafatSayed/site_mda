@@ -1,5 +1,5 @@
-import { ProgramsTab } from "../components/ProgramsTab";
+import { ProgramsTab } from "../components/ProgramsTab"
 
 export default function ProgramsPage() {
-  return <ProgramsTab />;
+  return <ProgramsTab />
 }

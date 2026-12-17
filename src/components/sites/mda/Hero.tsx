@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getSectionByKey } from "@/lib/content";
 
 // Simple Icons — all share viewBox="0 0 24 24", filled, same visual weight
 const socialLinks = [
@@ -35,7 +36,7 @@ const socialLinks = [
   },
 ];
 
-const content = {
+const defaultContent = {
   ar: {
     clubTag:   "[ نادي مدى ]",
     headline1: "وقوتك",
@@ -55,14 +56,33 @@ const content = {
   },
 } as const;
 
-export function Hero({ lang = "ar" }: { lang?: "ar" | "en" }) {
-  const c = content[lang];
+type HeroData = {
+  clubTag?: string;
+  headline1?: string;
+  headline2?: string;
+  highlight?: string;
+  tagline?: string;
+  scrollCta?: string;
+  imageUrl?: string;
+  socialPosition?: "bottom" | "side";
+};
+
+export async function Hero({ lang = "ar" }: { lang?: "ar" | "en" }) {
+  // Fetch hero data from DB with fallback to defaults
+  const heroData = await getSectionByKey<HeroData>(
+    "hero",
+    defaultContent[lang]
+  );
+  
+  const c = heroData || defaultContent[lang];
+
+  const backgroundImage = c.imageUrl || "/wp/wp-content/uploads/2024/11/rex-football-club-team.jpeg";
 
   return (
     <section
       className="relative h-screen flex items-center justify-center overflow-hidden"
       style={{
-        backgroundImage: `url("/wp/wp-content/uploads/2024/11/rex-football-club-team.jpeg")`,
+        backgroundImage: `url("${backgroundImage}")`,
         backgroundSize: "cover",
         backgroundPosition: "center top",
       }}

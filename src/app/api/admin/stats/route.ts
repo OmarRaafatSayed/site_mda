@@ -1,14 +1,11 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/auth-helpers";
 
 export async function GET() {
   try {
-    const session = await auth();
-
-    if (!session || session.user.accountType !== "ADMIN") {
-      return NextResponse.json({ error: "غير مصرح" }, { status: 401 });
-    }
+    const { error } = await requireAdmin();
+    if (error) return error;
 
     // Fetch real statistics
     const [usersCount, programsCount, articlesCount] = await Promise.all([
@@ -28,3 +25,4 @@ export async function GET() {
     return NextResponse.json({ error: "حدث خطأ" }, { status: 500 });
   }
 }
+

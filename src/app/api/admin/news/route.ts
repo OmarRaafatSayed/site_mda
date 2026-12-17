@@ -1,13 +1,12 @@
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
+import { requireAdmin } from "@/lib/auth-helpers"
+import { revalidatePath } from "next/cache"
 
 export async function GET(req: NextRequest) {
   try {
-    const session = await auth()
-    if (!session || session.user.accountType !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-    }
+    const { error } = await requireAdmin()
+    if (error) return error
 
     const { searchParams } = new URL(req.url)
     const category = searchParams.get("category") // "news" or "magazine"
@@ -26,26 +25,18 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const session = await auth()
-    if (!session || session.user.accountType !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-    }
+    const { error } = await requireAdmin()
+    if (error) return error
 
     const body = await req.json()
     const {
       titleAr,
-      titleEn,
       slug,
       excerptAr,
-      excerptEn,
       contentAr,
-      contentEn,
       imageUrl,
       category,
       tags,
-      author,
-      authorRole,
-      authorImage,
       isFeatured,
       readTime,
       seoTitle,
@@ -54,30 +45,23 @@ export async function POST(req: NextRequest) {
 
     if (!titleAr || !contentAr) {
       return NextResponse.json(
-        { error: "Title and content (Arabic) are required" },
+        { error: "Title and content are required" },
         { status: 400 }
       )
     }
 
-    // Generate slug from title if not provided
     const finalSlug = slug || titleAr.toLowerCase().replace(/[\s\W-]+/g, "-").replace(/^-+|-+$/g, "")
 
     const article = await prisma.news_articles.create({
       data: {
         id: `art_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
         titleAr,
-        titleEn: titleEn || null,
         slug: finalSlug,
         excerptAr: excerptAr || "",
-        excerptEn: excerptEn || null,
         contentAr,
-        contentEn: contentEn || null,
         imageUrl: imageUrl || null,
         category: category || "news",
         tags: tags || [],
-        author: author || "فريق التحرير",
-        authorRole: authorRole || "محرر",
-        authorImage: authorImage || null,
         isFeatured: isFeatured || false,
         isActive: true,
         readTime: readTime || 5,
@@ -87,14 +71,8 @@ export async function POST(req: NextRequest) {
       },
     })
 
-    // Revalidate paths
-    try {
-      const { revalidatePath } = await import("next/cache")
-      revalidatePath("/magazine")
-      revalidatePath(`/magazine/${finalSlug}`)
-    } catch (e) {
-      console.error("Revalidation error:", e)
-    }
+    revalidatePath("/magazine")
+    revalidatePath(`/magazine/${finalSlug}`)
 
     return NextResponse.json(article, { status: 201 })
   } catch (error) {
@@ -105,10 +83,8 @@ export async function POST(req: NextRequest) {
 
 export async function PATCH(req: NextRequest) {
   try {
-    const session = await auth()
-    if (!session || session.user.accountType !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-    }
+    const { error } = await requireAdmin()
+    if (error) return error
 
     const body = await req.json()
     const { id, ...data } = body
@@ -128,14 +104,8 @@ export async function PATCH(req: NextRequest) {
       data: updateData,
     })
 
-    // Revalidate paths
-    try {
-      const { revalidatePath } = await import("next/cache")
-      revalidatePath("/magazine")
-      revalidatePath(`/magazine/${article.slug}`)
-    } catch (e) {
-      console.error("Revalidation error:", e)
-    }
+    revalidatePath("/magazine")
+    revalidatePath(`/magazine/${article.slug}`)
 
     return NextResponse.json(article)
   } catch (error) {
@@ -146,10 +116,8 @@ export async function PATCH(req: NextRequest) {
 
 export async function DELETE(req: NextRequest) {
   try {
-    const session = await auth()
-    if (!session || session.user.accountType !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-    }
+    const { error } = await requireAdmin()
+    if (error) return error
 
     const { searchParams } = new URL(req.url)
     const id = searchParams.get("id")
@@ -168,3 +136,4 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({ error: "Failed to delete article" }, { status: 500 })
   }
 }
+

@@ -1,13 +1,11 @@
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
+import { requireAdmin } from "@/lib/auth-helpers"
 
 export async function GET() {
   try {
-    const session = await auth()
-    if (!session || session.user.accountType !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-    }
+    const { error } = await requireAdmin()
+    if (error) return error
 
     const gateways = await prisma.payment_gateways.findMany({
       orderBy: { createdAt: "desc" },
@@ -22,26 +20,25 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
-    const session = await auth()
-    if (!session || session.user.accountType !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-    }
+    const { error } = await requireAdmin()
+    if (error) return error
 
     const body = await req.json()
-    const { name, apiKey, secretKey, webhookUrl, config } = body
+    const { name, label, apiKey, secretKey, merchantId } = body
 
-    if (!name) {
-      return NextResponse.json({ error: "Gateway name is required" }, { status: 400 })
+    if (!name || !label) {
+      return NextResponse.json({ error: "Name and label are required" }, { status: 400 })
     }
 
     const gateway = await prisma.payment_gateways.create({
       data: {
         name,
+        label,
         apiKey: apiKey || null,
         secretKey: secretKey || null,
-        webhookUrl: webhookUrl || null,
-        config: config || null,
-        isActive: false,
+        merchantId: merchantId || null,
+        enabled: false,
+        isTestMode: true,
       },
     })
 
@@ -54,10 +51,8 @@ export async function POST(req: NextRequest) {
 
 export async function PATCH(req: NextRequest) {
   try {
-    const session = await auth()
-    if (!session || session.user.accountType !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-    }
+    const { error } = await requireAdmin()
+    if (error) return error
 
     const body = await req.json()
     const { id, ...data } = body
@@ -66,11 +61,11 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: "Gateway ID is required" }, { status: 400 })
     }
 
-    // If activating this gateway, deactivate all others
-    if (data.isActive === true) {
+    // If enabling this gateway, disable all others
+    if (data.enabled === true) {
       await prisma.payment_gateways.updateMany({
         where: { id: { not: id } },
-        data: { isActive: false },
+        data: { enabled: false },
       })
     }
 
@@ -88,10 +83,8 @@ export async function PATCH(req: NextRequest) {
 
 export async function DELETE(req: NextRequest) {
   try {
-    const session = await auth()
-    if (!session || session.user.accountType !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-    }
+    const { error } = await requireAdmin()
+    if (error) return error
 
     const { searchParams } = new URL(req.url)
     const id = searchParams.get("id")

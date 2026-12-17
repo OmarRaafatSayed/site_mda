@@ -4,7 +4,7 @@ import { Calendar, ArrowLeft } from "lucide-react";
 interface Article {
   id: string;
   titleAr: string;
-  slug: string;
+  slug: string | null;
   excerptAr: string;
   imageUrl: string | null;
   category: string;
@@ -44,11 +44,12 @@ export function ArticlesGrid({ title, articles, variant = "light" }: ArticlesGri
 
             const categoryLabel = article.category === "news" ? "أخبار" : "مقالات";
             const categoryColor = article.category === "news" ? "bg-[#2d8a4e]" : "bg-purple-500";
+            const articleSlug = article.slug || article.id;
 
             return (
               <Link
                 key={article.id}
-                href={`/magazine/${article.slug}`}
+                href={`/magazine/${articleSlug}`}
                 className={`group ${cardBg} rounded-2xl border ${borderColor} ${hoverBorder} overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl`}
               >
                 {/* Image */}

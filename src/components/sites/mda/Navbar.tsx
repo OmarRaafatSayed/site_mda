@@ -113,7 +113,7 @@ export function Navbar({ lang = "ar", variant = "default", user = null }: Navbar
         <Link href={lang === "ar" ? "/" : "/en"} className="shrink-0">
           <Image
             src="/wp/wp-content/uploads/2024/02/mda-football-logo.png"
-            alt="MDA FOOTBALL CLUB"
+            alt="مدى"
             width={48}
             height={48}
             className="h-10 w-auto"

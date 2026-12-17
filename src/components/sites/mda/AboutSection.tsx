@@ -1,12 +1,14 @@
 import Image from "next/image";
+import { getSectionByKey } from "@/lib/content";
 
-const content = {
+const defaultContent = {
   ar: {
     tag:        "[ ملناش آخر ]",
     heading1:   "أهلًا بيك في ",
     heading2:   "عالمنا مدى",
     body:       "الموهبة مش بس في رجليك، الموهبة الحقيقية في انضباطك.. الانضباط يأتي أولاً وبعده كل شيء.",
     imgAlt:     "تدريبات نادي مدى",
+    imgUrl:     "/wp/wp-content/uploads/2024/11/rex-football-club-training.jpeg",
     joinTitle1: "خليك مداوي، ",
     joinTitle2: "انضم إلى نادي مدى الآن! ⚽",
     firstName:  "اسمك الأول",
@@ -21,6 +23,7 @@ const content = {
     heading2:   "MDA world.",
     body:       "Talent is not just in your leg; true talent lies in your DISCIPLINE … so DISCIPLINE comes first, then everything.",
     imgAlt:     "MDA training",
+    imgUrl:     "/wp/wp-content/uploads/2024/11/rex-football-club-training.jpeg",
     joinTitle1: "Be a Mdawy, ",
     joinTitle2: "Join Mda Club Now! ⚽",
     firstName:  "First name",
@@ -32,8 +35,31 @@ const content = {
   },
 } as const;
 
-export function AboutSection({ lang = "ar" }: { lang?: "ar" | "en" }) {
-  const c = content[lang];
+type AboutData = {
+  tag?: string;
+  heading1?: string;
+  heading2?: string;
+  body?: string;
+  imgAlt?: string;
+  imgUrl?: string;
+  joinTitle1?: string;
+  joinTitle2?: string;
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  phone?: string;
+  submit?: string;
+  conditions?: string;
+};
+
+export async function AboutSection({ lang = "ar" }: { lang?: "ar" | "en" }) {
+  // Fetch about data from DB with fallback to defaults
+  const aboutData = await getSectionByKey<AboutData>(
+    "about",
+    defaultContent[lang]
+  );
+  
+  const c = aboutData || defaultContent[lang];
   const isAr = lang === "ar";
 
   return (
@@ -107,8 +133,8 @@ export function AboutSection({ lang = "ar" }: { lang?: "ar" | "en" }) {
           {/* Stadium photo */}
           <div className="relative rounded-2xl overflow-hidden mt-2">
             <Image
-              src="/wp/wp-content/uploads/2024/11/rex-football-club-training.jpeg"
-              alt={c.imgAlt}
+              src={c.imgUrl || defaultContent[lang].imgUrl}
+              alt={c.imgAlt || defaultContent[lang].imgAlt}
               width={1280}
               height={711}
               className="w-full object-cover"

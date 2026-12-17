@@ -4,7 +4,7 @@ import { Calendar, ArrowLeft } from "lucide-react";
 interface Article {
   id: string;
   titleAr: string;
-  slug: string;
+  slug: string | null;
   contentAr: string;
   imageUrl: string | null;
   category: string;
@@ -29,11 +29,12 @@ export function RelatedArticles({ articles }: { articles: Article[] }) {
             });
 
             const categoryLabel = article.category === "news" ? "أخبار" : "مقالات";
+            const articleSlug = article.slug || article.id;
 
             return (
               <Link
                 key={article.id}
-                href={`/magazine/${article.slug}`}
+                href={`/magazine/${articleSlug}`}
                 className="group bg-[#FAFAFA] rounded-2xl border border-[#0C0C0F]/10 hover:border-[#2d8a4e]/30 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
                 {article.imageUrl && (

@@ -6,11 +6,13 @@ import { toast } from "sonner";
 interface ShareButtonsProps {
   article: {
     titleAr: string;
-    slug: string;
+    slug: string | null;
+    id: string;
   };
 }
 
 export function ShareButtons({ article }: ShareButtonsProps) {
+  const articleSlug = article.slug || article.id;
   const shareUrl = typeof window !== "undefined" ? window.location.href : "";
   const shareText = article.titleAr;
 

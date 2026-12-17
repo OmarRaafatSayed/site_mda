@@ -4,7 +4,7 @@ import { ShareButtons } from "./ShareButtons";
 interface Article {
   id: string;
   titleAr: string;
-  slug: string;
+  slug: string | null;
   tags: string[];
   author: string;
   authorRole: string | null;

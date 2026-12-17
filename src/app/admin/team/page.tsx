@@ -1,5 +1,5 @@
-import { TeamTab } from "../components/TeamTab";
+import { TeamTab } from "../components/TeamTab"
 
 export default function TeamPage() {
-  return <TeamTab />;
+  return <TeamTab />
 }

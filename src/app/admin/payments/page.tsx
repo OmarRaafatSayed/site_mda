@@ -1,5 +1,5 @@
-import { PaymentsTab } from "../components/PaymentsTab";
+import { PaymentsTab } from "../components/PaymentsTab"
 
 export default function PaymentsPage() {
-  return <PaymentsTab />;
+  return <PaymentsTab />
 }

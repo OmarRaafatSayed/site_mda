@@ -1,37 +1,23 @@
-const teamMembers = [
-  {
-    name: 'الكابتن أحمد محمد',
-    role: 'المدير الفني',
-    bio: 'مدرب معتمد من الاتحاد المصري، خبرة 15 عاماً في تدريب الفئات العمرية',
-  },
-  {
-    name: 'الكابتن محمد علي',
-    role: 'مدرب حراس المرمى',
-    bio: 'حارس مرمى سابق في الدوري المصري، متخصص في تطوير مهارات حراس المرمى',
-  },
-  {
-    name: 'الكابتن خالد حسن',
-    role: 'أخصائي اللياقة البدنية',
-    bio: 'خبير لياقة بدنية معتمد، متخصص في برامج التكييف البدني للناشئين',
-  },
-  {
-    name: 'د. عمر السيد',
-    role: 'الطبيب الرياضي',
-    bio: 'طبيب رياضي متخصص في إصابات الملاعب وإعادة التأهيل',
-  },
-  {
-    name: 'الكابتن يوسف إبراهيم',
-    role: 'مدرب المهارات الفنية',
-    bio: 'لاعب سابق في الدوري الممتاز، متخصص في تطوير المهارات الفردية',
-  },
-  {
-    name: 'الأستاذ حسام عبدالله',
-    role: 'المشرف الإداري',
-    bio: 'مسؤول عن التنسيق الإداري والتواصل مع أولياء الأمور',
-  }
-];
+interface TeamMember {
+  id: string;
+  nameAr: string;
+  titleAr: string;
+  bio: string | null;
+  imageUrl: string | null;
+  order: number;
+  isActive: boolean;
+}
 
-export function TeamGrid() {
+interface TeamGridProps {
+  members: TeamMember[];
+}
+
+export function TeamGrid({ members }: TeamGridProps) {
+  // Filter active members and sort by order
+  const activeMembers = members
+    .filter(m => m.isActive)
+    .sort((a, b) => a.order - b.order);
+
   return (
     <section className="bg-white py-20 px-6 md:px-11">
       <div className="max-w-6xl mx-auto">
@@ -44,34 +30,50 @@ export function TeamGrid() {
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {teamMembers.map((member, index) => (
-            <div
-              key={index}
-              className="bg-[#F5F5F5] rounded-xl p-8 flex flex-col gap-4 hover:bg-white hover:shadow-lg transition-all"
-            >
-              <div className="flex items-start justify-between">
-                <div className="w-14 h-14 rounded-full bg-[#2A8754] flex items-center justify-center">
-                  <span className="font-[Shubbak] font-black text-2xl text-white">
-                    {index + 1}
-                  </span>
+        {activeMembers.length === 0 ? (
+          <div className="text-center py-12">
+            <p className="font-[Shubbak] text-[#0C0C0F]/60">لا يوجد أعضاء فريق حالياً</p>
+          </div>
+        ) : (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {activeMembers.map((member) => (
+              <div
+                key={member.id}
+                className="bg-[#F5F5F5] rounded-xl p-8 flex flex-col gap-4 hover:bg-white hover:shadow-lg transition-all"
+              >
+                {member.imageUrl ? (
+                  <div className="w-20 h-20 mx-auto mb-2">
+                    <img
+                      src={member.imageUrl}
+                      alt={member.nameAr}
+                      className="w-full h-full object-cover rounded-full border-4 border-white shadow-md"
+                    />
+                  </div>
+                ) : (
+                  <div className="w-20 h-20 mx-auto mb-2 rounded-full bg-[#2A8754] flex items-center justify-center shadow-md">
+                    <span className="font-[Shubbak] font-black text-3xl text-white">
+                      {member.nameAr.charAt(0)}
+                    </span>
+                  </div>
+                )}
+                
+                <div>
+                  <h3 className="font-[Shubbak] font-bold text-xl text-[#0C0C0F] mb-2">
+                    {member.nameAr}
+                  </h3>
+                  <p className="font-[Shubbak] font-bold text-sm text-[#2A8754] mb-3">
+                    {member.titleAr}
+                  </p>
+                  {member.bio && (
+                    <p className="font-[Shubbak] text-sm text-[#0C0C0F]/60 leading-relaxed">
+                      {member.bio}
+                    </p>
+                  )}
                 </div>
               </div>
-              
-              <div>
-                <h3 className="font-[Shubbak] font-bold text-xl text-[#0C0C0F] mb-2">
-                  {member.name}
-                </h3>
-                <p className="font-[Shubbak] font-bold text-sm text-[#2A8754] mb-3">
-                  {member.role}
-                </p>
-                <p className="font-[Shubbak] text-sm text-[#0C0C0F]/60 leading-relaxed">
-                  {member.bio}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

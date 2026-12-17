@@ -2,7 +2,7 @@ const arRow1 = ["#مداوي", "•", "#نادي كرة القدم", "•", "#م
 const arRow2 = ["#انضباط", "•", "#تحدي", "•", "#الحرفنة", "•", "#نادي مدى لكرة القدم", "•", "#ملناش آخر", "•"];
 
 const enRow1 = ["#MDAWYA", "•", "#FOOTBALL CLUB", "•", "#WON'T STOP", "•"];
-const enRow2 = ["#DISCIPLINE", "•", "#CHALLENGE", "•", "#SKILLFULNESS", "•", "#MDA FOOTBALL CLUB", "•", "#WON'T STOP", "•"];
+const enRow2 = ["#DISCIPLINE", "•", "#CHALLENGE", "•", "#SKILLFULNESS", "•", "#MDA", "•", "#WON'T STOP", "•"];
 
 export function MarqueeBanner({ lang = "ar" }: { lang?: "ar" | "en" }) {
   const row1 = lang === "ar" ? arRow1 : enRow1;

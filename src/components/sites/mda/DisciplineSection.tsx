@@ -8,7 +8,7 @@ const content = {
   en: {
     heading1: "With discipline, you can",
     heading2: "transform your game and life.",
-    body: "Embark on a fascinating transformation journey through the MDA football world.",
+    body: "Embark on a fascinating transformation journey through the MDA world.",
     cta: "Watch our training",
   },
 } as const;

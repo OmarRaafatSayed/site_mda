@@ -20,7 +20,7 @@ export function ContactHeroEn() {
           <span className="text-[#AFFE3D]">Let's Talk Football!</span>
         </h1>
         <p className="mt-6 font-[Shubbak] text-white/70 text-sm md:text-base leading-relaxed max-w-2xl">
-          At MDA Football Club, we're committed to connecting with our community, fans, players, and partners.
+          At MDA, we're committed to connecting with our community, fans, players, and partners.
         </p>
       </div>
     </section>

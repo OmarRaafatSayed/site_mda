@@ -4,7 +4,7 @@ import { Navbar } from "@/components/sites/mda/Navbar";
 import { Footer } from "@/components/sites/mda/Footer";
 
 export const metadata: Metadata = {
-  title: "Story — MDA Football Club",
+  title: "Story — MDA",
   description: "From scratch, we're building an empire!",
 };
 

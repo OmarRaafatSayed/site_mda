@@ -4,7 +4,7 @@ import { Calendar, Clock, User, ArrowLeft } from "lucide-react";
 interface Article {
   id: string;
   titleAr: string;
-  slug: string;
+  slug: string | null;
   excerptAr: string;
   imageUrl: string | null;
   author: string;
@@ -21,11 +21,13 @@ export function FeaturedArticle({ article }: { article: Article }) {
     day: "numeric",
   });
 
+  const articleSlug = article.slug || article.id;
+
   return (
     <section className="py-12 px-6">
       <div className="max-w-7xl mx-auto">
         <Link
-          href={`/magazine/${article.slug}`}
+          href={`/magazine/${articleSlug}`}
           className="group block bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300"
         >
           <div className="grid md:grid-cols-2 gap-0">
