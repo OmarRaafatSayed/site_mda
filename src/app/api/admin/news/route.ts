@@ -32,7 +32,25 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json()
-    const { titleAr, titleEn, contentAr, contentEn, imageUrl, category } = body
+    const {
+      titleAr,
+      titleEn,
+      slug,
+      excerptAr,
+      excerptEn,
+      contentAr,
+      contentEn,
+      imageUrl,
+      category,
+      tags,
+      author,
+      authorRole,
+      authorImage,
+      isFeatured,
+      readTime,
+      seoTitle,
+      seoDescription,
+    } = body
 
     if (!titleAr || !contentAr) {
       return NextResponse.json(
@@ -41,17 +59,42 @@ export async function POST(req: NextRequest) {
       )
     }
 
+    // Generate slug from title if not provided
+    const finalSlug = slug || titleAr.toLowerCase().replace(/[\s\W-]+/g, "-").replace(/^-+|-+$/g, "")
+
     const article = await prisma.news_articles.create({
       data: {
+        id: `art_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
         titleAr,
         titleEn: titleEn || null,
+        slug: finalSlug,
+        excerptAr: excerptAr || "",
+        excerptEn: excerptEn || null,
         contentAr,
         contentEn: contentEn || null,
         imageUrl: imageUrl || null,
         category: category || "news",
+        tags: tags || [],
+        author: author || "فريق التحرير",
+        authorRole: authorRole || "محرر",
+        authorImage: authorImage || null,
+        isFeatured: isFeatured || false,
         isActive: true,
+        readTime: readTime || 5,
+        seoTitle: seoTitle || null,
+        seoDescription: seoDescription || null,
+        updatedAt: new Date(),
       },
     })
+
+    // Revalidate paths
+    try {
+      const { revalidatePath } = await import("next/cache")
+      revalidatePath("/magazine")
+      revalidatePath(`/magazine/${finalSlug}`)
+    } catch (e) {
+      console.error("Revalidation error:", e)
+    }
 
     return NextResponse.json(article, { status: 201 })
   } catch (error) {
@@ -74,10 +117,25 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: "Article ID is required" }, { status: 400 })
     }
 
+    // Update updatedAt timestamp
+    const updateData = {
+      ...data,
+      updatedAt: new Date(),
+    }
+
     const article = await prisma.news_articles.update({
       where: { id },
-      data,
+      data: updateData,
     })
+
+    // Revalidate paths
+    try {
+      const { revalidatePath } = await import("next/cache")
+      revalidatePath("/magazine")
+      revalidatePath(`/magazine/${article.slug}`)
+    } catch (e) {
+      console.error("Revalidation error:", e)
+    }
 
     return NextResponse.json(article)
   } catch (error) {

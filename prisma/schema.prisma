@@ -26,17 +26,28 @@ model media_assets {
 }
 
 model news_articles {
-  id          String   @id
-  titleAr     String
-  titleEn     String?
-  contentAr   String
-  contentEn   String?
-  imageUrl    String?
-  publishedAt DateTime @default(now())
-  isActive    Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime
-  category    String   @default("news")
+  id             String   @id
+  titleAr        String
+  titleEn        String?
+  slug           String?  @unique
+  excerptAr      String   @default("")
+  excerptEn      String?
+  contentAr      String
+  contentEn      String?
+  imageUrl       String?
+  category       String   @default("news")
+  tags           String[]
+  author         String   @default("فريق التحرير")
+  authorRole     String?  @default("محرر")
+  authorImage    String?
+  isFeatured     Boolean  @default(false)
+  isActive       Boolean  @default(true)
+  publishedAt    DateTime @default(now())
+  readTime       Int      @default(5)
+  seoTitle       String?
+  seoDescription String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime
 }
 
 model parent_profiles {
