@@ -7,7 +7,7 @@ import { Calendar, User, Share2, ArrowRight, Tag } from "lucide-react"
 import Link from "next/link"
 
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
-  const article = await prisma.newsArticle.findUnique({
+  const article = await prisma.news_articles.findUnique({
     where: { id: params.id },
   })
 
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
 }
 
 export default async function ArticlePage({ params }: { params: { id: string } }) {
-  const article = await prisma.newsArticle.findUnique({
+  const article = await prisma.news_articles.findUnique({
     where: { id: params.id },
   })
 
@@ -33,7 +33,7 @@ export default async function ArticlePage({ params }: { params: { id: string } }
   }
 
   // Fetch related articles
-  const relatedArticles = await prisma.newsArticle.findMany({
+  const relatedArticles = await prisma.news_articles.findMany({
     where: {
       id: { not: article.id },
       isActive: true,
@@ -137,7 +137,7 @@ export default async function ArticlePage({ params }: { params: { id: string } }
                 مقالات ذات صلة
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {relatedArticles.map((related) => (
+                {relatedArticles.map((related: any) => (
                   <Link
                     key={related.id}
                     href={`/magazine/${related.id}`}

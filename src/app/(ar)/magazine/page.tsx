@@ -95,7 +95,7 @@ export default async function MagazinePage() {
                 أخبار مدى
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {newsArticles.map((article) => (
+                {newsArticles.map((article: any) => (
                   <Link
                     key={article.id}
                     href={`/magazine/${article.id}`}
@@ -142,7 +142,7 @@ export default async function MagazinePage() {
                 مقالات مدى
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {magazineArticles.map((article) => (
+                {magazineArticles.map((article: any) => (
                   <Link
                     key={article.id}
                     href={`/magazine/${article.id}`}
