@@ -6,9 +6,10 @@ import { prisma } from "@/lib/prisma"
 import { Calendar, User, Share2, ArrowRight, Tag } from "lucide-react"
 import Link from "next/link"
 
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params
   const article = await prisma.news_articles.findUnique({
-    where: { id: params.id },
+    where: { id },
   })
 
   if (!article) {
@@ -23,9 +24,10 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   }
 }
 
-export default async function ArticlePage({ params }: { params: { id: string } }) {
+export default async function ArticlePage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
   const article = await prisma.news_articles.findUnique({
-    where: { id: params.id },
+    where: { id },
   })
 
   if (!article || !article.isActive) {
@@ -35,7 +37,7 @@ export default async function ArticlePage({ params }: { params: { id: string } }
   // Fetch related articles
   const relatedArticles = await prisma.news_articles.findMany({
     where: {
-      id: { not: article.id },
+      id: { not: id },
       isActive: true,
     },
     orderBy: { publishedAt: "desc" },
