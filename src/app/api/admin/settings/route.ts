@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
   const category = searchParams.get("category")
 
   try {
-    const settings = await prisma.siteSettings.findMany({
+    const settings = await prisma.site_settings.findMany({
       where: category ? { category } : undefined,
     })
     return NextResponse.json(settings)
@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const promises = settings.map((setting: any) =>
-      prisma.siteSettings.upsert({
+      prisma.site_settings.upsert({
         where: { key: setting.key },
         update: { value: setting.value },
         create: setting,

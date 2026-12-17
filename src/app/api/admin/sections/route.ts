@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
   const page = searchParams.get("page")
 
   try {
-    const sections = await prisma.section.findMany({
+    const sections = await prisma.sections.findMany({
       where: page ? { page } : undefined,
       orderBy: { order: "asc" },
     })
@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
   const body = await request.json()
 
   try {
-    const section = await prisma.section.create({
+    const section = await prisma.sections.create({
       data: body,
     })
     return NextResponse.json(section)
@@ -50,7 +50,7 @@ export async function PATCH(request: NextRequest) {
   const { id, ...data } = body
 
   try {
-    const section = await prisma.section.update({
+    const section = await prisma.sections.update({
       where: { id },
       data,
     })
@@ -74,7 +74,7 @@ export async function DELETE(request: NextRequest) {
   }
 
   try {
-    await prisma.section.delete({ where: { id } })
+    await prisma.sections.delete({ where: { id } })
     return NextResponse.json({ success: true })
   } catch (error) {
     return NextResponse.json({ error: "Failed to delete section" }, { status: 500 })

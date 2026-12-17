@@ -9,7 +9,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const programs = await prisma.program.findMany({
+    const programs = await prisma.programs.findMany({
       orderBy: { order: "asc" },
     })
     return NextResponse.json(programs)
@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
   const body = await request.json()
 
   try {
-    const program = await prisma.program.create({
+    const program = await prisma.programs.create({
       data: body,
     })
     return NextResponse.json(program)
@@ -46,7 +46,7 @@ export async function PATCH(request: NextRequest) {
   const { id, ...data } = body
 
   try {
-    const program = await prisma.program.update({
+    const program = await prisma.programs.update({
       where: { id },
       data,
     })
@@ -70,7 +70,7 @@ export async function DELETE(request: NextRequest) {
   }
 
   try {
-    await prisma.program.delete({ where: { id } })
+    await prisma.programs.delete({ where: { id } })
     return NextResponse.json({ success: true })
   } catch (error) {
     return NextResponse.json({ error: "Failed to delete program" }, { status: 500 })

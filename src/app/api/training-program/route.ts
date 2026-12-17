@@ -11,7 +11,7 @@ export async function GET() {
     }
 
     // Optimized query: select only needed fields
-    const playerProfile = await prisma.playerProfile.findUnique({
+    const playerProfile = await prisma.player_profiles.findUnique({
       where: { userId: session.user.id },
       select: {
         id: true,

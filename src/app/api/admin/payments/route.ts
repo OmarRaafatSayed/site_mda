@@ -9,7 +9,7 @@ export async function GET() {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
     }
 
-    const gateways = await prisma.paymentGateway.findMany({
+    const gateways = await prisma.payment_gateways.findMany({
       orderBy: { createdAt: "desc" },
     })
 
@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Gateway name is required" }, { status: 400 })
     }
 
-    const gateway = await prisma.paymentGateway.create({
+    const gateway = await prisma.payment_gateways.create({
       data: {
         name,
         apiKey: apiKey || null,
@@ -68,13 +68,13 @@ export async function PATCH(req: NextRequest) {
 
     // If activating this gateway, deactivate all others
     if (data.isActive === true) {
-      await prisma.paymentGateway.updateMany({
+      await prisma.payment_gateways.updateMany({
         where: { id: { not: id } },
         data: { isActive: false },
       })
     }
 
-    const gateway = await prisma.paymentGateway.update({
+    const gateway = await prisma.payment_gateways.update({
       where: { id },
       data,
     })
@@ -100,7 +100,7 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: "Gateway ID is required" }, { status: 400 })
     }
 
-    await prisma.paymentGateway.delete({
+    await prisma.payment_gateways.delete({
       where: { id },
     })
 

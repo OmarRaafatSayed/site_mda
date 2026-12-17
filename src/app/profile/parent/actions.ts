@@ -15,7 +15,7 @@ export async function updateParentProfile(data: {
   }
 
   try {
-    await prisma.user.update({
+    await prisma.users.update({
       where: { id: session.user.id },
       data: {
         fullName: data.fullName,
@@ -41,7 +41,7 @@ export async function changePassword(data: {
   }
 
   try {
-    const user = await prisma.user.findUnique({
+    const user = await prisma.users.findUnique({
       where: { id: session.user.id },
     })
 
@@ -60,7 +60,7 @@ export async function changePassword(data: {
 
     const newPasswordHash = await bcrypt.hash(data.newPassword, 12)
 
-    await prisma.user.update({
+    await prisma.users.update({
       where: { id: session.user.id },
       data: { passwordHash: newPasswordHash },
     })
@@ -80,7 +80,7 @@ export async function deleteParentAccount() {
 
   try {
     // Get parent profile to unlink children
-    const parentProfile = await prisma.parentProfile.findUnique({
+    const parentProfile = await prisma.parent_profiles.findUnique({
       where: { userId: session.user.id },
       include: {
         children: true,
@@ -89,14 +89,14 @@ export async function deleteParentAccount() {
 
     if (parentProfile) {
       // Set parentId to null for all children (don't delete them)
-      await prisma.playerProfile.updateMany({
+      await prisma.player_profiles.updateMany({
         where: { parentId: parentProfile.id },
         data: { parentId: null },
       })
     }
 
     // Delete user (cascades to ParentProfile)
-    await prisma.user.delete({
+    await prisma.users.delete({
       where: { id: session.user.id },
     })
 

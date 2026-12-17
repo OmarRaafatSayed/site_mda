@@ -17,7 +17,7 @@ interface RegisterData {
 export async function registerUser(data: RegisterData) {
   try {
     // Check if email already exists
-    const existingUser = await prisma.user.findUnique({
+    const existingUser = await prisma.users.findUnique({
       where: { email: data.email },
     })
 
@@ -29,7 +29,7 @@ export async function registerUser(data: RegisterData) {
     const passwordHash = await bcrypt.hash(data.password, 12)
 
     // Create user with appropriate profile
-    const user = await prisma.user.create({
+    const user = await prisma.users.create({
       data: {
         email: data.email,
         passwordHash,

@@ -53,7 +53,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           return null
         }
 
-        const user = await prisma.user.findUnique({
+        const user = await prisma.users.findUnique({
           where: { email: credentials.email as string },
         })
 
@@ -71,7 +71,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         }
 
         // Update lastLogin timestamp
-        await prisma.user.update({
+        await prisma.users.update({
           where: { id: user.id },
           data: { updatedAt: new Date() },
         })

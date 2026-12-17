@@ -11,7 +11,7 @@ export async function GET() {
     }
 
     // Optimized query: select only needed fields
-    const parentProfile = await prisma.parentProfile.findUnique({
+    const parentProfile = await prisma.parent_profiles.findUnique({
       where: { userId: session.user.id },
       select: {
         id: true,

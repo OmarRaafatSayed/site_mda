@@ -19,7 +19,7 @@ export async function updatePlayerProfile(data: {
 
   try {
     // Update User
-    await prisma.user.update({
+    await prisma.users.update({
       where: { id: session.user.id },
       data: {
         fullName: data.fullName,
@@ -28,7 +28,7 @@ export async function updatePlayerProfile(data: {
     })
 
     // Update PlayerProfile
-    await prisma.playerProfile.update({
+    await prisma.player_profiles.update({
       where: { userId: session.user.id },
       data: {
         position: data.position,
@@ -55,7 +55,7 @@ export async function changePassword(data: {
 
   try {
     // Get user with password
-    const user = await prisma.user.findUnique({
+    const user = await prisma.users.findUnique({
       where: { id: session.user.id },
     })
 
@@ -77,7 +77,7 @@ export async function changePassword(data: {
     const newPasswordHash = await bcrypt.hash(data.newPassword, 12)
 
     // Update password
-    await prisma.user.update({
+    await prisma.users.update({
       where: { id: session.user.id },
       data: { passwordHash: newPasswordHash },
     })
@@ -97,7 +97,7 @@ export async function deleteAccount() {
 
   try {
     // Delete user (cascades to PlayerProfile and TrainingProgram)
-    await prisma.user.delete({
+    await prisma.users.delete({
       where: { id: session.user.id },
     })
 

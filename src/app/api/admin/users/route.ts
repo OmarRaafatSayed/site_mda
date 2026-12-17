@@ -12,7 +12,7 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url)
     const accountType = searchParams.get("accountType")
 
-    const users = await prisma.user.findMany({
+    const users = await prisma.users.findMany({
       where: accountType ? { accountType: accountType as any } : {},
       select: {
         id: true,
@@ -50,7 +50,7 @@ export async function PATCH(req: NextRequest) {
     // Don't allow password updates through this route
     delete data.passwordHash
 
-    const user = await prisma.user.update({
+    const user = await prisma.users.update({
       where: { id },
       data,
       select: {
@@ -90,7 +90,7 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: "Cannot delete your own account" }, { status: 400 })
     }
 
-    await prisma.user.delete({
+    await prisma.users.delete({
       where: { id },
     })
 

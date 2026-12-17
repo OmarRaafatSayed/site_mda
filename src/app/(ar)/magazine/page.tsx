@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 
 export default async function MagazinePage() {
-  const articles = await prisma.newsArticle.findMany({
+  const articles = await prisma.news_articles.findMany({
     where: { isActive: true },
     orderBy: { publishedAt: "desc" },
     take: 12,

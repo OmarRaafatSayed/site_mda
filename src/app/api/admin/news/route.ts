@@ -12,7 +12,7 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url)
     const category = searchParams.get("category") // "news" or "magazine"
 
-    const articles = await prisma.newsArticle.findMany({
+    const articles = await prisma.news_articles.findMany({
       where: category ? { category } : {},
       orderBy: { publishedAt: "desc" },
     })
@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    const article = await prisma.newsArticle.create({
+    const article = await prisma.news_articles.create({
       data: {
         titleAr,
         titleEn: titleEn || null,
@@ -74,7 +74,7 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: "Article ID is required" }, { status: 400 })
     }
 
-    const article = await prisma.newsArticle.update({
+    const article = await prisma.news_articles.update({
       where: { id },
       data,
     })
@@ -100,7 +100,7 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: "Article ID is required" }, { status: 400 })
     }
 
-    await prisma.newsArticle.delete({
+    await prisma.news_articles.delete({
       where: { id },
     })
 

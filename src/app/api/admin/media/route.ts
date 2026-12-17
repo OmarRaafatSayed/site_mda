@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
     if (fileType) where.fileType = fileType
     if (category) where.category = category
 
-    const assets = await prisma.mediaAsset.findMany({
+    const assets = await prisma.media_assets.findMany({
       where,
       orderBy: { uploadedAt: "desc" },
     })
@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    const asset = await prisma.mediaAsset.create({
+    const asset = await prisma.media_assets.create({
       data: {
         fileName,
         fileUrl,
@@ -78,7 +78,7 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: "Asset ID is required" }, { status: 400 })
     }
 
-    await prisma.mediaAsset.delete({
+    await prisma.media_assets.delete({
       where: { id },
     })
 

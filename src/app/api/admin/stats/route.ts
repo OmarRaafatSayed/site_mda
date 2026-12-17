@@ -12,9 +12,9 @@ export async function GET() {
 
     // Fetch real statistics
     const [usersCount, programsCount, articlesCount] = await Promise.all([
-      prisma.user.count(),
-      prisma.program.count({ where: { isActive: true } }),
-      prisma.newsArticle.count({ where: { isActive: true } }),
+      prisma.users.count(),
+      prisma.programs.count({ where: { isActive: true } }),
+      prisma.news_articles.count({ where: { isActive: true } }),
     ]);
 
     return NextResponse.json({

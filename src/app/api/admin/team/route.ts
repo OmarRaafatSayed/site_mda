@@ -9,7 +9,7 @@ export async function GET() {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
     }
 
-    const members = await prisma.teamMember.findMany({
+    const members = await prisma.team_members.findMany({
       orderBy: { order: "asc" },
     })
 
@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    const member = await prisma.teamMember.create({
+    const member = await prisma.team_members.create({
       data: {
         nameAr,
         nameEn: nameEn || null,
@@ -71,7 +71,7 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: "Member ID is required" }, { status: 400 })
     }
 
-    const member = await prisma.teamMember.update({
+    const member = await prisma.team_members.update({
       where: { id },
       data,
     })
@@ -97,7 +97,7 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: "Member ID is required" }, { status: 400 })
     }
 
-    await prisma.teamMember.delete({
+    await prisma.team_members.delete({
       where: { id },
     })
 
