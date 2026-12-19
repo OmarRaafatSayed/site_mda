@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
@@ -30,7 +30,7 @@ const content = {
       { href: "/contact-us", label: "تواصل معنا" },
     ],
     langSwitch: { href: "/en", label: "English", showFlag: true },
-    cta: { href: "https://wa.me/201234567890", label: "انضم لنادي مدى" },
+    cta: { href: "https://wa.me/2001042599651", label: "انضم لنادي مدى" },
     arrowRotate: "rotate-[40deg]",
     darkHeroPages: ["/"],
     menuLabel: "القائمة",
