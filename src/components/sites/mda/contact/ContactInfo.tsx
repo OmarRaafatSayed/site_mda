@@ -1,4 +1,4 @@
-﻿const socials = [
+const socials = [
   {
     label: "Facebook",
     href: "https://facebook.com/mdafootballacademy",

@@ -7,9 +7,6 @@ interface Article {
   slug: string | null;
   excerptAr: string;
   imageUrl: string | null;
-  author: string;
-  authorRole: string | null;
-  authorImage: string | null;
   publishedAt: Date;
   readTime: number;
 }
@@ -60,17 +57,11 @@ export function FeaturedArticle({ article }: { article: Article }) {
               {/* Author Meta Row */}
               <div className="flex items-center gap-4 mb-6 pb-6 border-b border-[#0C0C0F]/10">
                 <div className="w-10 h-10 rounded-full bg-[#2d8a4e] flex items-center justify-center overflow-hidden">
-                  {article.authorImage ? (
-                    <img src={article.authorImage} alt={article.author} className="w-full h-full object-cover" />
-                  ) : (
-                    <User className="w-5 h-5 text-white" />
-                  )}
+                  <User className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <p className="text-[#0C0C0F] font-[Shubbak] font-bold text-sm">{article.author}</p>
-                  {article.authorRole && (
-                    <p className="text-[#6B7280] font-[Shubbak] text-xs">{article.authorRole}</p>
-                  )}
+                  <p className="text-[#0C0C0F] font-[Shubbak] font-bold text-sm">فريق مدى</p>
+                  <p className="text-[#6B7280] font-[Shubbak] text-xs">المحرر</p>
                 </div>
                 <div className="mr-auto flex items-center gap-4 text-[#6B7280] text-sm">
                   <div className="flex items-center gap-1">

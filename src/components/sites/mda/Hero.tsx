@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { getSectionByKey } from "@/lib/content";
 
@@ -75,7 +75,7 @@ export async function Hero({ lang = "ar" }: { lang?: "ar" | "en" }) {
     "home"
   );
   
-  const c = heroData || defaultContent[lang];
+  const c: HeroData = { ...defaultContent[lang], ...(heroData || {}) };
 
   const backgroundImage = c.imageUrl || "/wp/wp-content/uploads/2024/11/rex-football-club-team.jpeg";
 

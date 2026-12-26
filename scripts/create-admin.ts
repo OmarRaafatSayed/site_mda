@@ -7,7 +7,6 @@ async function main() {
   const email = 'admin@mda.com';
   const password = 'admin123';
   
-  // Check if admin already exists
   const existing = await prisma.users.findUnique({
     where: { email }
   });
@@ -17,19 +16,20 @@ async function main() {
     return;
   }
 
-  // Hash password
   const passwordHash = await bcrypt.hash(password, 10);
 
-  // Create admin user
   const user = await prisma.users.create({
     data: {
+      id: crypto.randomUUID(),
       email,
       passwordHash,
       accountType: 'ADMIN',
       fullName: 'Admin User',
       phone: '+201234567890',
-      adminProfile: {
+      updatedAt: new Date(),
+      admin_profiles: {
         create: {
+          id: crypto.randomUUID(),
           role: 'admin'
         }
       }

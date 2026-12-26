@@ -83,7 +83,7 @@ export async function deleteParentAccount() {
     const parentProfile = await prisma.parent_profiles.findUnique({
       where: { userId: session.user.id },
       include: {
-        children: true,
+        player_profiles: true,
       },
     })
 

@@ -1,4 +1,4 @@
-﻿const socialLinks = [
+const socialLinks = [
   {
     label: "Facebook",
     href: "https://facebook.com/mdafootballacademy",

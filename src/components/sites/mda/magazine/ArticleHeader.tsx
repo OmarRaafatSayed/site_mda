@@ -9,9 +9,6 @@ interface Article {
   excerptAr: string;
   imageUrl: string | null;
   category: string;
-  author: string;
-  authorRole: string | null;
-  authorImage: string | null;
   publishedAt: Date;
   readTime: number;
 }
@@ -66,17 +63,11 @@ export function ArticleHeader({ article }: { article: Article }) {
         <div className="flex flex-wrap items-center gap-6 pb-6 border-b border-[#0C0C0F]/10">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-full bg-[#2d8a4e] flex items-center justify-center overflow-hidden">
-              {article.authorImage ? (
-                <img src={article.authorImage} alt={article.author} className="w-full h-full object-cover" />
-              ) : (
-                <User className="w-6 h-6 text-white" />
-              )}
+              <User className="w-6 h-6 text-white" />
             </div>
             <div>
-              <p className="text-[#0C0C0F] font-[Shubbak] font-bold">{article.author}</p>
-              {article.authorRole && (
-                <p className="text-[#6B7280] font-[Shubbak] text-sm">{article.authorRole}</p>
-              )}
+              <p className="text-[#0C0C0F] font-[Shubbak] font-bold">فريق مدى</p>
+              <p className="text-[#6B7280] font-[Shubbak] text-sm">المحرر</p>
             </div>
           </div>
 

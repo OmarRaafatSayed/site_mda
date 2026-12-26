@@ -4,8 +4,6 @@ import { TableOfContents } from "./TableOfContents";
 
 interface Article {
   contentAr: string;
-  contentEn: string | null;
-  titleEn: string | null;
 }
 
 export function ArticleContent({ article }: { article: Article }) {
@@ -72,24 +70,6 @@ export function ArticleContent({ article }: { article: Article }) {
                 })}
               </div>
             </div>
-
-            {/* English Version */}
-            {article.titleEn && article.contentEn && (
-              <div className="mt-16 pt-16 border-t-2 border-[#0C0C0F]/10">
-                <h2 className="text-4xl font-black text-[#0C0C0F] mb-6 font-[Shubbak]">
-                  {article.titleEn}
-                </h2>
-                <div className="prose prose-lg max-w-none">
-                  <div className="font-[Shubbak] text-[#0C0C0F] text-lg leading-[1.8]">
-                    {article.contentEn.split("\n\n").map((paragraph, idx) => (
-                      <p key={idx} className="mb-6">
-                        {paragraph}
-                      </p>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
           </article>
 
           {/* Sidebar - Table of Contents (Desktop only) */}

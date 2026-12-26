@@ -31,22 +31,27 @@ export async function registerUser(data: RegisterData) {
     // Create user with appropriate profile
     const user = await prisma.users.create({
       data: {
+        id: crypto.randomUUID(),
         email: data.email,
         passwordHash,
         fullName: data.fullName,
         phone: data.phone,
         accountType: data.accountType,
+        updatedAt: new Date(),
         ...(data.accountType === "PLAYER" && {
-          playerProfile: {
+          player_profiles: {
             create: {
+              id: crypto.randomUUID(),
               position: data.position,
               age: data.age,
             },
           },
         }),
         ...(data.accountType === "PARENT" && {
-          parentProfile: {
-            create: {},
+          parent_profiles: {
+            create: {
+              id: crypto.randomUUID(),
+            },
           },
         }),
       },

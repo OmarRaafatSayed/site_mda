@@ -15,7 +15,7 @@ export async function GET() {
       where: { userId: session.user.id },
       select: {
         id: true,
-        children: {
+        player_profiles: {
           select: {
             id: true,
             userId: true,
@@ -23,7 +23,7 @@ export async function GET() {
             age: true,
             physicalLevel: true,
             subscriptionEnd: true,
-            user: {
+            users: {
               select: {
                 fullName: true,
                 email: true,
@@ -42,7 +42,7 @@ export async function GET() {
     }
 
     return NextResponse.json({
-      children: parentProfile.children,
+      children: parentProfile.player_profiles,
     })
   } catch (error) {
     console.error("Children API error:", error)

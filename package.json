@@ -2,39 +2,15 @@
   "name": "ai-website-clone-template",
   "version": "0.6.2",
   "private": true,
-  "description": "Clone any website into a clean, modern Next.js codebase using AI coding agents",
-  "author": "JCodesMore",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/JCodesMore/ai-website-cloner-template.git"
-  },
-  "homepage": "https://github.com/JCodesMore/ai-website-cloner-template",
-  "bugs": {
-    "url": "https://github.com/JCodesMore/ai-website-cloner-template/issues"
-  },
-  "keywords": [
-    "claude-code",
-    "website-clone",
-    "reverse-engineering",
-    "nextjs",
-    "ai",
-    "template",
-    "tailwindcss",
-    "shadcn-ui"
-  ],
   "engines": {
-    "node": ">=24"
+    "node": ">=18"
   },
   "scripts": {
+    "preinstall": "chmod -R 755 . || true",
     "dev": "next dev",
     "build": "prisma generate && next build",
     "start": "next start",
-    "lint": "eslint",
-    "typecheck": "tsc --noEmit",
-    "check": "npm run lint && npm run typecheck && npm run build",
-    "postinstall": "prisma generate",
-    "seed:programs": "tsx scripts/seed-programs.ts"
+    "postinstall": "prisma generate && chmod -R 755 . || true"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",

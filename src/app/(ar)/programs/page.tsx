@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: "اختر الخطة المناسبة لك وابدأ رحلتك نحو الاحتراف",
 };
 
-export const revalidate = 60; // Revalidate every 60 seconds
+export const revalidate = 60;
 
 async function getPrograms() {
   try {
@@ -20,10 +20,10 @@ async function getPrograms() {
       orderBy: { order: 'asc' }
     });
     
-    // Convert Decimal to number for client components
     return programs.map(p => ({
       ...p,
-      price: Number(p.price)
+      price: Number(p.price),
+      features: JSON.parse(p.features)
     }));
   } catch (error) {
     console.error("Failed to fetch programs:", error);

@@ -50,7 +50,6 @@ export default async function ArticlePage({
     notFound();
   }
 
-  // Fetch related articles (same category)
   const relatedArticles = await prisma.news_articles.findMany({
     where: {
       id: { not: article.id },
@@ -61,7 +60,6 @@ export default async function ArticlePage({
     take: 3,
   });
 
-  // Fallback to any articles if no related found
   const finalRelated =
     relatedArticles.length > 0
       ? relatedArticles
@@ -74,15 +72,20 @@ export default async function ArticlePage({
           take: 3,
         });
 
+  const articleWithTags = {
+    ...article,
+    tags: JSON.parse(article.tags)
+  };
+
   return (
     <>
       <Navbar />
       <ReadingProgress />
       <main className="min-h-screen bg-[#FAFAFA]">
-        <ArticleHeader article={article} />
-        <ArticleContent article={article} />
-        <ArticleFooter article={article} />
-        {finalRelated.length > 0 && <RelatedArticles articles={finalRelated} />}
+        <ArticleHeader article={articleWithTags} />
+        <ArticleContent article={articleWithTags} />
+        <ArticleFooter article={articleWithTags} />
+        {finalRelated.length > 0 && <RelatedArticles articles={finalRelated.map(a => ({...a, tags: JSON.parse(a.tags)}))} />}
       </main>
       <Footer />
     </>

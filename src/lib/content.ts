@@ -36,10 +36,14 @@ export async function getPageSections(pageKey: keyof typeof SECTION_REGISTRY) {
  */
 export async function getSectionByKey<T = unknown>(
   sectionKey: string,
-  defaultData?: T
+  defaultData?: T,
+  page?: string
 ): Promise<T | null> {
   const section = await prisma.sections.findFirst({
-    where: { sectionKey },
+    where: { 
+      sectionKey,
+      ...(page && { page })
+    },
   });
 
   if (section) {

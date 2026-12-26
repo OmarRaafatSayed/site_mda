@@ -15,7 +15,7 @@ export async function GET() {
       where: { userId: session.user.id },
       select: {
         id: true,
-        trainingProgram: {
+        training_programs: {
           select: {
             id: true,
             title: true,
@@ -37,7 +37,7 @@ export async function GET() {
     }
 
     return NextResponse.json({
-      program: playerProfile.trainingProgram,
+      program: playerProfile.training_programs,
     })
   } catch (error) {
     console.error("Training program API error:", error)

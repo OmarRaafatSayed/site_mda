@@ -19,7 +19,7 @@ export async function GET() {
         fullName: true,
         phone: true,
         accountType: true,
-        playerProfile: {
+        player_profiles: {
           select: {
             id: true,
             position: true,
@@ -28,7 +28,7 @@ export async function GET() {
             subscriptionEnd: true,
           },
         },
-        parentProfile: {
+        parent_profiles: {
           select: {
             id: true,
           },
@@ -46,8 +46,8 @@ export async function GET() {
       fullName: user.fullName,
       phone: user.phone,
       accountType: user.accountType,
-      playerProfile: user.playerProfile,
-      parentProfile: user.parentProfile,
+      playerProfile: user.player_profiles,
+      parentProfile: user.parent_profiles,
     })
   } catch (error) {
     console.error("Profile API error:", error)
