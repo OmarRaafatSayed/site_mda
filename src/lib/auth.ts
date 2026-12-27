@@ -4,6 +4,7 @@ import CredentialsProvider from "next-auth/providers/credentials"
 import { prisma } from "./prisma"
 import bcrypt from "bcryptjs"
 import type { AccountType } from "@prisma/client"
+import { authConfig } from "./auth.config"
 
 declare module "next-auth" {
   interface Session {
@@ -18,29 +19,9 @@ declare module "next-auth" {
   }
 }
 
-const useSecureCookies = process.env.NODE_ENV === "production"
-
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  ...authConfig,
   adapter: PrismaAdapter(prisma),
-  session: {
-    strategy: "jwt",
-    maxAge: 7 * 24 * 60 * 60, // 7 days
-  },
-  cookies: {
-    sessionToken: {
-      name: `${useSecureCookies ? "__Secure-" : ""}next-auth.session-token`,
-      options: {
-        httpOnly: true,
-        sameSite: "lax",
-        path: "/",
-        secure: useSecureCookies,
-      },
-    },
-  },
-  pages: {
-    signIn: "/login",
-    error: "/auth/error",
-  },
   providers: [
     CredentialsProvider({
       name: "credentials",
@@ -85,20 +66,4 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       },
     }),
   ],
-  callbacks: {
-    async jwt({ token, user }) {
-      if (user) {
-        token.userId = user.id
-        token.accountType = user.accountType as AccountType
-      }
-      return token
-    },
-    async session({ session, token }) {
-      if (session.user && token.accountType) {
-        session.user.id = token.userId as string
-        session.user.accountType = token.accountType as AccountType
-      }
-      return session
-    },
-  },
 })

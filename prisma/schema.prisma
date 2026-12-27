@@ -1,9 +1,10 @@
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-1.1.x", "debian-openssl-3.0.x"]
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
@@ -29,17 +30,17 @@ model news_articles {
   id             String   @id
   titleAr        String
   slug           String?  @unique
-  excerptAr      String   @default("")
-  contentAr      String
+  excerptAr      String   @default("") @db.VarChar(1000)
+  contentAr      String   @db.Text
   imageUrl       String?
   category       String   @default("news")
-  tags           String[]
+  tags           String
   isFeatured     Boolean  @default(false)
   isActive       Boolean  @default(true)
   publishedAt    DateTime @default(now())
   readTime       Int      @default(5)
   seoTitle       String?
-  seoDescription String?
+  seoDescription String?  @db.Text
   createdAt      DateTime @default(now())
   updatedAt      DateTime
 }
@@ -98,8 +99,8 @@ model programs {
   slug            String   @unique
   titleAr         String
   titleEn         String?
-  descriptionAr   String
-  descriptionEn   String?
+  descriptionAr   String   @db.Text
+  descriptionEn   String?  @db.Text
   price           Decimal  @db.Decimal(10,2)
   durationWeeks   Int?
   sessionsPerWeek Int?
@@ -107,7 +108,7 @@ model programs {
   imageUrl        String?
   icon            String?
   category        String   @default("core")
-  features        String[]
+  features        String   @db.Text
   isActive        Boolean  @default(true)
   order           Int      @default(0)
   createdAt       DateTime @default(now())
@@ -151,7 +152,7 @@ model team_members {
   id        String   @id
   nameAr    String
   titleAr   String
-  bio       String?
+  bio       String?  @db.Text
   imageUrl  String?
   order     Int      @default(0)
   isActive  Boolean  @default(true)
@@ -163,7 +164,7 @@ model training_programs {
   id              String          @id
   playerId        String          @unique
   title           String
-  description     String?
+  description     String?         @db.Text
   fileUrl         String?
   videoUrl        String?
   uploadedAt      DateTime        @default(now())
@@ -221,6 +222,7 @@ model subscriptions {
   @@index([playerId])
   @@index([status])
   @@index([endDate])
+  @@unique([playerId, programId, status], name: "unique_active_subscription")
 }
 
 enum AccountType {

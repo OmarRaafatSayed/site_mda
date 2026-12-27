@@ -3,17 +3,18 @@ import { PrismaClient } from '@prisma/client'
 const prisma = new PrismaClient()
 
 async function main() {
-  console.log('ðŸŒ± Ø¨Ø¯Ø¡ Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ø¨Ø±Ø§Ù…Ø¬ Ø§Ù„Ø§ÙØªØ±Ø§Ø¶ÙŠØ©...')
+  console.log('🌱 بدء إضافة البرامج الافتراضية...')
 
-  // Ø­Ø°Ù Ø§Ù„Ø¨Ø±Ø§Ù…Ø¬ Ø§Ù„Ù…ÙˆØ¬ÙˆØ¯Ø© (Ø§Ø®ØªÙŠØ§Ø±ÙŠ)
-  // await prisma.programs.deleteMany({})
+  // حذف البرامج الموجودة (للتشغيل المتعدد)
+  await prisma.programs.deleteMany({})
+  console.log('🗑️  تم حذف البرامج القديمة')
 
   const programs = [
     {
       slug: 'monthly-subscription',
-      titleAr: 'Ø§Ø´ØªØ±Ø§Ùƒ Ø´Ù‡Ø±ÙŠ',
+      titleAr: 'اشتراك شهري',
       titleEn: 'Monthly Subscription',
-      descriptionAr: 'Ø¨Ø±Ù†Ø§Ù…Ø¬ ØªØ¯Ø±ÙŠØ¨ÙŠ Ø´Ø§Ù…Ù„ Ù„Ù…Ø¯Ø© Ø´Ù‡Ø± ÙƒØ§Ù…Ù„ Ù…Ø¹ Ù…ØªØ§Ø¨Ø¹Ø© ÙØ±Ø¯ÙŠØ© ÙˆÙ…Ø¯Ø±Ø¨ÙŠÙ† Ù…Ø­ØªØ±ÙÙŠÙ†',
+      descriptionAr: 'برنامج تدريبي شامل لمدة شهر كامل مع متابعة فردية ومدربين محترفين',
       descriptionEn: 'Complete training program for one month with individual follow-up and professional coaches',
       price: 500,
       durationWeeks: 4,
@@ -21,10 +22,10 @@ async function main() {
       totalSessions: 20,
       category: 'core',
       features: JSON.stringify([
-        'ØªØ¯Ø±ÙŠØ¨ ÙŠÙˆÙ…ÙŠ Ù…ØªØ®ØµØµ',
-        'Ù…ØªØ§Ø¨Ø¹Ø© ÙØ±Ø¯ÙŠØ©',
-        'Ø§Ø³ØªØ®Ø¯Ø§Ù… Ø§Ù„Ù…Ø±Ø§ÙÙ‚',
-        'ØªÙ‚ÙŠÙŠÙ… Ø´Ù‡Ø±ÙŠ'
+        'تدريب يومي متخصص',
+        'متابعة فردية',
+        'استخدام المرافق',
+        'تقييم شهري'
       ]),
       isActive: true,
       order: 1,
@@ -33,9 +34,9 @@ async function main() {
     },
     {
       slug: 'quarterly-subscription',
-      titleAr: 'Ø§Ø´ØªØ±Ø§Ùƒ Ø±Ø¨Ø¹ Ø³Ù†ÙˆÙŠ',
+      titleAr: 'اشتراك ربع سنوي',
       titleEn: 'Quarterly Subscription',
-      descriptionAr: 'Ø¨Ø±Ù†Ø§Ù…Ø¬ ØªØ¯Ø±ÙŠØ¨ÙŠ Ù…ØªÙƒØ§Ù…Ù„ Ù„Ù…Ø¯Ø© 3 Ø£Ø´Ù‡Ø± Ù…Ø¹ Ø·Ù‚Ù… ØªØ¯Ø±ÙŠØ¨ ÙˆÙ…ØªØ§Ø¨Ø¹Ø© Ø·Ø¨ÙŠØ© Ø¯ÙˆØ±ÙŠØ©',
+      descriptionAr: 'برنامج تدريبي متكامل لمدة 3 أشهر مع طقم تدريب ومتابعة طبية دورية',
       descriptionEn: 'Complete training program for 3 months with training kit and regular medical follow-up',
       price: 1350,
       durationWeeks: 12,
@@ -43,11 +44,11 @@ async function main() {
       totalSessions: 60,
       category: 'pro',
       features: JSON.stringify([
-        'ØªØ¯Ø±ÙŠØ¨ ÙŠÙˆÙ…ÙŠ Ù…ØªØ®ØµØµ',
-        'Ø·Ù‚Ù… ØªØ¯Ø±ÙŠØ¨ ÙƒØ§Ù…Ù„',
-        'Ù…ØªØ§Ø¨Ø¹Ø© Ø·Ø¨ÙŠØ© Ø¯ÙˆØ±ÙŠØ©',
-        'Ù…ÙˆØ§ØµÙ„Ø§Øª Ù…ØªØ§Ø­Ø©',
-        'Ø®ØµÙ… 10%'
+        'تدريب يومي متخصص',
+        'طقم تدريب كامل',
+        'متابعة طبية دورية',
+        'مواصلات متاحة',
+        'خصم 10%'
       ]),
       isActive: true,
       order: 2,
@@ -56,9 +57,9 @@ async function main() {
     },
     {
       slug: 'annual-subscription',
-      titleAr: 'Ø§Ø´ØªØ±Ø§Ùƒ Ø³Ù†ÙˆÙŠ',
+      titleAr: 'اشتراك سنوي',
       titleEn: 'Annual Subscription',
-      descriptionAr: 'Ø¨Ø±Ù†Ø§Ù…Ø¬ ØªØ¯Ø±ÙŠØ¨ÙŠ Ø³Ù†ÙˆÙŠ Ø´Ø§Ù…Ù„ Ù…Ø¹ Ø¬Ù…ÙŠØ¹ Ø§Ù„Ù…Ø²Ø§ÙŠØ§ ÙˆØ§Ù„Ø®Ø¯Ù…Ø§Øª Ø§Ù„Ù…ØªÙƒØ§Ù…Ù„Ø©',
+      descriptionAr: 'برنامج تدريبي سنوي شامل مع جميع المزايا والخدمات المتكاملة',
       descriptionEn: 'Complete annual training program with all benefits and integrated services',
       price: 4800,
       durationWeeks: 52,
@@ -66,12 +67,12 @@ async function main() {
       totalSessions: 260,
       category: 'elite',
       features: JSON.stringify([
-        'Ø¬Ù…ÙŠØ¹ Ø§Ù„Ù…Ø²Ø§ÙŠØ§ Ø§Ù„Ø³Ø§Ø¨Ù‚Ø©',
-        'Ø·Ù‚Ù… ÙƒØ§Ù…Ù„ (ØªØ¯Ø±ÙŠØ¨ + Ù…Ø¨Ø§Ø±ÙŠØ§Øª)',
-        'Ù…ØªØ§Ø¨Ø¹Ø© Ø·Ø¨ÙŠØ© Ø´Ø§Ù…Ù„Ø©',
-        'Ù…ÙˆØ§ØµÙ„Ø§Øª Ù…Ø¶Ù…ÙˆÙ†Ø©',
-        'Ø£ÙˆÙ„ÙˆÙŠØ© Ø§Ù„ØªØ³Ø¬ÙŠÙ„',
-        'Ø®ØµÙ… 20%'
+        'جميع المزايا السابقة',
+        'طقم كامل (تدريب + مباريات)',
+        'متابعة طبية شاملة',
+        'مواصلات مضمونة',
+        'أولوية التسجيل',
+        'خصم 20%'
       ]),
       isActive: true,
       order: 3,
@@ -86,15 +87,15 @@ async function main() {
       update: program,
       create: program,
     })
-    console.log(`âœ… ØªÙ… Ø¥Ø¶Ø§ÙØ©: ${created.titleAr}`)
+    console.log(`✅ تم إضافة: ${created.titleAr}`)
   }
 
-  console.log('ðŸŽ‰ ØªÙ… Ø¥Ø¶Ø§ÙØ© Ø¬Ù…ÙŠØ¹ Ø§Ù„Ø¨Ø±Ø§Ù…Ø¬ Ø¨Ù†Ø¬Ø§Ø­!')
+  console.log('🎉 تم إضافة جميع البرامج بنجاح!')
 }
 
 main()
   .catch((e) => {
-    console.error('âŒ Ø®Ø·Ø£:', e)
+    console.error('❌ خطأ:', e)
     process.exit(1)
   })
   .finally(async () => {

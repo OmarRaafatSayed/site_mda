@@ -1,12 +1,13 @@
 const { PrismaClient } = require('@prisma/client')
 const bcrypt = require('bcryptjs')
+const crypto = require('crypto')
 
 const prisma = new PrismaClient()
 
 async function createAdmin() {
   try {
     // Check if admin already exists
-    const existing = await prisma.user.findUnique({
+    const existing = await prisma.users.findUnique({
       where: { email: 'admin@mda.com' }
     })
 
@@ -18,16 +19,21 @@ async function createAdmin() {
 
     // Create admin user
     const passwordHash = await bcrypt.hash('admin123', 10)
+    const userId = crypto.randomBytes(16).toString('hex')
+    const adminId = crypto.randomBytes(16).toString('hex')
     
-    const admin = await prisma.user.create({
+    const admin = await prisma.users.create({
       data: {
+        id: userId,
         email: 'admin@mda.com',
         passwordHash,
         accountType: 'ADMIN',
         fullName: 'مهاب الدسوقي',
         phone: '+20 123 456 7890',
-        adminProfile: {
+        updatedAt: new Date(),
+        admin_profiles: {
           create: {
+            id: adminId,
             role: 'admin'
           }
         }
@@ -45,6 +51,7 @@ async function createAdmin() {
     console.log('http://localhost:3000/admin')
   } catch (error) {
     console.error('❌ Error:', error.message)
+    process.exit(1)
   } finally {
     await prisma.$disconnect()
   }

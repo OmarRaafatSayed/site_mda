@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   description: "MDA Football Club â€” Endless possibilities, boundless standards",
 };
 
+export const dynamic = "force-dynamic";
+
 export default function EnglishHomePage() {
   return (
     <>

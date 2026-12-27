@@ -7,6 +7,8 @@ import { NewsSection }           from "@/components/sites/mda/NewsSection";
 import { BlackHashtagSection }   from "@/components/sites/mda/BlackHashtagSection";
 import { Footer }                from "@/components/sites/mda/Footer";
 
+export const dynamic = "force-dynamic";
+
 export default function ArabicHomePage() {
   return (
     <>
